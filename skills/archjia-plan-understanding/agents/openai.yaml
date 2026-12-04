@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA / Plan Understanding"
+  short_description: "Turn drawing evidence into scaled model sources"
+  default_prompt: "Use $archjia-plan-understanding to handle my requested modeling workflow using verified current capabilities."

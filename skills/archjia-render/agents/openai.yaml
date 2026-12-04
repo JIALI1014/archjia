@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA / Rendering"
+  short_description: "Capture native views and verify render jobs"
+  default_prompt: "Use $archjia-render to handle my requested modeling workflow using verified current capabilities."

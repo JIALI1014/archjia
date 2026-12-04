@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA Illustrator 建筑图解"
+  short_description: "Build editable architectural Illustrator diagrams."
+  default_prompt: "Use $archjia-illustrator-diagrams to design editable architectural diagrams and annotated boards in my current Illustrator document."

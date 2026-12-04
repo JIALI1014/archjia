@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://archjia.local/schemas/release-contract-1.json",
+  "title": "ArchJIA executable release contract",
+  "description": "scripts/release_contract.py performs these shape checks plus payload, ABI, test-freeze, private-material and channel checks. This document does not claim publisher identity.",
+  "type": "object",
+  "required": ["schema_version", "product", "contract_revision", "release_version", "platform", "compatibility", "required_common", "required_application", "required_full", "optional_packs", "channels", "promotion", "operational_status", "acceptance_matrix"],
+  "properties": {
+    "schema_version": {"const": "archjia-release-contract/1"},
+    "product": {"const": "ArchJIA"},
+    "contract_revision": {"const": 1},
+    "release_version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"},
+    "platform": {"const": "windows-x64"},
+    "compatibility": {
+      "type": "object",
+      "required": ["bridge_protocol", "project_config_contract", "managed_layout_version", "python_abi", "runtime_cohort", "native_document_handshake_required"],
+      "properties": {
+        "bridge_protocol": {"const": "archjia.bridge/1"},
+        "project_config_contract": {"const": "archjia-project-config/1"},
+        "managed_layout_version": {"const": 1},
+        "python_abi": {"const": "cp313-win_amd64"},
+        "runtime_cohort": {"const": "code-python-node-native-slot/1"},
+        "native_document_handshake_required": {"const": true}
+      }
+    },
+    "required_common": {"$ref": "#/$defs/paths"},
+    "required_application": {"$ref": "#/$defs/paths"},
+    "required_full": {"$ref": "#/$defs/paths"},
+    "optional_packs": {"type": "object", "required": ["interop", "engineering", "scene", "render"], "additionalProperties": {"$ref": "#/$defs/pack"}},
+    "channels": {"type": "object", "required": ["developer-preview", "stable"], "additionalProperties": {"type": "object", "required": ["code_tests_required", "final_integrity_required"], "properties": {"code_tests_required": {"const": true}, "final_integrity_required": {"const": true}}}},
+    "promotion": {"type": "object", "required": ["stable_enabled", "reason"], "properties": {"stable_enabled": {"type": "boolean"}, "reason": {"type": "string"}}},
+    "operational_status": {"type": "object", "required": ["production_https_feed", "publisher_identity", "authenticode", "sketchup_official_rbz_signing", "cryptographic_self_test_is_production_identity"], "properties": {"cryptographic_self_test_is_production_identity": {"const": false}}},
+    "acceptance_matrix": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "paths": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "pack": {"type": "object", "required": ["requires_packs", "prefixes", "exact_paths"], "properties": {"requires_packs": {"type": "array", "uniqueItems": true, "items": {"enum": ["interop", "engineering", "scene", "render"]}}, "prefixes": {"$ref": "#/$defs/paths"}, "exact_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}}}
+  }
+}

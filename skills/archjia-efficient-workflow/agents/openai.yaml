@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA Efficient Workflow"
+  short_description: "Find exact tools and load bounded task context"
+  default_prompt: "Use $archjia-efficient-workflow to find the tools and current host evidence needed for my ArchJIA task."

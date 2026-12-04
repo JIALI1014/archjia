@@ -1,0 +1,35 @@
+{
+  "schema_version": "archjia-publication-review/1",
+  "version": "0.8.0-preview",
+  "status": "LOCAL_REVIEW_CANDIDATE_NOT_PUBLIC",
+  "gates": {
+    "source_rights": {
+      "status": "pending",
+      "evidence": []
+    },
+    "maintainer_identity": {
+      "status": "pending",
+      "evidence": []
+    },
+    "dependency_scope": {
+      "status": "pending",
+      "evidence": []
+    },
+    "repository_target": {
+      "status": "pending",
+      "evidence": []
+    },
+    "security_channel": {
+      "status": "pending",
+      "evidence": []
+    }
+  },
+  "quality_followups": [
+    "clean independent Windows install",
+    "host/version-specific live acceptance",
+    "source-runtime bootstrap",
+    "public CI actual run",
+    "optional provider copyleft/source obligations"
+  ],
+  "not_a_legal_certificate": true
+}

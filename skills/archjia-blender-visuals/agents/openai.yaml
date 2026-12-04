@@ -1,0 +1,5 @@
+interface:
+  display_name: "ArchJIA 建筑视觉与质检"
+  short_description: "为建筑模型组织相机、灯光、材质和多视角检查，输出可追溯的效果图与汇报素材"
+  default_prompt: "使用 $archjia-blender-visuals 检查我的建筑相机、材质和灯光，并组织真实可追溯的汇报图像。"
+

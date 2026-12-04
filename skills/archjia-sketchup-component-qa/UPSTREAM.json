@@ -1,0 +1,35 @@
+{
+  "schema_version": "archjia-adapted-skill-source/1",
+  "skill": "archjia-sketchup-component-qa",
+  "source_repository": "https://github.com/euphraetes/sketchup-ai-skill",
+  "commit": "10e1e0fb47abcc30c033e6f2046f3252ca4386d3",
+  "review_date": "2026-11-30",
+  "stars_displayed": 14,
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "adapted_files": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "scripts/skp_inventory.py",
+    "scripts/window_bay.rb",
+    "scripts/assembly_review.rb"
+  ],
+  "source_files": [
+    {
+      "path": "sketchup_api_skill.md",
+      "sha256": "9c9ae050f1fa0d565881a230631877e1ebb410846fd6783d690788f788bb1198",
+      "bytes": 61377,
+      "url": "https://github.com/euphraetes/sketchup-ai-skill/blob/10e1e0fb47abcc30c033e6f2046f3252ca4386d3/sketchup_api_skill.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "d68dc0e0305e49b59217cebe9d41bff473464852b3caf71e5007f7649c8f5537",
+      "bytes": 1070,
+      "url": "https://github.com/euphraetes/sketchup-ai-skill/blob/10e1e0fb47abcc30c033e6f2046f3252ca4386d3/LICENSE"
+    }
+  ],
+  "changes": [
+    "Adapted upstream design guidance for ArchJIA native document routing. Added original local quality checks and retained original source licensing.",
+    "Added an original read-only component assembly leaf-topology review; no upstream bridge replacement or native-session certification."
+  ]
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArchJIA 建筑任务新手操作</title>
+<style>body{font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif;max-width:1000px;margin:36px auto;padding:0 24px;color:#173448;background:#f8fafc}main{background:white;border:1px solid #d8e2e9;border-radius:14px;padding:24px 32px}h1{font-size:30px}h2{font-size:22px;margin-top:32px}pre{background:#edf3f7;padding:16px;overflow:auto;border-radius:8px;font:14px/1.7 Consolas,monospace}code{overflow-wrap:anywhere}td,th{border:1px solid #cfdce5;padding:10px;text-align:left;vertical-align:top}table{border-collapse:collapse;width:100%}a{color:#146494}.note{background:#fff7df;border-left:4px solid #ba8a13;padding:12px 16px}</style>
+<main>
+<h1>ArchJIA 建筑任务：先跑一个本地案例</h1>
+<p>这条路线不用训练数据、GPU 或云账号：生成概念户型、重建真实门洞墙壳，再生成本地概念图。家具、IFC 信息检查和本地版本交接按需要选择。</p>
+<h2>1．完整解压并配置</h2>
+<p>将整个配置包解压到固定目录，运行 <code>Install ArchJIA.cmd</code>，然后在 AI 工具中打开整个目录。不要在压缩软件中运行。插件部署完成、AI 客户端加载和真实文档可建模是不同状态。</p>
+<h2>2．先检查一个任务，再运行它的案例</h2>
+<p>在解压目录打开终端，复制以下两行：</p>
+<pre>runtime/python/python.exe -B scripts/architecture_tasks.py preflight --backend layout
+runtime/python/python.exe -B scripts/architecture_tasks.py standard-case --backend layout --confirmed</pre>
+<p>回执位于 <code>jobs/task-acceptance/唯一编号/acceptance.json</code>。它列出每个检查和真实产物路径。<code>LOCAL_STANDARD_PASSED</code> 表示这个本地标准例通过；有阻挡时按返回原因处理。</p>
+<h2>3．选择需要的后端</h2>
+<table><tr><th>把 layout 换成</th><th>你会检查什么</th></tr>
+<tr><td><code>layout</code></td><td>多边形约束、房间净尺寸、邻接、入口通达和真实门洞墙壳。</td></tr>
+<tr><td><code>render</code></td><td>独立后台 Blender 的实际 CPU 出图，核对 PNG。无需打开或更改自己的 Blender 文档。</td></tr>
+<tr><td><code>furniture</code></td><td>家具旋转足迹、碰撞、门洞和固定朝向平移路径。</td></tr>
+<tr><td><code>ifc</code></td><td>真实 IFC/IDS 属性和单位的合格/不合格样例。</td></tr>
+<tr><td><code>handoff</code></td><td>本地 SDK 版本交接、内容 ID 和属性差异；不会上传。</td></tr>
+<tr><td><code>honeybee</code></td><td>工程前处理、模型几何和 IDF/RAD 输入文件；不冒充年度仿真。</td></tr></table>
+<p>例如运行本地出图：</p>
+<pre>runtime/python/python.exe -B scripts/architecture_tasks.py preflight --backend render
+runtime/python/python.exe -B scripts/architecture_tasks.py standard-case --backend render --confirmed</pre>
+<p>若 Blender 路径未被发现，使用入口支持的 <code>--blender-executable</code> 指向自己已安装的真实程序。出图探针会启动独立后台进程；只有图像和回执都验证通过，才显示 <code>IMAGE_READY</code>。</p>
+<h2>4．让 AI 按你的需求做方案</h2>
+<pre>读取 ArchJIA 的建筑任务说明和当前工具参数。
+用新的请求文件生成我的概念户型：先确认场地边界、房间净宽/净深/净面积、
+墙厚、门净宽、需要邻接的房间和入口。生成候选后列出硬约束检查，
+让我选方案，再重建墙壳和本地概念图。保留我的原模型和输入文件。</pre>
+<p>示例请求在 <code>examples/task-layout-request.json</code>；小房间仅用于算法验收，不是合法居住配置建议。净尺寸、中心线和外包尺寸不同；AI 应说明选用的边界参考面。有限搜索没找到方案不代表全局无解。</p>
+<h2>5．按真实结果使用</h2>
+<p>本地概念图是实际生成的图像，不能当成施工图、规范认证或 AI 渲染效果的证明。新多边形墙壳保留真实门洞，但不推断楼板、玻璃、门扇、结构过梁或 MEP。家具平面通过也不代表净高、楼梯、电梯或搬运中旋转通过。</p>
+<p class="note">当前未配置：EnergyPlus/Radiance 年度或照度仿真引擎、云交接账号、模型 API。真实云往返和真实 token 基准均未运行；macOS/Linux 包尚未构建验收。缺条件会明确阻挡，不会把安装或模拟测试写成通过。</p>
+<p>渲染超时后保留原作业，先检查进程、回执和已有图像，不重新提交。原生建模还需目标软件认证连接、读取工作文档和单独预览/应用；这个案例不会自动改你的当前模型。</p>
+<p><a href="architecture-tasks.md">完整任务说明与边界</a> · <a href="package-flavors.md">基础包与可选包</a> · <a href="maintenance-release.md">维护与发行</a></p>
+</main></html>

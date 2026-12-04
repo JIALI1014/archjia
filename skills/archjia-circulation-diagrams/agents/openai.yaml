@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA 建筑流线汇报图"
+  short_description: "Build editable guest and service diagrams for WPS."
+  default_prompt: "Use $archjia-circulation-diagrams to turn a checked plan into an editable circulation diagram."

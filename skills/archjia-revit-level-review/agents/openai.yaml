@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revit 楼层与宿主复核"
+  short_description: "Check measured Revit storeys against the design schedule"
+  default_prompt: "使用 $archjia-revit-level-review 核对原生楼层、墙板宿主与原生类型。"

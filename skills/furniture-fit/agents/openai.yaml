@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA / Pascal Furniture Fit"
+  short_description: "Assess measured furniture footprints and gaps"
+  default_prompt: "Use $furniture-fit to handle my requested modeling workflow using verified current capabilities."

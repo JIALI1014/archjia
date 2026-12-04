@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA 建筑汇报交付"
+  short_description: "Review drawing clarity and portable WPS deck media."
+  default_prompt: "Use $archjia-ppt-delivery to check the architectural figures, sources and WPS playback in this presentation."

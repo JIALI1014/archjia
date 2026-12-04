@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA Photoshop 建筑表现"
+  short_description: "Create layered architectural Photoshop post-production."
+  default_prompt: "Use $archjia-photoshop-design to refine the architectural imagery in my current Photoshop document and deliver a layered PSD with source records."

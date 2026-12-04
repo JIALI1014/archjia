@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA InDesign 图册展板"
+  short_description: "Compose linked architectural InDesign publications."
+  default_prompt: "Use $archjia-indesign-publication to lay out an editable architectural booklet or exhibition board in my current InDesign document."

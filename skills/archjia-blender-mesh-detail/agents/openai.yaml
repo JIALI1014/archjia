@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 建筑构件深化"
+  short_description: "Detail and audit evaluated architectural meshes in Blender"
+  default_prompt: "使用 $archjia-blender-mesh-detail 深化建筑构件并检查求值后网格。"

@@ -1,0 +1,10 @@
+{
+  "schema_version": "archjia-cad-vendors/1",
+  "vendors": [
+    {"id":"autocad","name":"AutoCAD","executables":["acad.exe"],"display_names":["AutoCAD"],"progid_prefixes":["AutoCAD.Application"],"fallback_progids":["AutoCAD.Application","AutoCAD.Application.25.1","AutoCAD.Application.25","AutoCAD.Application.24.2","AutoCAD.Application.24.1","AutoCAD.Application.24","AutoCAD.Application.23.1","AutoCAD.Application.23","AutoCAD.Application.22","AutoCAD.Application.21","AutoCAD.Application.20"],"layouts":["Autodesk/AutoCAD */acad.exe"]},
+    {"id":"bricscad","name":"BricsCAD","executables":["bricscad.exe"],"display_names":["BricsCAD"],"progid_prefixes":["BricscadApp.AcadApplication"],"fallback_progids":["BricscadApp.AcadApplication"],"layouts":["Bricsys/BricsCAD*/bricscad.exe","BricsCAD*/bricscad.exe"]},
+    {"id":"zwcad","name":"ZWCAD","executables":["zwcad.exe"],"display_names":["ZWCAD"],"progid_prefixes":["ZWCAD.Application"],"fallback_progids":["ZWCAD.Application"],"layouts":["ZWSOFT/ZWCAD*/zwcad.exe","ZWCAD*/zwcad.exe"]},
+    {"id":"gstarcad","name":"GstarCAD","executables":["gcad.exe","GstarCAD.exe"],"display_names":["GstarCAD"],"progid_prefixes":["GstarCAD.Application"],"fallback_progids":["GstarCAD.Application"],"layouts":["Gstarsoft/GstarCAD*/gcad.exe","Gstarsoft/GstarCAD*/GstarCAD.exe","GstarCAD*/gcad.exe","GstarCAD*/GstarCAD.exe"]}
+  ],
+  "scope":"Existing ActiveX/COM sessions only. Discovery, registration and API member probes do not certify vendor/version native behavior. CoreConsole remains an AutoCAD-specific optional file backend."
+}

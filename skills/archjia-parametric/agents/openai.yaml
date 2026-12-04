@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA / Parametric Modeling"
+  short_description: "Build repeatable geometry with named parameters"
+  default_prompt: "Use $archjia-parametric to handle my requested modeling workflow using verified current capabilities."

@@ -1,0 +1,38 @@
+{
+  "schema_version": "archjia-adapted-skill-source/1",
+  "skill": "archjia-circulation-diagrams",
+  "source_repository": "https://github.com/softaworks/agent-toolkit",
+  "commit": "3027f20f3181758385a1bb8c022d4041dfb4de84",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "source_files": [
+    {
+      "path": "LICENSE",
+      "url": "https://github.com/softaworks/agent-toolkit/blob/3027f20f3181758385a1bb8c022d4041dfb4de84/LICENSE",
+      "bytes": 1072,
+      "sha256": "4b4447da5344f8b2d3a8a19ba8366d1ac7a24d9ab4690bd04576dc772ddf8321"
+    },
+    {
+      "path": "skills/mermaid-diagrams/SKILL.md",
+      "url": "https://github.com/softaworks/agent-toolkit/blob/3027f20f3181758385a1bb8c022d4041dfb4de84/skills/mermaid-diagrams/SKILL.md",
+      "bytes": 7479,
+      "sha256": "79bca3c767a821a28aa7d83a9673010b2066afa4889923ea5946153c8967e824"
+    },
+    {
+      "path": "skills/mermaid-diagrams/references/flowcharts.md",
+      "url": "https://github.com/softaworks/agent-toolkit/blob/3027f20f3181758385a1bb8c022d4041dfb4de84/skills/mermaid-diagrams/references/flowcharts.md",
+      "bytes": 9844,
+      "sha256": "73b599797659ced9211ab947e3d4aee4f3ef2bfb4c1aefcfd6537276d2a21f96"
+    }
+  ],
+  "adapted_files": [
+    "SKILL.md",
+    "build.cjs",
+    "example.json"
+  ],
+  "changes": [
+    "Adapted Mermaid flowchart guidance to checked plan circulation routes and an offline, native editable PPTX slide. Original package does not supply this exporter."
+  ],
+  "repository_stars_observed": 2728,
+  "observed_date": "2026-11-30"
+}

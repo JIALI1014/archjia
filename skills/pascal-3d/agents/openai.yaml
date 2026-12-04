@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA / Pascal 3D"
+  short_description: "Create and edit verified Pascal building scenes"
+  default_prompt: "Use $pascal-3d to handle my requested modeling workflow using verified current capabilities."

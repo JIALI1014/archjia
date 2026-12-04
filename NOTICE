@@ -1,0 +1,8 @@
+ArchJIA
+Copyright 2026 ArchJIA contributors.
+
+ArchJIA implements its local modeling workflow, native protocol and host adapters. This release uses separately licensed libraries, runtimes and selected reference components. Their authors and licenses remain in THIRD_PARTY_NOTICES.md and their component distributions. ArchJIA branding does not claim exclusive ownership of those components.
+
+Historical source and acceptance materials are retained in a separate provenance archive. They are not a statement that retired components remain in this selected release.
+
+Open-source preparation scope: historical foundation notices are retained verbatim in licenses/historical-foundation. File-level applicability is under review. This candidate does not claim exclusive authorship of all included work.

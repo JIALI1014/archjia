@@ -1,0 +1,155 @@
+{
+  "schema_version": "archjia-presentation/1",
+  "project": "建筑方案汇报 · ArchJIA 示例",
+  "author": "ArchJIA",
+  "audience": "建筑学生与方案评审",
+  "duration_minutes": 10,
+  "theme": "black-gold",
+  "language": "zh-CN",
+  "assets": [
+    {
+      "id": "plan",
+      "path": "assets/layout-top.png",
+      "kind": "diagram",
+      "caption": "随包示例 · 概念平面视图",
+      "source": "ArchJIA examples/generated/ArchJIA-layout-top.png；随包标准示例模型截图，非CAD导出或当前用户设计",
+      "view": "top",
+      "scale_note": "屏幕截图，无纸面比例证明"
+    },
+    {
+      "id": "axon",
+      "path": "assets/layout-axon.png",
+      "kind": "model",
+      "caption": "随包示例 · 轴测视图",
+      "source": "ArchJIA examples/generated/ArchJIA-layout-axon.png；随包标准示例截图，非当前用户设计",
+      "view": "axon"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "建筑方案设计汇报",
+      "subtitle": "ArchJIA 汇报工作流 · 本地功能示例",
+      "assets": [
+        "axon"
+      ],
+      "notes": "这是随包示例，不是实际项目设计。先介绍本次设计任务、对象、阶段与评审目标。"
+    },
+    {
+      "layout": "statement",
+      "title": "任务、场地与设计问题",
+      "body": [
+        "交代使用人群、场地条件与核心矛盾。",
+        "区分已知条件、设计假设和仍需核实的信息。",
+        "正式项目应补充真实区位、现状照片和来源。"
+      ],
+      "stage": "场地与问题",
+      "notes": "不要虚构日照、面积或法规结论。解释哪些证据支持设计问题。"
+    },
+    {
+      "layout": "process",
+      "title": "概念与体量推演",
+      "subtitle": "用连续步骤解释设计选择，而不是堆积关键词",
+      "assets": [
+        "plan",
+        "axon"
+      ],
+      "labels": [
+        "功能组织示例",
+        "空间体量示例"
+      ],
+      "body": [
+        "正式汇报替换为同视角、同尺度的三步概念过程。"
+      ],
+      "notes": "本页两张图展示同一随包示例的不同视图，不是有时间顺序的设计迭代。"
+    },
+    {
+      "layout": "drawings",
+      "title": "总平面与平立剖",
+      "assets": [
+        "plan",
+        "axon"
+      ],
+      "labels": [
+        "平面视图",
+        "轴测视图"
+      ],
+      "body": [
+        "本例未提供立面和剖面，正式汇报需补充真实图纸。"
+      ],
+      "notes": "逐一讲清入口、分区、交通、标高、空间关系；截图不能证明打印比例。"
+    },
+    {
+      "layout": "compare",
+      "title": "CAD 与建模结果对照",
+      "assets": [
+        "plan",
+        "axon"
+      ],
+      "labels": [
+        "平面资料",
+        "建模视图"
+      ],
+      "notes": "对照平面组织与空间关系。不要把没有来源的图元认定为原生CAD测量结果。"
+    },
+    {
+      "layout": "hero",
+      "title": "关键空间与材料策略",
+      "assets": [
+        "axon"
+      ],
+      "body": [
+        "选取能说明空间体验的关键视图。",
+        "材料、构造和性能需与真实模型或技术资料对应。"
+      ],
+      "notes": "本例仅为示例模型视图；正式项目需要材料说明和真实关键空间镜头。"
+    },
+    {
+      "layout": "statement",
+      "title": "效果图与设计表达",
+      "body": [
+        "正式项目加入D5或Blender等实际渲染输出。",
+        "标明镜头、阶段与素材来源，区分模型截图和效果图。",
+        "AI图像应标注概念表现，不当作模型建成证据。"
+      ],
+      "notes": "本例没有渲染图。讲解光影、尺度、材料与设计目标的对应关系。"
+    },
+    {
+      "layout": "metrics",
+      "title": "技术指标与依据",
+      "table": [
+        [
+          "项目",
+          "本例状态",
+          "正式汇报依据"
+        ],
+        [
+          "面积与净尺寸",
+          "未核验",
+          "原生模型或图纸量测"
+        ],
+        [
+          "日照与能耗",
+          "未模拟",
+          "真实计算报告"
+        ],
+        [
+          "图纸比例",
+          "未核验",
+          "纸张与标尺量测"
+        ]
+      ],
+      "notes": "本表列示证据状态，不提供虚构性能或面积结论。正式汇报改成真实数值、单位和来源。"
+    },
+    {
+      "layout": "closing",
+      "title": "方案回应与下一步",
+      "body": [
+        "回扣最初的设计问题，说明方案选择。",
+        "保留尚未解决的约束和下一阶段工作。"
+      ],
+      "subtitle": "设计判断，建立在可追溯的图纸与模型之上",
+      "notes": "总结时说明得到了什么证据、还有什么未验证；准备评审可能追问的问题。"
+    }
+  ]
+}

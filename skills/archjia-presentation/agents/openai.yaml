@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA 建筑方案汇报"
+  short_description: "完整建筑方案叙事、图纸与效果图排版、美化及可编辑PPT汇报输出"
+  default_prompt: "Use $archjia-presentation to prepare a complete architectural design presentation from reviewed drawings, model views and renders with editable slides, notes and source evidence."

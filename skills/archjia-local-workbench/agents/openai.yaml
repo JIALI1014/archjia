@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA 三维局部编辑"
+  short_description: "Preview and apply scoped edits to SketchUp or Rhino objects."
+  default_prompt: "Use $archjia-local-workbench to inspect my selected objects, preview the requested local change and verify the unaffected model."

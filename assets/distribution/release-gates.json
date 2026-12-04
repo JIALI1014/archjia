@@ -1,0 +1,23 @@
+{
+  "schema_version": "archjia-release-gates/1",
+  "channel": "developer-preview",
+  "package_checks": [
+    "allowlisted_payload",
+    "per-file-sha256",
+    "fresh-root-initialization",
+    "recipient-config-paths",
+    "isolated-host-plan",
+    "mcp-discovery",
+    "bundled-dependency-imports",
+    "license-and-source-inventory"
+  ],
+  "all_host_versions_live_verified": false,
+  "hundred_percent_behavioral_parity_claimed": false,
+  "recipient_checks_required": [
+    "software-version",
+    "license-login",
+    "owned-plugin-loaded",
+    "authenticated-handshake",
+    "active-document-read"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA"
+  short_description: "Operate verified local AI modeling workflows"
+  default_prompt: "Use $archjia to handle my requested modeling workflow using verified current capabilities."

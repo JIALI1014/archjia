@@ -1,0 +1,21 @@
+{
+  "author": {
+    "name": "ArchJIA"
+  },
+  "description": "ArchJIA native architectural AI modeling, scheme reporting and modular extensions.",
+  "interface": {
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Use ArchJIA to inspect the active model, model my design and verify the result."
+    ],
+    "developerName": "ArchJIA",
+    "displayName": "ArchJIA",
+    "shortDescription": "Architectural modeling, design reporting and verified local workflows."
+  },
+  "license": "Apache-2.0",
+  "mcpServers": "./.mcp.json",
+  "name": "archjia",
+  "requires_local_executor": true,
+  "skills": "./skills/",
+  "version": "0.8.0-preview"
+}

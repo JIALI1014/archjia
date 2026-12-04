@@ -1,0 +1,75 @@
+{
+  "source": "https://github.com/pascalorg/editor",
+  "commit": "559c0d16133b3aa82fa73b5e7ba42d49aaf160d4",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "skills/pascal-3d/SKILL.md",
+      "source_blob": "6da29b570908824464d303c5ff8459ab17f06a41",
+      "modified": true
+    },
+    {
+      "path": "skills/furniture-fit/SKILL.md",
+      "source_blob": "8f2f01252edb69d81ed673d7967a8e605b755783",
+      "modified": true
+    },
+    {
+      "path": "skills/pascal-3d/references/setup.md",
+      "source_blob": "363163cf7454354306be71591b23d52683c3ff94",
+      "modified": false
+    },
+    {
+      "path": "skills/pascal-3d/references/tool-workflows.md",
+      "source_blob": "9a21e503f3e22520858e118fbcbcac25d18dc089",
+      "modified": false
+    },
+    {
+      "path": "skills/furniture-fit/references/setup.md",
+      "source_blob": "496aec22128c4e4d55c1c015eaf7a89a7fad2868",
+      "modified": false
+    },
+    {
+      "path": "skills/furniture-fit/references/evidence-boundaries.md",
+      "source_blob": "252f07032c14571983dcd9f7812293784d8600e0",
+      "modified": false
+    },
+    {
+      "path": "skills/furniture-fit/references/report-template.md",
+      "source_blob": "48d782573a5542efc02477d24d29551b05a0d1db",
+      "modified": false
+    },
+    {
+      "path": "skills/furniture-fit/examples/clear-footprint.md",
+      "source_blob": "d523dcec275ab2c6f4f5db22fb163475f2888ef7",
+      "modified": false
+    },
+    {
+      "path": "skills/furniture-fit/examples/rotated-footprint-fails.md",
+      "source_blob": "78feb00fba5574bf0a46656ae904a1ac72fcafa5",
+      "modified": false
+    },
+    {
+      "path": "skills/furniture-fit/examples/all-tested-poses-fail.md",
+      "source_blob": "01ba0ccf209ddb5c4201160cfc85161bea085ad0",
+      "modified": false
+    },
+    {
+      "path": "skills/furniture-fit/examples/insufficient-evidence.md",
+      "source_blob": "69c70718b15e126e2af3cb7b38ba2554f152d75f",
+      "modified": false
+    },
+    {
+      "path": "skills/furniture-fit/examples/unproven-height-metadata.md",
+      "source_blob": "5afba09c198787fb7edaff9bb1004dbfa4acdaad",
+      "modified": false
+    },
+    {
+      "path": "skills/furniture-fit/examples/no-sign-in-dimension-precheck.md",
+      "source_blob": "a8ec844e894eba8fd43ceb44fe31f236f6b3fa6d",
+      "modified": false
+    }
+  ],
+  "modifications": [
+    "SKILL description narrowed to Pascal scope; ArchJIA integration note and UI title added; top-level compatibility relocated under metadata for local validator compatibility; original tool names and protocols retained."
+  ]
+}

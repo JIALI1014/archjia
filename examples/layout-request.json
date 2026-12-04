@@ -1,0 +1,43 @@
+{
+  "model_id": "archjia-demo",
+  "width_mm": 10000,
+  "depth_mm": 12000,
+  "corridor_width_mm": 1200,
+  "room_height_mm": 2800,
+  "seed": 12,
+  "max_candidates": 5,
+  "rooms": [
+    {
+      "id": "living",
+      "name": "起居室",
+      "min_area_m2": 20,
+      "target_area_m2": 30,
+      "min_width_mm": 3000,
+      "min_depth_mm": 3000
+    },
+    {
+      "id": "bedroom-a",
+      "name": "卧室 A",
+      "min_area_m2": 12,
+      "target_area_m2": 20,
+      "min_width_mm": 2400,
+      "min_depth_mm": 2800
+    },
+    {
+      "id": "bedroom-b",
+      "name": "卧室 B",
+      "min_area_m2": 12,
+      "target_area_m2": 20,
+      "min_width_mm": 2400,
+      "min_depth_mm": 2800
+    },
+    {
+      "id": "service",
+      "name": "服务区",
+      "min_area_m2": 8,
+      "target_area_m2": 18,
+      "min_width_mm": 2000,
+      "min_depth_mm": 2000
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "archjia-adapted-skill-source/1",
+  "skill": "archjia-rhino-solid-review",
+  "source_repository": "https://github.com/mcneel/rhino3dm",
+  "commit": "e036ec9281dc25a17affad3e9321ba40835ac196",
+  "review_date": "2026-11-30",
+  "repository_stars_snapshot": null,
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "source_files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1083,
+      "sha256": "f57a154acc534312b7e7b2bff29748bcef5e1202713b891759a027f7c015f0bd",
+      "url": "https://github.com/mcneel/rhino3dm/blob/e036ec9281dc25a17affad3e9321ba40835ac196/LICENSE"
+    },
+    {
+      "path": "tests/python/test_Brep.py",
+      "bytes": 5219,
+      "sha256": "6d4cb4ccd745a002bbab18c266e5954cbfdfc0b3f5c292eb6dce9e72ed10345c",
+      "url": "https://github.com/mcneel/rhino3dm/blob/e036ec9281dc25a17affad3e9321ba40835ac196/tests/python/test_Brep.py"
+    }
+  ],
+  "adapted_files": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "scripts/solid_review.py"
+  ],
+  "changes": [
+    "Architectural scope and ArchJIA native-document routing; local read-only review helper is new."
+  ],
+  "upstream_executors_shipped": false,
+  "native_host_behavior_verified_by_this_import": false
+}

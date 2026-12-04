@@ -1,0 +1,24 @@
+{
+  "schema_version": "archjia-source-fixtures/1",
+  "scope": "Only these exact full-file bytes; never exempt a directory or new content",
+  "fixtures": [
+    {
+      "path": "tests/test_release_contract.py",
+      "kind": "private-key",
+      "sha256": "8567a32ce8c19f8bdcd4c0bc57fae1c741b7e5aad4a61891cbdc6d09d232cb63",
+      "reason": "Reviewed fake marker and simulated-only credential strings used to test release-secret rejection; no functional private key or provider credential"
+    },
+    {
+      "path": "tests/test_release_jsonc.py",
+      "kind": "provider-api-key",
+      "sha256": "5c988a4f1d5bebed438b766e14cb330c1aa3dacda3eaa2a555e852a143968a1f",
+      "reason": "Reviewed fake marker and simulated-only credential strings used to test release-secret rejection; no functional private key or provider credential"
+    },
+    {
+      "path": "tests/test_release_jsonc.py",
+      "kind": "private-key",
+      "sha256": "5c988a4f1d5bebed438b766e14cb330c1aa3dacda3eaa2a555e852a143968a1f",
+      "reason": "Reviewed fake marker and simulated-only credential strings used to test release-secret rejection; no functional private key or provider credential"
+    }
+  ]
+}

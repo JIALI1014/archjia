@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA 多软件坐标与版本衔接"
+  short_description: "Check units, frames, native IDs and shared model revisions."
+  default_prompt: "Use $archjia-spatial-coordination to check the selected software observations before advancing this model revision."

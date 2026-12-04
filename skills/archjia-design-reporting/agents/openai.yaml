@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA 建筑方案汇报"
+  short_description: "组织完整建筑方案讲解、图纸证据、效果图与演讲节奏，形成清晰的汇报结构"
+  default_prompt: "使用 $archjia-design-reporting 为这个建筑方案组织完整汇报，检查图纸、建模与效果图证据，并准备可编辑演示和讲稿。"

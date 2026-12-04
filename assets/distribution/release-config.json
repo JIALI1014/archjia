@@ -1,0 +1,19 @@
+{
+  "schema_version": "archjia-release/1",
+  "product": "ArchJIA",
+  "name": "ArchJIA 新手小白配置包",
+  "version": "0.8.0-preview",
+  "platform": "windows-x64",
+  "channel": "developer-preview",
+  "portable_initialization": true,
+  "credentials_included": false,
+  "developer_models_included": false,
+  "host_applications_included": false,
+  "requires_host_document_handshake": true,
+  "bridge_protocol": "archjia.bridge/1",
+  "project_config_contract": "archjia-project-config/1",
+  "managed_layout_version": 1,
+  "python_abi": "cp313-win_amd64",
+  "runtime_cohort": "code-python-node-native-slot/1",
+  "native_document_handshake_required": true
+}

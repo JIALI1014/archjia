@@ -1,0 +1,7 @@
+{
+  "name": "archjia-presentation-provider",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned offline architectural presentation backend",
+  "dependencies": {"pptxgenjs": "4.0.1"}
+}

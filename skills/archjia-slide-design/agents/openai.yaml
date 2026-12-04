@@ -1,0 +1,5 @@
+interface:
+  display_name: "ArchJIA 建筑汇报设计"
+  short_description: "围绕完整建筑方案组织叙事、图面层级与讲解，让平立剖、建模过程和效果图共同支撑汇报"
+  default_prompt: "使用 $archjia-slide-design 将我的方案图纸、建模过程和效果图组织成有证据、有层级的建筑汇报。"
+

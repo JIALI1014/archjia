@@ -1,0 +1,33 @@
+{
+  "expected": [
+    {
+      "name": "L01",
+      "elevation_mm": 0
+    },
+    {
+      "name": "L02",
+      "elevation_mm": 6000
+    },
+    {
+      "name": "L03",
+      "elevation_mm": 10500
+    }
+  ],
+  "observed": [
+    {
+      "name": "L01",
+      "elevation_mm": 0,
+      "element_id": 101
+    },
+    {
+      "name": "L02",
+      "elevation_mm": 6000,
+      "element_id": 102
+    },
+    {
+      "name": "L03",
+      "elevation_mm": 10500,
+      "element_id": 103
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA / Native Editing"
+  short_description: "Edit native models with verified scene readback"
+  default_prompt: "Use $archjia-native-edit to handle my requested modeling workflow using verified current capabilities."

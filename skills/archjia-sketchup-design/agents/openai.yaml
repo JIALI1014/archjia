@@ -1,0 +1,5 @@
+interface:
+  display_name: "ArchJIA 建筑方案设计"
+  short_description: "从真实案例、空间关系和平剖协同出发，形成可解释、可核对的 SketchUp 建筑方案"
+  default_prompt: "使用 $archjia-sketchup-design 组织我的建筑方案，协调平面、剖面和模型证据，并准备汇报素材。"
+

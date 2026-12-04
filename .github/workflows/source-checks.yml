@@ -1,0 +1,79 @@
+name: Source checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_CONFIG_NOSYSTEM: "1"
+    steps:
+      # Official checkout pinned to a verified commit; read-only job token.
+      - name: Check out this event revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Check source candidate
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -B scripts/check_source_release.py --check-only
+
+      - name: Check skill structure without writing validation files
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import importlib.util
+          import json
+          import pathlib
+          import sys
+          sys.dont_write_bytecode = True
+          path = pathlib.Path("skills/validate_skills.py").resolve()
+          spec = importlib.util.spec_from_file_location("archjia_skill_check", path)
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          result = module.check()
+          print(json.dumps({
+              "ok": result["ok"],
+              "skill_count": result["skill_count"],
+              "yaml_parse": result["yaml_parse"],
+              "scope": result["scope"],
+              "errors": result["errors"],
+          }, ensure_ascii=False, indent=2))
+          raise SystemExit(0 if result["ok"] else 1)
+          PY
+
+      - name: Check scanner security regressions and source catalogue
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tests -p test_source_checker.py -v
+          python3 -B scripts/archjia.py --list-tools > /tmp/archjia-catalogue.json
+          python3 -B -c 'import json; d=json.load(open("/tmp/archjia-catalogue.json")); print("Tool catalogue entries:", len(d["tools"]))'
+
+      - name: State validation boundary
+        shell: bash
+        run: |
+          printf '%s\n' 'Source checks only. No CAD/SU/Rhino/Blender/Revit/D5/Adobe/WPS execution, image-model call, full binary rebuild or release publication was performed.'

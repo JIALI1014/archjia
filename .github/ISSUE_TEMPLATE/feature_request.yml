@@ -1,0 +1,30 @@
+name: 功能建议
+description: 以实际建筑任务说明目标、软件和验收方法。
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么建筑任务
+      description: 描述使用场景、当前阻塞和预期成果；不要提交客户敏感资料。
+    validations:
+      required: true
+  - type: textarea
+    id: target
+    attributes:
+      label: 涉及软件、版本及连接方式
+      description: 区分原生编辑、文件导入导出、单向同步和人工步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 如何证明功能完成
+      description: 建议一个可重复的最小案例、原生读回与可见结果。
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 相关项目或接口
+      description: 可提供官方文档或开源来源及许可证；不要上传未知授权代码或商业SDK。

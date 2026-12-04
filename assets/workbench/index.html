@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArchJIA · 三维局部编辑</title>
+<style>
+:root{color-scheme:dark;--bg:#10100f;--panel:#181817;--line:#33312c;--gold:#d4bd87;--muted:#a19f96;--fg:#edeae2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.55 'Segoe UI','Microsoft YaHei',sans-serif;padding:21px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}h1{font-size:22px;letter-spacing:-.7px;margin:0}h1 span{color:var(--gold)}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted)}.badge{border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:11px;color:var(--gold)}h2{font-size:13px;margin:0 0 12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:13px 0}.muted{color:var(--muted);font-size:12px}p{margin:8px 0}button,input,textarea{font:inherit}button{border:1px solid var(--line);background:#24231f;color:var(--fg);border-radius:7px;padding:9px 12px;cursor:pointer;transition:background .15s}button:hover{background:#373329}button.primary{background:var(--gold);color:#171510;border-color:var(--gold);font-weight:600}button:disabled{opacity:.42;cursor:default}.row{display:flex;gap:8px;align-items:center}.row button{flex:1}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid label{font-size:11px;color:var(--muted)}input[type=number]{width:100%;margin-top:5px;border:1px solid var(--line);background:#11110f;border-radius:6px;color:var(--fg);padding:8px}input:focus,textarea:focus{outline:1px solid var(--gold)}textarea{width:100%;resize:vertical;min-height:84px;border:1px solid var(--line);background:#11110f;border-radius:7px;padding:10px;color:var(--fg);margin:8px 0}input[type=color]{height:28px;width:42px;border:0;background:transparent}.section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.status{border-left:2px solid var(--gold);padding-left:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto}.danger{color:#e7ad9e}.foot{font-size:10px;color:var(--muted);margin:16px 0 0}.small{font-size:11px}.actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.actions button{padding:5px 9px;font-size:11px}.phase{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-bottom:12px}.phase strong{color:var(--gold);font-weight:500}#scope{font-size:12px;overflow-wrap:anywhere}.busy{opacity:.6;pointer-events:none}summary{cursor:pointer;color:var(--muted)}code{color:var(--gold);font-size:11px}body{max-width:680px;margin:auto}
+</style></head><body>
+<header><div><div class="eyebrow">LOCAL DESIGN WORKBENCH</div><h1>Arch<span>JIA</span></h1></div><div class="badge">局部编辑 · V1</div></header>
+<div class="phase"><strong>01 选择范围</strong><span>02 临时预览</span><span>03 确认应用</span></div>
+<section class="card"><h2>选择你要改变的部分</h2><p class="muted">先在原生三维视口选择完整组或组件。冻结后，工作台只允许修改这组对象；其余模型发生变化时，需要重新选择范围。</p><div class="row"><button id="freeze" class="primary">读取并冻结当前选择</button><button id="refresh">刷新</button></div><p id="scope" class="muted">尚未读取原生选区。</p></section>
+<section class="card" id="editor"><h2>局部调整</h2><div class="muted small">位移 · 世界坐标 / mm</div><div class="grid"><label>X<input id="tx" type="number" value="0" step="10"></label><label>Y<input id="ty" type="number" value="0" step="10"></label><label>Z<input id="tz" type="number" value="0" step="10"></label></div>
+<div class="section muted small">尺寸比例 · 以选区整体中心为基点</div><div class="grid"><label>X<input id="sx" type="number" value="1" min="0.01" max="10" step="0.05"></label><label>Y<input id="sy" type="number" value="1" min="0.01" max="10" step="0.05"></label><label>Z<input id="sz" type="number" value="1" min="0.01" max="10" step="0.05"></label></div>
+<div class="section row"><label style="flex:1">绕 Z 轴旋转 / °<input id="rz" type="number" value="0" min="-360" max="360" step="5" style="width:90px;padding:6px;background:#111;border:1px solid #333;color:#eee;border-radius:5px;margin-left:5px"></label><label class="row"><input type="checkbox" id="useColor">对象颜色<input type="color" id="color" value="#d4bd87"></label></div>
+<div class="actions"><button data-preset="move">X +150 mm</button><button data-preset="scale">整体放大 10%</button><button data-preset="reset">重置参数</button></div>
+<div class="section row"><button id="preview">在三维视口预览</button><button id="apply" class="primary" disabled>确认应用</button></div><p class="muted small">预览不写入正式模型。应用后可使用软件自身的撤销；不自动保存或覆盖模型文件。</p><button id="cancel" style="width:100%">取消临时预览</button></section>
+<section class="card"><h2>让当前 Codex 会话理解你的想法</h2><p class="muted">选区可由 ArchJIA 工具读取。在 Codex 中输入要求，或先把要求记录在此，之后让 Codex 读取待处理请求。</p><textarea id="prompt" maxlength="4000" placeholder="例如：选中的立面组沿 X 移动 150mm，其他构件保持原样。"></textarea><button id="submit" style="width:100%">记录到本地任务</button><p class="muted small">此按钮不调用模型 API，也不会自动向聊天窗口发送消息。按现有 Codex 会话的登录与工具权限执行。</p></section>
+<section class="card"><h2>当前原生状态</h2><div id="status" class="status" role="status">正在读取工作台状态…</div></section>
+<details class="foot"><summary>第一版范围</summary><p>仅完整对象的位移、正向比例、绕 Z 旋转和对象颜色。SU 仅顶层组/组件实例；Rhino 不处理块、子面或参考对象。工作台不会改写共享组件内部几何或共享材质定义。范围冻结后模型有变化时，旧计划会拒绝应用。</p></details>
+<script>
+(function(){'use strict';
+var state={scope:null,plan:null},pending=null,revision=0,consumedPlans=Object.create(null),invalidPlans=Object.create(null);
+var el=function(id){return document.getElementById(id)};
+var fields=['tx','ty','tz','sx','sy','sz','rz','useColor','color'];
+var controls=document.querySelectorAll('button,input,textarea');
+function syncControls(){
+  Array.prototype.forEach.call(controls,function(control){control.disabled=!!pending});
+  el('apply').disabled=!!pending||!state.plan;
+}
+function formSignature(){return JSON.stringify(fields.map(function(id){return id==='useColor'?el(id).checked:el(id).value}))}
+function waitingMessage(){
+  el('status').classList.add('danger');
+  el('status').textContent='尚未收到原生回执，面板保持锁定。请检查软件中的实际结果，不要重复应用。等待回执；如需恢复，请关闭并重新打开工作台，再刷新核验。';
+}
+function send(action,params){
+  if(pending)return false;
+  if(!window.sketchup||!window.sketchup.archjia_workbench_action){
+    el('status').textContent='此面板需要由 SketchUp 原生工作台打开。单独在浏览器打开不会连接软件或调用 AI。';
+    syncControls();return false;
+  }
+  var request={action:action,revision:revision,form:formSignature()};
+  pending=request;syncControls();
+  el('status').classList.remove('danger');el('status').textContent='正在读取或执行原生操作…';
+  // A timeout is an unknown native outcome, never permission to submit again.
+  request.timer=setTimeout(function(){if(pending===request)waitingMessage()},4000);
+  try{window.sketchup.archjia_workbench_action(JSON.stringify({action:action,params:params||{}}))}
+  catch(error){waitingMessage()}
+  return true;
+}
+function changes(){var v=function(id){var n=Number(el(id).value);if(!isFinite(n))throw Error('参数必须是有限数字');return n};var c={translation_mm:[v('tx'),v('ty'),v('tz')],scale:[v('sx'),v('sy'),v('sz')],rotation_z_deg:v('rz')};if(el('useColor').checked)c.color=el('color').value;return c}
+window.ArchJIAWorkbench={receive:function(raw){
+  // Only the single outstanding callback may update this panel. Duplicate or
+  // unsolicited receipts cannot revive an already consumed plan.
+  if(!pending)return false;
+  var data=raw;
+  if(typeof data==='string'){try{data=JSON.parse(data)}catch(error){waitingMessage();return false}}
+  if(!data||typeof data!=='object'){waitingMessage();return false}
+  var result=data.result||data;
+  if(!result||typeof result!=='object'){waitingMessage();return false}
+  var request=pending;clearTimeout(request.timer);pending=null;
+  if(data.ok===false||result.ok===false||data.error){
+    state.plan=null;syncControls();el('status').textContent=JSON.stringify(data,null,2);el('status').classList.add('danger');return false;
+  }
+  el('status').classList.remove('danger');
+  if(result.scope_id!==undefined)state.scope=result.scope_id;
+  if(result.scope&&result.scope.scope_id)state.scope=result.scope.scope_id;
+  if((Object.prototype.hasOwnProperty.call(result,'scope')&&!result.scope)||result.scope_valid_for_document===false){state.scope=null;state.plan=null}
+  var plan=null;
+  if(result.plan&&result.plan.state==='preview')plan=result.plan.plan_id;
+  else if(result.plan_id&&(result.plan_state==='preview'||result.state==='preview'))plan=result.plan_id;
+  var stale=request.revision!==revision||request.form!==formSignature();
+  if(plan&&stale)invalidPlans[plan]=true;
+  state.plan=state.scope&&plan&&!stale&&!consumedPlans[plan]&&!invalidPlans[plan]&&request.action!=='apply'&&request.action!=='cancel'&&
+    (!result.scope||!result.scope.requires_refreeze)&&result.source_current!==false?plan:null;
+  el('scope').textContent=state.scope?'已冻结范围 '+state.scope:'尚未冻结选区';
+  el('status').textContent=(stale?'参数已变化；旧预览不能应用，请重新预览。\n':'')+JSON.stringify(result,null,2);
+  syncControls();return true;
+}};
+function invalidate(){revision++;if(state.plan)invalidPlans[state.plan]=true;state.plan=null;syncControls()}
+fields.forEach(function(id){el(id).addEventListener('input',invalidate);el(id).addEventListener('change',invalidate)});
+el('freeze').onclick=function(){if(pending)return;state.scope=null;state.plan=null;send('freeze',{})};
+el('refresh').onclick=function(){send('status',{})};
+el('preview').onclick=function(){
+  if(pending)return;
+  try{if(!state.scope)throw Error('请先冻结当前选择');var value=changes();state.plan=null;send('preview',{scope_id:state.scope,changes:value})}
+  catch(error){el('status').textContent=error.message}
+};
+el('apply').onclick=function(){
+  if(pending||!state.plan)return;
+  var plan=state.plan;state.plan=null;consumedPlans[plan]=true;syncControls();
+  send('apply',{plan_id:plan});
+};
+el('cancel').onclick=function(){if(pending)return;state.plan=null;send('cancel',{})};
+el('submit').onclick=function(){
+  if(pending)return;
+  if(!state.scope){el('status').textContent='请先冻结选择，再记录修改要求。';return}
+  send('submit',{scope_id:state.scope,prompt:el('prompt').value});
+};
+Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'),function(button){button.onclick=function(){
+  if(pending)return;
+  invalidate();var key=button.getAttribute('data-preset');
+  if(key==='move')el('tx').value=150;
+  if(key==='scale')['sx','sy','sz'].forEach(function(id){el(id).value=1.1});
+  if(key==='reset'){['tx','ty','tz','rz'].forEach(function(id){el(id).value=0});['sx','sy','sz'].forEach(function(id){el(id).value=1});el('useColor').checked=false}
+}});
+syncControls();send('status',{});
+})();
+</script></body></html>

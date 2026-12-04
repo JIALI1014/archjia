@@ -1,0 +1,41 @@
+{
+  "schema_version": "archjia-adapted-skill-source/1",
+  "skill": "archjia-revit-level-review",
+  "source_repository": "https://github.com/Nice3point/revit-skills",
+  "commit": "abc56575092af1ca143844be9a78f81d35396cc0",
+  "review_date": "2026-11-30",
+  "repository_stars_snapshot": 25,
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "source_files": [
+    {
+      "path": "LICENSE",
+      "sha256": "0337af956463a465f0da5ead944d74013b9fca840980ff96e69700de793efbb9",
+      "bytes": 1067,
+      "url": "https://github.com/Nice3point/revit-skills/blob/abc56575092af1ca143844be9a78f81d35396cc0/LICENSE"
+    },
+    {
+      "path": "plugins/revit-api/skills/revit-element-collector/SKILL.md",
+      "sha256": "9f9623f2cf3e07c4213a1a20232d5c63f9ab283e2786dee81049df7356cce7c9",
+      "bytes": 5949,
+      "url": "https://github.com/Nice3point/revit-skills/blob/abc56575092af1ca143844be9a78f81d35396cc0/plugins/revit-api/skills/revit-element-collector/SKILL.md"
+    },
+    {
+      "path": "plugins/revit-api/skills/revit-element-and-parameter-access/SKILL.md",
+      "sha256": "6476b747b3e8520f9db4be53b66da24bf976ce59f4010af996f2af3b16b5528e",
+      "bytes": 3686,
+      "url": "https://github.com/Nice3point/revit-skills/blob/abc56575092af1ca143844be9a78f81d35396cc0/plugins/revit-api/skills/revit-element-and-parameter-access/SKILL.md"
+    }
+  ],
+  "adapted_files": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "examples/three-levels.json",
+    "scripts/check_levels.py"
+  ],
+  "changes": [
+    "Adapted to architectural tasks with existing native document routing; local QA script newly written."
+  ],
+  "upstream_executors_shipped": false,
+  "native_host_behavior_verified_by_this_import": false
+}

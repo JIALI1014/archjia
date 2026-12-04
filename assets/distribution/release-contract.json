@@ -1,0 +1,181 @@
+{
+  "schema_version": "archjia-release-contract/1",
+  "product": "ArchJIA",
+  "contract_revision": 1,
+  "release_version": "0.8.0-preview",
+  "platform": "windows-x64",
+  "compatibility": {
+    "bridge_protocol": "archjia.bridge/1",
+    "project_config_contract": "archjia-project-config/1",
+    "managed_layout_version": 1,
+    "python_abi": "cp313-win_amd64",
+    "runtime_cohort": "code-python-node-native-slot/1",
+    "native_document_handshake_required": true
+  },
+  "required_common": [
+    "release-config.json",
+    "release-contract.json",
+    "release-contract.schema.json",
+    "release-evidence.json",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "required_application": [
+    "AGENTS.md",
+    ".mcp.json",
+    ".codex-plugin/plugin.json",
+    "config/archjia.json",
+    "core/native.py",
+    "core/managed_runtime.py",
+    "mcp/archjia_server.py",
+    "scripts/setup.py",
+    "scripts/release_contract.py",
+    "scripts/release_signing.py",
+    "runtime/python/python.exe",
+    "runtime/python/python313.dll",
+    "runtime/python/python313.zip",
+    "runtime/python/LICENSE.txt",
+    "assets/plugins/archjia_bridge.rbz",
+    "scripts/presentation_workflow.py",
+    "Presentation ArchJIA.cmd",
+    "extensions/presentation.py",
+    "skills/archjia-presentation/SKILL.md",
+    "skills/archjia-design-reporting/SKILL.md",
+    "scripts/report_pdf.py",
+    "scripts/live_workflow.py",
+    "Live Workflow ArchJIA.cmd",
+    "docs/live-workflow.md",
+    "docs/release-0.4.7.md",
+    "docs/release-0.4.8.md",
+    "scripts/coordination_workflow.py",
+    "core/spatial_exchange.py",
+    "core/drawing_layout.py",
+    "core/ifc_coordination.py",
+    "skills/archjia-spatial-coordination/SKILL.md",
+    "skills/archjia-cad-paper-layout/SKILL.md",
+    "skills/archjia-openbim-issues/SKILL.md",
+    "docs/coordination-workflow.md",
+    "docs/release-0.5.0.md",
+    "core/adobe_bridge.py",
+    "core/graphics_reporting.py",
+    "core/graphics_asset_worker.py",
+    "extensions/adobe.py",
+    "bridges/adobe/worker.ps1",
+    "docs/graphics-reporting-workflow.md",
+    "docs/release-0.6.0.md",
+    "skills/archjia-photoshop-design/SKILL.md",
+    "skills/archjia-illustrator-diagrams/SKILL.md",
+    "skills/archjia-indesign-publication/SKILL.md",
+    "extensions/workbench.py",
+    "bridges/sketchup/workbench.rb",
+    "bridges/rhino/workbench.py",
+    "assets/workbench/index.html",
+    "skills/archjia-local-workbench/SKILL.md",
+    "docs/local-workbench.md",
+    "docs/release-0.7.0.md",
+    "extensions/design_canvas.py",
+    "core/design_canvas.py",
+    "core/design_canvas_server.py",
+    "core/design_canvas_worker.py",
+    "assets/design-canvas/index.html",
+    "skills/archjia-design-canvas/SKILL.md",
+    "docs/design-canvas.md",
+    "docs/release-0.8.0.md"
+  ],
+  "required_full": [
+    "runtime/node/node.exe",
+    "runtime/node/LICENSE",
+    "providers/presentation/package.json",
+    "providers/presentation/package-lock.json",
+    "providers/presentation/source-lock.json",
+    "providers/presentation/LICENSE-PptxGenJS.txt",
+    "providers/presentation/build.cjs",
+    "providers/presentation/node_modules/pptxgenjs/dist/pptxgen.cjs.js"
+  ],
+  "optional_packs": {
+    "interop": {
+      "requires_packs": [],
+      "prefixes": [
+        "runtime/site-packages/",
+        "runtime/interop-site/"
+      ],
+      "exact_paths": [
+        "runtime/interop-lock.json",
+        "requirements.optional.lock.txt"
+      ]
+    },
+    "engineering": {
+      "requires_packs": [
+        "interop"
+      ],
+      "prefixes": [
+        "runtime/backends-site/",
+        "runtime/backend-licenses/"
+      ],
+      "exact_paths": [
+        "runtime/backends-lock.json",
+        "runtime/backends-requirements.lock.txt"
+      ]
+    },
+    "scene": {
+      "requires_packs": [],
+      "prefixes": [
+        "runtime/node/",
+        "runtime/pascal/",
+        "tools/npm/",
+        "providers/presentation/"
+      ],
+      "exact_paths": []
+    },
+    "render": {
+      "requires_packs": [],
+      "prefixes": [
+        "runtime/provider-artifacts/",
+        "providers/comfyui/"
+      ],
+      "exact_paths": [
+        "tools/pip.pyz"
+      ]
+    }
+  },
+  "channels": {
+    "developer-preview": {
+      "requires_prerelease_version": true,
+      "code_tests_required": true,
+      "final_integrity_required": true
+    },
+    "stable": {
+      "requires_prerelease_version": false,
+      "code_tests_required": true,
+      "final_integrity_required": true,
+      "independent_windows_required": true,
+      "native_matrix_required": true,
+      "production_https_required": true,
+      "publisher_signing_required": true
+    }
+  },
+  "promotion": {
+    "stable_enabled": false,
+    "reason": "Independent clean Windows, production HTTPS operations and publisher signing evidence are not configured."
+  },
+  "operational_status": {
+    "production_https_feed": "NOT_CONFIGURED",
+    "publisher_identity": "NOT_INDEPENDENTLY_VERIFIED",
+    "authenticode": "UNSIGNED",
+    "sketchup_official_rbz_signing": "UNSIGNED",
+    "cryptographic_self_test_is_production_identity": false
+  },
+  "acceptance_matrix": [
+    "code-tests-and-source-freeze",
+    "final-artifact-integrity",
+    "same-machine-recipient",
+    "managed-joint-runtime-rollback",
+    "owned-component-failure-recovery",
+    "explicit-removal-plan",
+    "independent-clean-windows",
+    "native-host-version-document",
+    "production-feed-rotation-revocation",
+    "publisher-signing"
+  ]
+}

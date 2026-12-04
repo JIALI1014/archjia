@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA IFC 问题定位与复查"
+  short_description: "Track IFC identity, placement and revision issues by GUID."
+  default_prompt: "Use $archjia-openbim-issues to locate and recheck issues in these actual IFC project exports."

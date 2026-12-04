@@ -1,0 +1,2517 @@
+{
+  "schema_version": "archjia-tool-catalog/1",
+  "tools": [
+    {
+      "name": "archjia_sketchup_run_archjia_script",
+      "title": "Sketchup Run Archjia Script",
+      "description": "ArchJIA sketchup run archjia script. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "script_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{64}$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "script_path",
+          "sha256",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_bridge_status",
+      "title": "Bridge Status",
+      "description": "ArchJIA bridge status. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_cad_get_document_info",
+      "title": "Cad Get Document Info",
+      "description": "ArchJIA cad get document info. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_cad_open_drawing",
+      "title": "Cad Open Drawing",
+      "description": "ArchJIA cad open drawing. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "drawing_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "drawing_path",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_cad_run_command",
+      "title": "Cad Run Command",
+      "description": "ArchJIA cad run command. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "command",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_cad_load_bridge",
+      "title": "Cad Load Bridge",
+      "description": "ArchJIA cad load bridge. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_rhino_bridge_status",
+      "title": "Rhino Bridge Status",
+      "description": "ArchJIA rhino bridge status. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_rhino_get_document_info",
+      "title": "Rhino Get Document Info",
+      "description": "ArchJIA rhino get document info. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_rhino_get_selection",
+      "title": "Rhino Get Selection",
+      "description": "ArchJIA rhino get selection. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_rhino_audit_archjia_model",
+      "title": "Rhino Audit Archjia Model",
+      "description": "ArchJIA rhino audit archjia model. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_rhino_create_box",
+      "title": "Rhino Create Box",
+      "description": "ArchJIA rhino create box. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "position_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "dimensions_mm": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "layer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "name",
+          "position_mm",
+          "dimensions_mm",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_rhino_transform_object",
+      "title": "Rhino Transform Object",
+      "description": "ArchJIA rhino transform object. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "object_id": {
+            "type": "string",
+            "pattern": "^[{]?[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}[}]?$"
+          },
+          "translation_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rotation_deg": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "scale": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "object_id",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_rhino_set_material",
+      "title": "Rhino Set Material",
+      "description": "ArchJIA rhino set material. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "object_id": {
+            "type": "string",
+            "pattern": "^[{]?[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}[}]?$"
+          },
+          "material_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "object_id",
+          "material_name",
+          "color",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_rhino_delete_object",
+      "title": "Rhino Delete Object",
+      "description": "ArchJIA rhino delete object. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "object_id": {
+            "type": "string",
+            "pattern": "^[{]?[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}[}]?$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "object_id",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_rhino_export_document",
+      "title": "Rhino Export Document",
+      "description": "ArchJIA rhino export document. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "output_path",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_rhino_capture_view",
+      "title": "Rhino Capture View",
+      "description": "ArchJIA rhino capture view. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "view": {
+            "enum": [
+              "current",
+              "front",
+              "right",
+              "top",
+              "axon"
+            ]
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 4096
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 4096
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "output_path",
+          "view",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_rhino_run_archjia_script",
+      "title": "Rhino Run Archjia Script",
+      "description": "ArchJIA rhino run archjia script. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "script_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{64}$"
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 200
+          },
+          "expected_process_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_document_runtime_serial_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_document_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 3600
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "script_path",
+          "sha256",
+          "task_id",
+          "expected_process_id",
+          "expected_document_runtime_serial_number",
+          "expected_document_path",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_bridge_status",
+      "title": "Blender Bridge Status",
+      "description": "ArchJIA blender bridge status. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_get_scene_info",
+      "title": "Blender Get Scene Info",
+      "description": "ArchJIA blender get scene info. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_get_context",
+      "title": "Blender Get Context",
+      "description": "ArchJIA blender get context. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_get_selection",
+      "title": "Blender Get Selection",
+      "description": "ArchJIA blender get selection. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_create_box",
+      "title": "Blender Create Box",
+      "description": "ArchJIA blender create box. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "position_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "dimensions_mm": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "collection": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "name",
+          "position_mm",
+          "dimensions_mm",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_transform_entity",
+      "title": "Blender Transform Entity",
+      "description": "ArchJIA blender transform entity. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "object_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "translation_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rotation_deg": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "scale": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "object_name",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_set_material",
+      "title": "Blender Set Material",
+      "description": "ArchJIA blender set material. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "object_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "material_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "object_name",
+          "material_name",
+          "color",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_delete_entity",
+      "title": "Blender Delete Entity",
+      "description": "ArchJIA blender delete entity. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "object_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "object_name",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_generate_model",
+      "title": "Blender Generate Model",
+      "description": "ArchJIA blender generate model. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model": {
+            "type": "object"
+          },
+          "confirmed": {
+            "const": true
+          },
+          "material_map": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_create_named_views",
+      "title": "Blender Create Named Views",
+      "description": "ArchJIA blender create named views. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmed": {
+            "const": true
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "front",
+                "right",
+                "top",
+                "axon"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 4,
+            "uniqueItems": true
+          },
+          "collection": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_capture_view",
+      "title": "Blender Capture View",
+      "description": "ArchJIA blender capture view. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "view": {
+            "enum": [
+              "current",
+              "front",
+              "right",
+              "top",
+              "axon"
+            ]
+          },
+          "overwrite": {
+            "type": "boolean"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 4096
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 4096
+          },
+          "confirmed": {
+            "const": true
+          },
+          "collection": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "output_path",
+          "view",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_save_scene",
+      "title": "Blender Save Scene",
+      "description": "ArchJIA blender save scene. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "overwrite": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "const": true
+          },
+          "copy": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "output_path",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_export_scene",
+      "title": "Blender Export Scene",
+      "description": "ArchJIA blender export scene. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "overwrite": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "const": true
+          },
+          "collection": {
+            "type": "string"
+          },
+          "selected_only": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "output_path",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_blender_run_archjia_script",
+      "title": "Blender Run Archjia Script",
+      "description": "ArchJIA blender run archjia script. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "script_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{64}$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "script_path",
+          "sha256",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_revit_bridge_status",
+      "title": "Revit Bridge Status",
+      "description": "ArchJIA revit bridge status. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_revit_get_document_info",
+      "title": "Revit Get Document Info",
+      "description": "ArchJIA revit get document info. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_revit_get_selection",
+      "title": "Revit Get Selection",
+      "description": "ArchJIA revit get selection. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_revit_list_element_types",
+      "title": "Revit List Element Types",
+      "description": "ArchJIA revit list element types. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "enum": [
+              "wall",
+              "floor",
+              "door",
+              "window",
+              "column",
+              "beam"
+            ]
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_revit_create_level",
+      "title": "Revit Create Level",
+      "description": "ArchJIA revit create level. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmed": {
+            "const": true
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 200
+          },
+          "expected_process_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_document_runtime_id": {
+            "type": "integer"
+          },
+          "expected_document_path": {
+            "type": "string",
+            "minLength": 5
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "elevation_mm": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "confirmed",
+          "task_id",
+          "expected_process_id",
+          "expected_document_runtime_id",
+          "expected_document_path",
+          "name",
+          "elevation_mm"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_revit_create_wall",
+      "title": "Revit Create Wall",
+      "description": "ArchJIA revit create wall. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmed": {
+            "const": true
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 200
+          },
+          "expected_process_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_document_runtime_id": {
+            "type": "integer"
+          },
+          "expected_document_path": {
+            "type": "string",
+            "minLength": 5
+          },
+          "start_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "end_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "height_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "level_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "wall_type_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "structural": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "confirmed",
+          "task_id",
+          "expected_process_id",
+          "expected_document_runtime_id",
+          "expected_document_path",
+          "start_mm",
+          "end_mm",
+          "height_mm",
+          "level_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_revit_create_floor",
+      "title": "Revit Create Floor",
+      "description": "ArchJIA revit create floor. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmed": {
+            "const": true
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 200
+          },
+          "expected_process_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_document_runtime_id": {
+            "type": "integer"
+          },
+          "expected_document_path": {
+            "type": "string",
+            "minLength": 5
+          },
+          "polygon_mm": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 3,
+            "maxItems": 10000
+          },
+          "level_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "floor_type_id": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "confirmed",
+          "task_id",
+          "expected_process_id",
+          "expected_document_runtime_id",
+          "expected_document_path",
+          "polygon_mm",
+          "level_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_revit_move_elements",
+      "title": "Revit Move Elements",
+      "description": "ArchJIA revit move elements. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmed": {
+            "const": true
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 200
+          },
+          "expected_process_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_document_runtime_id": {
+            "type": "integer"
+          },
+          "expected_document_path": {
+            "type": "string",
+            "minLength": 5
+          },
+          "element_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          },
+          "translation_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "confirmed",
+          "task_id",
+          "expected_process_id",
+          "expected_document_runtime_id",
+          "expected_document_path",
+          "element_ids",
+          "translation_mm"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_revit_delete_elements",
+      "title": "Revit Delete Elements",
+      "description": "ArchJIA revit delete elements. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmed": {
+            "const": true
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 200
+          },
+          "expected_process_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_document_runtime_id": {
+            "type": "integer"
+          },
+          "expected_document_path": {
+            "type": "string",
+            "minLength": 5
+          },
+          "element_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "confirmed",
+          "task_id",
+          "expected_process_id",
+          "expected_document_runtime_id",
+          "expected_document_path",
+          "element_ids"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_revit_export_view",
+      "title": "Revit Export View",
+      "description": "ArchJIA revit export view. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_path": {
+            "type": "string",
+            "minLength": 5
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 4096,
+            "default": 2000
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "output_path",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_cad_prepare_professional_plan",
+      "title": "Cad Prepare Professional Plan",
+      "description": "ArchJIA cad prepare professional plan. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "plan_path",
+          "output_path",
+          "receipt_path"
+        ],
+        "properties": {
+          "plan_path": {
+            "type": "string"
+          },
+          "output_path": {
+            "type": "string"
+          },
+          "receipt_path": {
+            "type": "string"
+          },
+          "apply_source_dimensions": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_audit_wall_topology",
+      "title": "Cad Audit Wall Topology",
+      "description": "ArchJIA cad audit wall topology. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "plan_path"
+        ],
+        "properties": {
+          "plan_path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_get_image_plan_contract",
+      "title": "Cad Get Image Plan Contract",
+      "description": "ArchJIA cad get image plan contract. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_diagnose",
+      "title": "Cad Diagnose",
+      "description": "ArchJIA cad diagnose. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "launch": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_status",
+      "title": "Cad Status",
+      "description": "ArchJIA cad status. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "launch": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_export_context",
+      "title": "Cad Export Context",
+      "description": "ArchJIA cad export context. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "output_path"
+        ],
+        "properties": {
+          "output_path": {
+            "type": "string"
+          },
+          "drawing_path": {
+            "type": "string"
+          },
+          "launch": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_create_image_plan_template",
+      "title": "Cad Create Image Plan Template",
+      "description": "ArchJIA cad create image plan template. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "output_path"
+        ],
+        "properties": {
+          "output_path": {
+            "type": "string"
+          },
+          "source_image": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_validate_image_plan",
+      "title": "Cad Validate Image Plan",
+      "description": "ArchJIA cad validate image plan. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "plan_path"
+        ],
+        "properties": {
+          "plan_path": {
+            "type": "string"
+          },
+          "minimum_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_audit_construction_standards",
+      "title": "Cad Audit Construction Standards",
+      "description": "ArchJIA cad audit construction standards. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "plan_path"
+        ],
+        "properties": {
+          "plan_path": {
+            "type": "string"
+          },
+          "standard_profile_path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_preview_image_plan",
+      "title": "Cad Preview Image Plan",
+      "description": "ArchJIA cad preview image plan. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "plan_path",
+          "preview_path"
+        ],
+        "properties": {
+          "plan_path": {
+            "type": "string"
+          },
+          "preview_path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_draw_image_plan",
+      "title": "Cad Draw Image Plan",
+      "description": "ArchJIA cad draw image plan. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "plan_path",
+          "confirmed"
+        ],
+        "properties": {
+          "plan_path": {
+            "type": "string"
+          },
+          "report_path": {
+            "type": "string"
+          },
+          "save_as": {
+            "type": "string"
+          },
+          "standard_profile_path": {
+            "type": "string"
+          },
+          "launch": {
+            "type": "boolean",
+            "default": false
+          },
+          "use_active_document": {
+            "type": "boolean",
+            "default": false,
+            "description": "Use the current CAD drawing; never create a replacement document or change its units."
+          },
+          "force": {
+            "type": "boolean",
+            "default": false
+          },
+          "confirmed": {
+            "const": true
+          },
+          "expected_process_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_document_key": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{64}$"
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3600,
+            "default": 60,
+            "description": "Bounded COM operation budget in seconds. A timed-out write is uncertain and must not be replayed."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_verify_image_plan_render",
+      "title": "Cad Verify Image Plan Render",
+      "description": "ArchJIA cad verify image plan render. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "plan_path",
+          "report_path"
+        ],
+        "properties": {
+          "plan_path": {
+            "type": "string"
+          },
+          "report_path": {
+            "type": "string"
+          },
+          "live": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_sync_image_plan_dimensions",
+      "title": "Cad Sync Image Plan Dimensions",
+      "description": "ArchJIA cad sync image plan dimensions. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "plan_path",
+          "report_path",
+          "confirmed"
+        ],
+        "properties": {
+          "plan_path": {
+            "type": "string"
+          },
+          "report_path": {
+            "type": "string"
+          },
+          "confirmed": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_cad_export_pdf_proof",
+      "title": "Cad Export Pdf Proof",
+      "description": "ArchJIA cad export pdf proof. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "plan_path",
+          "report_path",
+          "output_path",
+          "confirmed"
+        ],
+        "properties": {
+          "plan_path": {
+            "type": "string"
+          },
+          "report_path": {
+            "type": "string"
+          },
+          "output_path": {
+            "type": "string"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {}
+    },
+    {
+      "name": "archjia_sketchup_bridge_status",
+      "title": "Sketchup Bridge Status",
+      "description": "ArchJIA sketchup bridge status. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_sketchup_get_scene_info",
+      "title": "Sketchup Get Scene Info",
+      "description": "ArchJIA sketchup get scene info. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_sketchup_get_selection",
+      "title": "Sketchup Get Selection",
+      "description": "ArchJIA sketchup get selection. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_sketchup_create_box",
+      "title": "Sketchup Create Box",
+      "description": "ArchJIA sketchup create box. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "position_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "dimensions_mm": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "tag": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "name",
+          "position_mm",
+          "dimensions_mm",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_sketchup_transform_entity",
+      "title": "Sketchup Transform Entity",
+      "description": "ArchJIA sketchup transform entity. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "translation_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rotation_deg": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "scale": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "entity_id",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_sketchup_set_material",
+      "title": "Sketchup Set Material",
+      "description": "ArchJIA sketchup set material. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "material_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "entity_id",
+          "material_name",
+          "color",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_sketchup_delete_entity",
+      "title": "Sketchup Delete Entity",
+      "description": "ArchJIA sketchup delete entity. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entity_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "entity_id",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_sketchup_export_scene",
+      "title": "Sketchup Export Scene",
+      "description": "ArchJIA sketchup export scene. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "output_path",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_sketchup_capture_view",
+      "title": "Sketchup Capture View",
+      "description": "ArchJIA sketchup capture view. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "view": {
+            "enum": [
+              "current",
+              "front",
+              "right",
+              "top",
+              "axon"
+            ]
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 4096,
+            "default": 2000
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 4096,
+            "default": 1600
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "output_path",
+          "view",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_sketchup_run_modeling_script",
+      "title": "Sketchup Run Modeling Script",
+      "description": "ArchJIA sketchup run modeling script. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "script_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{64}$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "script_path",
+          "sha256",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_link_get_contract",
+      "title": "Link Get Contract",
+      "description": "ArchJIA link get contract. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_link_diagnose",
+      "title": "Link Diagnose",
+      "description": "ArchJIA link diagnose. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_link_extract_model",
+      "title": "Link Extract Model",
+      "description": "ArchJIA link extract model. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_root": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32760
+          },
+          "include_hidden": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_link_prepare_drawing",
+      "title": "Link Prepare Drawing",
+      "description": "ArchJIA link prepare drawing. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write. Optional drawing_mode=annotated prepares a full source-derived drawing with editable annotations; preparation alone is not a native CAD or physical PDF scale receipt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_root": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32760
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "plan",
+              "section",
+              "elevation"
+            ],
+            "default": "plan"
+          },
+          "base_elevation_mm": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0,
+            "default": 0
+          },
+          "cut_height_mm": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0,
+            "default": 1200
+          },
+          "section_axis": {
+            "type": "string",
+            "enum": [
+              "x",
+              "y"
+            ]
+          },
+          "section_position_mm": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "front",
+              "right",
+              "back",
+              "left"
+            ]
+          },
+          "project_title": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "output_scale": {
+            "type": "number",
+            "enum": [
+              20,
+              25,
+              50,
+              75,
+              100,
+              125,
+              150,
+              200
+            ],
+            "default": 50
+          },
+          "role_overrides": {
+            "type": "object",
+            "maxProperties": 10000,
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "wall",
+                "door",
+                "window",
+                "column",
+                "furniture",
+                "equipment",
+                "grid",
+                "annotation",
+                "geometry"
+              ]
+            }
+          },
+          "include_hidden": {
+            "type": "boolean",
+            "default": false
+          },
+          "snapshot_path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32760
+          },
+          "drawing_mode": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "annotated"
+            ],
+            "default": "basic",
+            "description": "basic keeps the original ArchJIA cut/wireframe convention. annotated adds source-bound dimensions, source table and title block, plan-band edges and full face/edge elevation; section/elevation use absolute world Z."
+          }
+        },
+        "required": [
+          "snapshot_path"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_link_draw_prepared",
+      "title": "Link Draw Prepared",
+      "description": "ArchJIA link draw prepared. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_root": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32760
+          },
+          "job_path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32760
+          },
+          "confirmed": {
+            "type": "boolean",
+            "const": true
+          },
+          "save_dwg": {
+            "type": "boolean",
+            "description": "Defaults to true for a new drawing and false for use_active_document=true. Explicit true saves this same target as a new job drawing.dwg; existing files are never overwritten."
+          },
+          "use_active_document": {
+            "type": "boolean",
+            "default": false,
+            "description": "Use the current CAD drawing; never create a replacement document or change its units."
+          },
+          "expected_process_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_document_key": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{64}$"
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3600,
+            "default": 60,
+            "description": "Bounded COM operation budget in seconds. A timed-out write is uncertain and must not be replayed."
+          }
+        },
+        "required": [
+          "job_path",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_link_run_workflow",
+      "title": "Link Run Workflow",
+      "description": "ArchJIA link run workflow. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write. Optional drawing_mode=annotated prepares a full source-derived drawing with editable annotations; preparation alone is not a native CAD or physical PDF scale receipt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_root": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32760
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "plan",
+              "section",
+              "elevation"
+            ],
+            "default": "plan"
+          },
+          "base_elevation_mm": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0,
+            "default": 0
+          },
+          "cut_height_mm": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0,
+            "default": 1200
+          },
+          "section_axis": {
+            "type": "string",
+            "enum": [
+              "x",
+              "y"
+            ]
+          },
+          "section_position_mm": {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "front",
+              "right",
+              "back",
+              "left"
+            ]
+          },
+          "project_title": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "output_scale": {
+            "type": "number",
+            "enum": [
+              20,
+              25,
+              50,
+              75,
+              100,
+              125,
+              150,
+              200
+            ],
+            "default": 50
+          },
+          "role_overrides": {
+            "type": "object",
+            "maxProperties": 10000,
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "wall",
+                "door",
+                "window",
+                "column",
+                "furniture",
+                "equipment",
+                "grid",
+                "annotation",
+                "geometry"
+              ]
+            }
+          },
+          "include_hidden": {
+            "type": "boolean",
+            "default": false
+          },
+          "confirmed": {
+            "type": "boolean",
+            "const": true
+          },
+          "save_dwg": {
+            "type": "boolean",
+            "description": "Defaults to true for a new drawing and false for use_active_document=true. Explicit true saves this same target as a new job drawing.dwg; existing files are never overwritten."
+          },
+          "drawing_mode": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "annotated"
+            ],
+            "default": "basic",
+            "description": "basic keeps the original ArchJIA cut/wireframe convention. annotated adds source-bound dimensions, source table and title block, plan-band edges and full face/edge elevation; section/elevation use absolute world Z."
+          },
+          "use_active_document": {
+            "type": "boolean",
+            "default": false,
+            "description": "Use the current CAD drawing; never create a replacement document or change its units."
+          },
+          "expected_process_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_document_key": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{64}$"
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3600,
+            "default": 60,
+            "description": "Bounded COM operation budget in seconds. A timed-out write is uncertain and must not be replayed."
+          }
+        },
+        "required": [
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_link_verify_job",
+      "title": "Link Verify Job",
+      "description": "ArchJIA link verify job. Read the actual document or local evidence; report unavailable hosts accurately.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "output_root": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32760
+          },
+          "job_path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32760
+          }
+        },
+        "required": [
+          "job_path"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "archjia_sketchup_run_script",
+      "title": "Sketchup Run Script",
+      "description": "ArchJIA sketchup run script. Requires the requested output/change to be confirmed. Inspect the document and do not replay an uncertain write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "script_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{64}$"
+          },
+          "confirmed": {
+            "const": true
+          }
+        },
+        "required": [
+          "script_path",
+          "sha256",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

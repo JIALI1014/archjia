@@ -1,0 +1,10 @@
+ArchJIA 0.8.0-preview · 开源候选源码
+
+本目录用于本地审查和后续建立源码仓库，不是带运行环境的新手小白配置包，也尚未批准公开。
+先看 README.md、docs/SOURCE_DEVELOPMENT.md 和 docs/OPEN_SOURCE_RELEASE_CHECKLIST.md。
+可以用已有 Python 3.13 执行：python -B scripts/check_source_release.py --check-only
+源码没有捆绑 Python/Node、商业宿主、SDK、模型、录屏、机器令牌或现成的客户端连接。
+因此不要把本目录的 Install ArchJIA.cmd 当成可直接双击的完整版安装包。
+完整运行包后续作为单独审查的 Release 附件，依赖和授权需分别准备。
+32项技能、166个工具表示当前目录范围，不表示所有软件与版本都已经实机通过。
+根 LICENSE/NOTICE、逐技能许可证与来源记录必须保留；历史基础通知位于 licenses/historical-foundation，适用文件仍需来源复核。

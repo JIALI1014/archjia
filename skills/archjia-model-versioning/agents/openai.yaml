@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA / Model Versions"
+  short_description: "Preserve model variants and compare evidence"
+  default_prompt: "Use $archjia-model-versioning to handle my requested modeling workflow using verified current capabilities."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rhino 构件实体验收"
+  short_description: "Audit architectural Rhino solids and document units"
+  default_prompt: "使用 $archjia-rhino-solid-review 复核目标构件的闭合、单位与公差。"

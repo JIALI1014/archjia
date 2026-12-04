@@ -1,0 +1,32 @@
+{
+  "schema_version": "archjia-adapted-skill-source/1",
+  "skill": "archjia-cad-sheet-qa",
+  "source_repository": "https://github.com/Haruhi764/OmniCAD-Skill",
+  "commit": "0dabd4021a6f272784b6dac548a4ca0ac4b92f2b",
+  "review_date": "2026-11-30",
+  "stars_displayed": 294,
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "adapted_files": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "scripts/dxf_sheet.py"
+  ],
+  "source_files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "09ac2a929a6ef87f506690e4bda32491508efc19dd75414847bebad6e72b6da3",
+      "bytes": 3928,
+      "url": "https://github.com/Haruhi764/OmniCAD-Skill/blob/0dabd4021a6f272784b6dac548a4ca0ac4b92f2b/SKILL.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "8841847f8132e634e340946fb808a6a48c68a4b728961197c33bdb5cd6c49d8f",
+      "bytes": 1083,
+      "url": "https://github.com/Haruhi764/OmniCAD-Skill/blob/0dabd4021a6f272784b6dac548a4ca0ac4b92f2b/LICENSE"
+    }
+  ],
+  "changes": [
+    "Adapted upstream design guidance for ArchJIA native document routing. Added original local quality checks and retained original source licensing."
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA CAD 纸空间与比例"
+  short_description: "Create locked CAD paper viewports and check drawing scale."
+  default_prompt: "Use $archjia-cad-paper-layout to prepare and verify a paper layout for this drawing copy."

@@ -1,0 +1,24 @@
+{
+  "schema_version": "archjia-platform-capabilities/1",
+  "windows": {
+    "architecture": "x64",
+    "primary": true,
+    "hosts": [
+      "sketchup",
+      "rhino",
+      "revit",
+      "blender",
+      "cad"
+    ]
+  },
+  "macos": {
+    "source_route": true,
+    "windows_binaries_usable": false,
+    "live_verified": false
+  },
+  "linux": {
+    "live_verified": false
+  },
+  "computer_use": "Provided by the AI environment, not this ZIP",
+  "ai_model_weights_included": false
+}

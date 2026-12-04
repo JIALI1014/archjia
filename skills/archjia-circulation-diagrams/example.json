@@ -1,0 +1,11 @@
+{
+  "title": "到达与分流",
+  "source": "教学示例 · 假设首层平面 A02 · R01",
+  "columns": [
+    [{"id":"dropoff","text":"南侧落客区"},{"id":"service","text":"后勤入口"}],
+    [{"id":"lobby","text":"迎宾大堂"},{"id":"receiving","text":"后场收货区"}],
+    [{"id":"guest_lift","text":"客梯厅"},{"id":"service_lift","text":"服务梯厅"}],
+    [{"id":"room","text":"客房层"},{"id":"linen","text":"布草间"}]
+  ],
+  "edges": [["dropoff","lobby"],["lobby","guest_lift"],["guest_lift","room"],["service","receiving"],["receiving","service_lift"],["service_lift","linen"]]
+}

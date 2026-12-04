@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA · CAD 尺寸复核"
+  short_description: "Draft editable CAD dimensions and check drawing readbacks"
+  default_prompt: "Use $archjia-cad-sheet-qa to draft and verify editable drawing dimensions in the project units."

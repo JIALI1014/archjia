@@ -1,0 +1,33 @@
+ArchJIA 新手小白配置包（Windows x64）
+
+1. 把整个 ZIP 解压到一个固定目录，例如 D:\ArchJIA。不要直接在压缩软件里运行，也不要只复制某个脚本。
+2. 双击 Install ArchJIA.cmd，等待安装与检查结果。没有安装目标建模软件时，先自行安装并完成正版软件的登录/许可证步骤。
+3. 在支持本地项目的 AI 工具中打开整个解压目录，输入：
+
+识别并配置这个 ArchJIA 项目，检测我电脑已安装的 SketchUp / Rhino / Revit / Blender / CAD，部署对应的 ArchJIA 插件，检查真实连接和当前工作文档，然后按我的要求建模。
+
+也可以先打开项目让 AI 读取 AGENTS.md 并执行 ArchJIA.AutoConfigure.ps1。
+Codex 使用项目级 MCP 与技能配置；出现项目信任提示时请自行审阅选择。配置后重新打开项目/新会话，再让 AI 检查工具是否已加载。
+
+看到“待处理”不代表安装损坏。软件未启动、未打开文档、许可证/登录、版本不匹配、已有未保存文档或端口占用，都需要按具体原因处理。
+部署完成和真实连接是两个状态；只有认证握手并读取当前文档成功，才报告对应软件可建模。
+
+常用入口：
+Install ArchJIA.cmd    安装/初始化本项目并部署已发现软件的自有入口
+Check ArchJIA.cmd      检查当前状态
+Repair ArchJIA.cmd     修复自己的入口，不覆盖其它插件
+Generate Layout.cmd   先生成本地户型候选和预览
+Snapshot ArchJIA.cmd / Rollback ArchJIA.cmd  代码快照/回滚
+Update ArchJIA.cmd / Uninstall ArchJIA.cmd   更新检查/卸载预览
+Recipient Check ArchJIA.cmd   安装后记录第二机自动验收，不启动软件或改模型
+
+先告诉 AI 软件名称、单位、尺寸、层数、空间功能、已有模型是否需要保留。所有测试/生成结果使用独立目录；不能把一份概念方案自动当成施工图。
+
+本包包含 ArchJIA 代码、11项技能、MCP、桥接、Python、可分发的基础与工程依赖、Node/Pascal等组件。可选后端需分别满足运行条件。
+不包含 CAD、SketchUp、Rhino、Revit、Blender 软件本体、商业许可证、AI工具账号或模型权重。
+需要界面操作时，AI使用当前环境真实可用的Computer Use工具；本包不自带桌面控制驱动。
+
+开发者预览版。各软件版本范围和当前验收状态见“新手小白配置教程.html”和 reports/ArchJIA-发布审查摘要.html。
+第二台干净 Windows 的实机验收尚待执行；本包提供 docs/recipient-windows-acceptance.md 的逐步清单，不用本机隔离测试替代。
+本包不包含开发者的工作模型、私有令牌或测试记录；首次初始化会在本机生成独立连接凭据。
+前台品牌为ArchJIA；第三方组件仍保留其原作者、许可和必要署名，详见THIRD_PARTY_NOTICES.md与licenses。

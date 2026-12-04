@@ -1,0 +1,63 @@
+{
+  "schema_version": "archjia-adapted-skill-source/1",
+  "skill": "archjia-slide-design",
+  "source_repository": "https://github.com/vedraut/slidesage",
+  "commit": "2bbeebd9d31be79aad818938306f0bd4d615b515",
+  "review_date": "2026-11-26",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "source_files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "a89e68cbeeb80119909c2f499d5cfffe79c670d194ffc6327485bf30b746704a",
+      "bytes": 7486,
+      "url": "https://github.com/vedraut/slidesage/blob/2bbeebd9d31be79aad818938306f0bd4d615b515/SKILL.md"
+    },
+    {
+      "path": "references/narrative-frameworks.md",
+      "sha256": "2f7e6b8bcfb47635c36561db0c4bd47172183013c97eac7b263e14a7146c62fc",
+      "bytes": 3020,
+      "url": "https://github.com/vedraut/slidesage/blob/2bbeebd9d31be79aad818938306f0bd4d615b515/references/narrative-frameworks.md"
+    },
+    {
+      "path": "references/slide-patterns.md",
+      "sha256": "edf496d8b762f2c4e13af4580185b962ed0ff1300662e7fe0ae8b89fd73a9fc4",
+      "bytes": 3477,
+      "url": "https://github.com/vedraut/slidesage/blob/2bbeebd9d31be79aad818938306f0bd4d615b515/references/slide-patterns.md"
+    },
+    {
+      "path": "references/chart-design.md",
+      "sha256": "b6c8d2bfba86f39197e532271895bf086c55403a7d95403ed66004a9924fa054",
+      "bytes": 1999,
+      "url": "https://github.com/vedraut/slidesage/blob/2bbeebd9d31be79aad818938306f0bd4d615b515/references/chart-design.md"
+    },
+    {
+      "path": "references/qa-checklist.md",
+      "sha256": "93e0afdcbaf0748576e189063a6767ff1433824834b8710f1299e234d97dcdb4",
+      "bytes": 1906,
+      "url": "https://github.com/vedraut/slidesage/blob/2bbeebd9d31be79aad818938306f0bd4d615b515/references/qa-checklist.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "ddf3890594ebd7f68431c7005deff2f374a40f4d4ae63692c7e61bf7b272ac2e",
+      "bytes": 1065,
+      "url": "https://github.com/vedraut/slidesage/blob/2bbeebd9d31be79aad818938306f0bd4d615b515/LICENSE"
+    }
+  ],
+  "adapted_files": [
+    "SKILL.md",
+    "references/architecture-storyboard.md",
+    "agents/openai.yaml"
+  ],
+  "changes": [
+    "Adapted narrative, page hierarchy, chart and visual-review principles to full architectural scheme reports.",
+    "Coverage includes CAD plans/elevations/sections, model development, analysis, structure/envelope intent, renderings, notes and conclusions.",
+    "Uses the existing ArchJIA PPT builder/schema; did not ship a second renderer, npm tree or animation injector.",
+    "Removed business/education-specific mandatory schemas and English punctuation checks.",
+    "Retained MIT license and credited source files."
+  ],
+  "upstream_executors_shipped": false,
+  "upstream_executors_executed": false,
+  "new_host_bridge_installed": false,
+  "native_host_behavior_verified_by_this_import": false
+}

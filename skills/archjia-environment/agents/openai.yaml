@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA / Environment"
+  short_description: "Diagnose bridge and optional provider readiness"
+  default_prompt: "Use $archjia-environment to handle my requested modeling workflow using verified current capabilities."

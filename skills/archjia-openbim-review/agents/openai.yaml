@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA / OpenBIM Review"
+  short_description: "Inspect IFC evidence and scope model reviews"
+  default_prompt: "Use $archjia-openbim-review to handle my requested modeling workflow using verified current capabilities."

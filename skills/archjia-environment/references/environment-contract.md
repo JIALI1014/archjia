@@ -1,0 +1,17 @@
+# Environment and readiness
+
+The independently implemented native adapters use `archjia.bridge/1`; [native bridge routing](../../archjia/references/native-bridges.md) lists their paths and default ports. Check software discovery, adapter deployment, authenticated handshake, current document and authorized operation separately. Report the exact failed stage and diagnostic code.
+
+An executable may lack a usable license. A bridge may exist on disk but not be loaded in the current process. Revit source may require an unavailable matching SDK build. A reachable render service may lack its checkpoint. A Python library import may succeed while an external simulation engine is absent.
+
+`connect_hosts.py check/connect --hosts ...` aggregates only selected targets. Its 0/2/1 exit statuses distinguish requested backend readiness, environment blockers and program/argument failure. Default targets exclude Revit. For CAD `cad_backend:file`, `file_backend_ready` and `requested_backend_ready` are signed-engine preflight, while `connected`, `document_read_verified` and `modeling_ready` stay false; native file-job receipts prove submitted execution separately. Preserve an explicit user backend choice when diagnosing.
+
+Read `archjia_provider_status`, `archjia_backend_status` and `archjia_pascal_status` for their distinct capability families. Status inspection does not authorize a Pascal connector reset, provider download, cloud upload or test model.
+
+Use ArchJIA's documented setup for the selected adapter. Preserve unrelated plugins and global configuration. Do not kill a host, discard unsaved work or change global loading/security policies to obtain a green status. If a host UI action is required, use the actual environment's Computer Use skill and observe the selected app/window.
+
+For CAD, read [vendor adapters](../../../docs/cad-vendors.md). `scripts/cad_interactive_diagnostic.py` distinguishes registration, GUI binary identity, process elevation and an actual existing COM document; it never repairs the vendor installation. `scripts/windows_process_access.py` only reads elevation. An inaccessible administrator session must not cause automatic AI-client elevation. Keep an explicitly selected file backend intact.
+
+For Rhino, `scripts/rhino_diagnostics.py` reads bounded text logs, startup receipts and a fresh document handshake. Logs that register a Python language do not prove a script executed. Project settings `rhino_python_engine` (`auto`/`cpython`/`ironpython`) and `rhino_dotnet_runtime` (`auto`/`netfx`/`netcore`) select an explicit NEW-session route; they do not reset an existing session or alter the global Rhino runtime. Startup or engine failure does not authorize replaying an unknown write. CLI startup uses the native Windows macro quoting documented by the vendor; delimiter-bearing project paths fail explicitly rather than becoming commands.
+
+For an existing Rhino window use the documented in-session macro for the selected engine, not a replacement process. Normal text input in Rhino's actual command prompt is necessary: setting a RichEdit value through accessibility can echo a command without executing it. After a paste, observe first because Rhino can execute macros immediately; do not add Enter on an empty prompt and replay the previous command. Confirm a current-PID engine/start receipt and an authenticated document read. The detailed existing-window procedure and bounded .NET7 read-only evidence are in [host setup](../../../docs/host-setup.md).

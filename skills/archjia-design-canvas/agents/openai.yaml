@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA 建筑截图设计画布"
+  short_description: "Edit viewport images before changing native building models."
+  default_prompt: "Use $archjia-design-canvas to read my selected image task, create a visual alternative and return it to the canvas without changing the native model."

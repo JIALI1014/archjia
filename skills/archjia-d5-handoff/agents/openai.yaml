@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA D5 渲染交接"
+  short_description: "通过官方同步路线组织模型和相机交接，核对真实D5导出图并准备方案汇报素材"
+  default_prompt: "使用 $archjia-d5-handoff 检查这个项目的D5交接条件，整理模型、材质、相机与真实导出图，再交给方案汇报流程。"

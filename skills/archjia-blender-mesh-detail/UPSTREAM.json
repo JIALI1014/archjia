@@ -1,0 +1,40 @@
+{
+  "schema_version": "archjia-adapted-skill-source/1",
+  "skill": "archjia-blender-mesh-detail",
+  "source_repository": "https://github.com/arjun988/blender-skills",
+  "commit": "904f095d8f36a6e72adaebb08d07f884a074743d",
+  "review_date": "2026-11-30",
+  "repository_stars_snapshot": 5396,
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "source_files": [
+    {
+      "path": "LICENSE",
+      "sha256": "693a17a74eacc8ad849d248356fba7fab357b0bef5c94f783029033ab2d950d7",
+      "bytes": 1084,
+      "url": "https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/LICENSE"
+    },
+    {
+      "path": ".claude/skills/archviz/SKILL.md",
+      "sha256": "3b74d2914d7ff31a017d1948fca6c746676f71b4ab80bc87c25c9a7aca1d28b8",
+      "bytes": 2000,
+      "url": "https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/archviz/SKILL.md"
+    },
+    {
+      "path": ".claude/skills/hard-surface/SKILL.md",
+      "sha256": "353ea5be095fd3cc9d3b4651a23087e3b20b43eb8a0759f99c227031ae96cb37",
+      "bytes": 5599,
+      "url": "https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/hard-surface/SKILL.md"
+    }
+  ],
+  "adapted_files": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "scripts/mesh_review.py"
+  ],
+  "changes": [
+    "Adapted to architectural tasks with existing native document routing; local QA script newly written."
+  ],
+  "upstream_executors_shipped": false,
+  "native_host_behavior_verified_by_this_import": false
+}

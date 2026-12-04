@@ -1,0 +1,62 @@
+{
+  "schema_version": "archjia-adapted-skill-source/1",
+  "skill": "archjia-sketchup-design",
+  "source_repository": "https://github.com/Mentat-Uran/sketchup-architect-skill",
+  "commit": "8be9ec80359cd90a7cfc5d9b03d2b0cf86188772",
+  "review_date": "2026-11-26",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "source_files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "94915ca04c5df199b1bcc8f3fd7c911a885405f5d8157cbbf57ed1cbd4e0cd11",
+      "bytes": 7160,
+      "url": "https://github.com/Mentat-Uran/sketchup-architect-skill/blob/8be9ec80359cd90a7cfc5d9b03d2b0cf86188772/SKILL.md"
+    },
+    {
+      "path": "references/architectural-design.md",
+      "sha256": "4278065c5daa2fdf3bc9fc2fa150178418a66e05a7a6c31b29cf620ae11c816a",
+      "bytes": 8798,
+      "url": "https://github.com/Mentat-Uran/sketchup-architect-skill/blob/8be9ec80359cd90a7cfc5d9b03d2b0cf86188772/references/architectural-design.md"
+    },
+    {
+      "path": "references/precedent-research.md",
+      "sha256": "37950ec017109e29b1a724044b57b0f3d721d1f7092b49a70f45548583e63871",
+      "bytes": 12657,
+      "url": "https://github.com/Mentat-Uran/sketchup-architect-skill/blob/8be9ec80359cd90a7cfc5d9b03d2b0cf86188772/references/precedent-research.md"
+    },
+    {
+      "path": "references/project-continuity.md",
+      "sha256": "67434a0f1d00237f6f25034db29f2252561e45772ebc9f4b38b649dafce03252",
+      "bytes": 7305,
+      "url": "https://github.com/Mentat-Uran/sketchup-architect-skill/blob/8be9ec80359cd90a7cfc5d9b03d2b0cf86188772/references/project-continuity.md"
+    },
+    {
+      "path": "references/model-qa-delivery.md",
+      "sha256": "39afe3316e6fb8a8c3d02d0e83344127953d43da386e11937e16b7901b1e9c53",
+      "bytes": 10251,
+      "url": "https://github.com/Mentat-Uran/sketchup-architect-skill/blob/8be9ec80359cd90a7cfc5d9b03d2b0cf86188772/references/model-qa-delivery.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "b9cab7d787ba91fbfed6d7c8af438fac17134c748957cd3e385207c1e8902aab",
+      "bytes": 1069,
+      "url": "https://github.com/Mentat-Uran/sketchup-architect-skill/blob/8be9ec80359cd90a7cfc5d9b03d2b0cf86188772/LICENSE"
+    }
+  ],
+  "adapted_files": [
+    "SKILL.md",
+    "references/design-evidence.md",
+    "agents/openai.yaml"
+  ],
+  "changes": [
+    "Replaced broad upstream orchestration with an architecture-design skill using current ArchJIA document-bound tools.",
+    "Adapted precedent research, gross/net bookkeeping, coordinated plan/section reasoning and evidence handoff for architectural reporting.",
+    "Did not ship upstream Ruby executors, offline audit helpers, external source-library paths or desktop automation.",
+    "Retained upstream MIT license and credited source files; no claim of upstream host code acceptance."
+  ],
+  "upstream_executors_shipped": false,
+  "upstream_executors_executed": false,
+  "new_host_bridge_installed": false,
+  "native_host_behavior_verified_by_this_import": false
+}

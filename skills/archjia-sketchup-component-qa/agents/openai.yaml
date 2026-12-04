@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchJIA · SketchUp 构件细化"
+  short_description: "Detail window assemblies and verify saved SketchUp models"
+  default_prompt: "Use $archjia-sketchup-component-qa for editable facade components and verified SketchUp model inventory."

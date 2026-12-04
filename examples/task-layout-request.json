@@ -1,0 +1,21 @@
+{
+  "model_id": "task-home",
+  "dimension_mode": "outer",
+  "boundary_mm": [[0, 0], [10000, 0], [10000, 8000], [6000, 8000], [6000, 5000], [0, 5000]],
+  "wall_thickness_mm": 200,
+  "wall_height_mm": 2800,
+  "grid_mm": 1000,
+  "max_search_nodes": 20000,
+  "max_placement_checks_per_room": 10000,
+  "max_candidates": 3,
+  "minimum_door_clear_width_mm": 800,
+  "minimum_circulation_clear_width_mm": 900,
+  "rooms": [
+    {"id": "bed", "name": "卧室", "min_clear_width_mm": 1800, "min_clear_depth_mm": 1800, "min_clear_area_m2": 3.24, "target_clear_area_m2": 3.24, "size_options_mm": [[1800, 1800]]},
+    {"id": "living", "name": "起居室", "min_clear_width_mm": 1800, "min_clear_depth_mm": 1800, "min_clear_area_m2": 3.24, "target_clear_area_m2": 3.24, "size_options_mm": [[1800, 1800]]}
+  ],
+  "circulation": [{"id": "hall", "x_mm": 100, "y_mm": 100, "width_mm": 9800, "depth_mm": 2000}],
+  "obstacles": [],
+  "adjacency": [{"a": "bed", "b": "living", "minimum_shared_length_mm": 2000}],
+  "entry": {"node_id": "hall", "point_mm": [5000, 0], "clear_width_mm": 800}
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "archjia-adapted-skill-source/1",
+  "skill": "archjia-blender-visuals",
+  "source_repository": "https://github.com/EL4CTEO/blender-skills",
+  "commit": "1a1cc6c49312f9f370aae86f52b7b907f29c94f6",
+  "review_date": "2026-11-26",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "source_files": [
+    {
+      "path": "skills/blender-core/SKILL.md",
+      "sha256": "85c6161bf7a8e648735bd04957caba76f5e9c7b8506b38afd8496cc795563789",
+      "bytes": 7964,
+      "url": "https://github.com/EL4CTEO/blender-skills/blob/1a1cc6c49312f9f370aae86f52b7b907f29c94f6/skills/blender-core/SKILL.md"
+    },
+    {
+      "path": "skills/blender-lighting-lookdev/SKILL.md",
+      "sha256": "adce74e508559230cd078bf658374a66ed1faa8a975eccfa196ea6d5a59e1e54",
+      "bytes": 5418,
+      "url": "https://github.com/EL4CTEO/blender-skills/blob/1a1cc6c49312f9f370aae86f52b7b907f29c94f6/skills/blender-lighting-lookdev/SKILL.md"
+    },
+    {
+      "path": "skills/blender-asset-qa/SKILL.md",
+      "sha256": "968e4435eeba040f0952cc335c8e9e7182e1d7008aa4295f202ddb836fa49ec9",
+      "bytes": 5185,
+      "url": "https://github.com/EL4CTEO/blender-skills/blob/1a1cc6c49312f9f370aae86f52b7b907f29c94f6/skills/blender-asset-qa/SKILL.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064,
+      "url": "https://github.com/EL4CTEO/blender-skills/blob/1a1cc6c49312f9f370aae86f52b7b907f29c94f6/LICENSE"
+    }
+  ],
+  "adapted_files": [
+    "SKILL.md",
+    "references/architecture-visuals.md",
+    "agents/openai.yaml"
+  ],
+  "changes": [
+    "Adapted architectural camera, look-development and intent-aware multi-view quality guidance.",
+    "Kept upstream Blender 5.2+/5.3 API details version-specific; require inspection of actual recipient host APIs.",
+    "Did not ship upstream runners, geometry correction scripts, collection-replacement scripts or blender-mcp integration.",
+    "Removed mandatory global scene transforms, game/print budgets and unrelated character workflows; preserve native document and requested scope.",
+    "Retained MIT license and credited source files."
+  ],
+  "upstream_executors_shipped": false,
+  "upstream_executors_executed": false,
+  "new_host_bridge_installed": false,
+  "native_host_behavior_verified_by_this_import": false
+}

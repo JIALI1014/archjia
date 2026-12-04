@@ -1,0 +1,43 @@
+---
+name: archjia
+description: Operate ArchJIA native architectural modeling, constrained layouts, semantic box editing, CAD drawing preparation and optional engineering or scene providers using verified local capabilities.
+---
+
+# ArchJIA
+
+Resolve the project root from this skill's location (`skills/archjia`). Start with `runtime/python/python.exe -B scripts/discover.py search "HOST TASK"`; read selected exact schemas with `describe TOOL_NAME` and refresh the target host with `status HOST`. Follow [efficient workflow](../archjia-efficient-workflow/SKILL.md) for the four-gateway MCP profile and bounded references. Full `scripts/archjia.py --list-tools` and `--check` remain available for complete audits. A listed tool, deployed bridge and authenticated document read are separate states. Only report modeling ready for the intended host after its real handshake and document inspection pass.
+
+The project uses its own `archjia.bridge/1` transport, token and adapters. Read [native bridges](references/native-bridges.md) when connecting or choosing a host. Native calls use the user's requested software; a disconnected host does not authorize moving the task to another application. Tool calls can use the persistent MCP broker or `--tool NAME --params ABSOLUTE_JSON_PATH`. Keep tokens out of output.
+
+Select the relevant route:
+
+- Create or edit host objects: [native editing](../archjia-native-edit/SKILL.md). Read the current document and actual IDs, apply the authorized change, then inspect native results.
+- Edit a frozen selection in the native SU/Rhino viewport: [local 3D workbench](../archjia-local-workbench/SKILL.md). Open the floating panel, freeze whole objects, preview typed changes and apply once under actual user authorization. Panel prompts are local drafts for the current MCP client; the panel does not automatically call an AI API.
+- Capture SU/Rhino views into an image canvas, select a picture or region and request visual changes: [design canvas](../archjia-design-canvas/SKILL.md). Use the current client's actual image-editing capability, then register the real output as a new card. Visual proposals need user review before a separately authorized native model change.
+- Generate a room program: `archjia_layout_generate`, select a candidate, optionally `archjia_layout_build_shell`, then sync preview and authorized apply. Read [current workflows](references/current-workflows.md) and [architectural review](references/architectural-review.md).
+- Shared building semantics, six-domain concept review, quantified comparison or render-task preparation: discover `architecture`, `architect review`, `design compare` or `render prepare`; see [architecture workflow](../../docs/architecture-workflow.md). Preparation writes reviewed scripts and artifacts; execute separately against the intended document.
+- Interpret a raster/PDF source plan: [plan understanding](../archjia-plan-understanding/SKILL.md). New local formats are `archjia-plan/1` and `archjia-snapshot/1`; old formats need reviewed conversion.
+- Derive CAD views from a native snapshot: discover `link prepare drawing`. For linework with source-bound dimensions, a source table and title block, select `drawing_mode:"annotated"`; retain `basic` for the established wireframe contract. Read [annotated orthographic drawing](../../docs/annotated-orthographic.md) for height-band projection, role overrides and absolute-world-Z conventions. Preparing the drawing and executing it in CAD are separate operations; `output_scale` alone does not establish physical PDF scale.
+- Repeated parameter changes: [parametric modeling](../archjia-parametric/SKILL.md). Options, snapshots or recovery: [model versioning](../archjia-model-versioning/SKILL.md).
+- Capture and image output: [rendering](../archjia-render/SKILL.md). IFC and engineering evidence: [OpenBIM review](../archjia-openbim-review/SKILL.md).
+- Full scheme reporting, CAD/model/render evidence, slide visual design and speaking notes: [design reporting](../archjia-design-reporting/SKILL.md) and [offline presentation](../archjia-presentation/SKILL.md). Discover `presentation` for preflight, template, read-only plan, editable PPTX build and structural validation. Native capture, final-reader visual checks and PPTX generation have separate evidence.
+- Design development and visual quality: [SketchUp design](../archjia-sketchup-design/SKILL.md), [Blender visuals](../archjia-blender-visuals/SKILL.md), and [D5 handoff](../archjia-d5-handoff/SKILL.md). These reuse the selected host routes; an imported skill does not install a new bridge or certify D5 automation.
+- DXF readback, real DXF export, IFC EXPRESS/IDS checks or GUID/property comparison: discover `dxf` or `ifc validate`. Read [interoperability](../../docs/interoperability.md). IFC information comparison does not check geometry clashes.
+- Create a separate DWG/DXF/PDF from a reviewed file: discover `cad file job` and read [CAD file jobs](../../docs/cad-file-jobs.md). This explicit file-engine route preserves the interactive document and does not imply COM readiness.
+- Install, diagnose or repair: [environment](../archjia-environment/SKILL.md). Use the actual Computer Use skill only when a host UI step is required.
+- Local reviewed updates, reversible owned-loader removal or hash-bound reference sources: [maintenance and evidence](../../docs/maintenance-evidence.md).
+- Pascal scene or furniture work: [pascal-3d](../pascal-3d/SKILL.md), [furniture-fit](../furniture-fit/SKILL.md) and [local Pascal contract](references/pascal-local.md). The first connector resets its active in-memory scene and needs actual new/reset intent; reuse the cached session afterward.
+
+Native writes require `confirmed=true` for the user's requested action and exact process/document binding. A setup request does not authorize test geometry. Read reviewed script bytes, require SHA-256 and the `# Generated by ArchJIA` header, then dispatch once. A hash is an integrity check, not a script sandbox. After a timeout, inspect the outcome before any manual recovery.
+
+The `archjia-boxes/1` sync route owns only mapped top-level SketchUp groups. Preserve manual edits and separate create/update/delete grants. Canonical v2 fingerprints support reviewed pull/adopt and exact rebind after reopening; neither path silently adopts changed geometry. Arbitrary BIM round-trip is outside this contract.
+
+Keep outputs in unique project jobs, record source/native IDs and hashes, and preserve source documents. Concept massing, wall shells, CAD linework, native BIM and AI images have different evidence. Read [capability boundaries](references/capability-boundaries.md) before promising a provider-dependent result.
+
+For local polygon-constrained room programs, clear dimensions, fixed-orientation furniture checks, IFC property profiles or local SDK handoff, read [architecture tasks](../../docs/architecture-tasks.md). Run `scripts/architecture_tasks.py preflight --backend BACKEND` for the selected route and its independently confirmed standard case when requested. Generated files, a private CPU image, native document modeling, annual simulation, cloud delivery and actual model usage have separate evidence. Keep the existing rectangular layout route for its established contract.
+
+For drawing, model and presentation quality use docs/quality-workflow.md and its task-specific skills. Select only the relevant host checklist; verify dimensions and native geometry against the same source revision before delivery.
+
+For multi-host units/origins, source/native IDs and revisions, read docs/coordination-workflow.md (relative to the project root) and the archjia-spatial-coordination skill. Discover coordinate, CAD paper layout, or IFC issues for the selected exact tools. Coordinate observations need fresh native/API or SDK collection; numeric checks do not certify native execution. Use --exchange on the existing live workflow for same-source/document checks. Keep actual PDF plotting and D5 reception evidence separate.
+
+Architectural graphics reports also use Photoshop layered postproduction, Illustrator editable vector analysis and InDesign publications. Read docs/graphics-reporting-workflow.md from the project root and select the corresponding Adobe skill. Discover graphics or Adobe tools, inspect the actual current native document, then run reviewed source-bound scripts in that document. Native COM/JSX attachment differs from the modeling loopback protocol; registration is not a connected document. Graphics preparation and exported file checks do not certify native or visual success. Illustrator SaveAs updates the active save target; refresh the returned document identity after saving.
