@@ -1,0 +1,13 @@
+{
+  "host": "Rhino",
+  "revision": "DEMO",
+  "unit": "mm",
+  "measurements": [
+    {
+      "member_id": "C03",
+      "floor": "3F",
+      "dimension": "走道净宽",
+      "value": 2980
+    }
+  ]
+}

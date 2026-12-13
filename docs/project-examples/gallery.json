@@ -1,0 +1,109 @@
+{
+  "schema_version": "archjia-project-brief/1",
+  "project_id": "gallery",
+  "revision": "R01",
+  "uses": [
+    "文化展览"
+  ],
+  "stage": "改造",
+  "levels": [
+    {
+      "id": "保留区",
+      "budget_m2": 1200,
+      "reserve_m2": 245
+    },
+    {
+      "id": "加建区",
+      "budget_m2": 620,
+      "reserve_m2": 172
+    }
+  ],
+  "spaces": [
+    {
+      "id": "A",
+      "name": "入口",
+      "level": "保留区",
+      "count": 1,
+      "area_m2": 105
+    },
+    {
+      "id": "B",
+      "name": "常设展",
+      "level": "保留区",
+      "count": 2,
+      "area_m2": 310
+    },
+    {
+      "id": "C",
+      "name": "连廊",
+      "level": "保留区",
+      "count": 1,
+      "area_m2": 99
+    },
+    {
+      "id": "D",
+      "name": "临展",
+      "level": "加建区",
+      "count": 1,
+      "area_m2": 266
+    },
+    {
+      "id": "E",
+      "name": "藏品准备",
+      "level": "加建区",
+      "count": 1,
+      "area_m2": 106
+    },
+    {
+      "id": "F",
+      "name": "后场入口",
+      "level": "加建区",
+      "count": 1,
+      "area_m2": 59
+    }
+  ],
+  "links": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ],
+    [
+      "E",
+      "F"
+    ]
+  ],
+  "entries": [
+    "A",
+    "F"
+  ],
+  "together": [
+    [
+      "D",
+      "E"
+    ]
+  ],
+  "apart": [
+    [
+      "A",
+      "E"
+    ]
+  ],
+  "targets": [
+    "cad",
+    "rhino",
+    "blender",
+    "adobe"
+  ]
+}

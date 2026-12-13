@@ -63,19 +63,19 @@ def template_spec():
             {'id':'ai_render','path':'assets/ai-render.png','kind':'render','caption':'AI 建筑效果图','source':'待替换：ChatGPT图像工具或图像API生成，已与模型对照','evidence':{'method':'ai-image','revision':'R01','review':{'path':'REPLACE_ABSOLUTE_AI_REVIEW_PATH.json','sha256':'0'*64}}}]
     def slide(stage,title,body,asset=None):
         return {'layout':'hero' if asset else 'statement','stage':stage,'title':title,'assets':[asset] if asset else [],'body':[body],
-                'notes':'说明本页的设计判断、图纸或模型依据，以及需要指示的位置。填写真实内容；未核实的面积、场地、规范或模拟结论保留待核实。'}
+                'notes':'说明本页的设计判断、图纸或模型依据，以及需要指示的位置。填写真实内容。未核实的面积、场地、规范或模拟结论保留待核实。'}
     slides=[slide('brief','建筑方案设计汇报','填写项目名称、任务、使用人群与关键设计目标。'),
             slide('site','场地与总平面','讲清道路、入口、建筑落位与景观组织。','site'),
             slide('concept','方案构思','说明核心建筑问题及概念如何回应约束。'),
-            slide('massing','体量与空间推演','使用真实模型版本解释退让、开洞与体量选择。','model'),
-            slide('plans','各层平面与家具布局','更新 required_floors 并为每层或明确共用标准层配置实际CAD图。','plan'),
-            slide('plans','功能与交通组织','结合平面讲解大堂、客房、公共空间和水平竖向流线。'),
-            slide('elevations','立面与材料分段','说明开窗、阳台、材料分缝和三段式比例。','elevation'),
+            slide('massing','体量与空间推演','用同版模型对照设计条件，说明体量与空间关系如何确定。','model'),
+            slide('plans','各层平面与使用方式','按任务更新 required_floors，逐层登记对应的 CAD 平面图和实际使用布局。','plan'),
+            slide('plans','功能与交通组织','在平面上标出主要使用者从入口到目标空间的路径，说明功能分区与流线交汇处。'),
+            slide('elevations','立面设计依据','选择一个实际立面，说明空间用途、环境条件与外部表达的关系。','elevation'),
             slide('sections','剖面与空间关系','使用真实剖切图讲解标高、层高、结构和上下联系。','section'),
-            slide('materials','空间与材料策略','说明石材、玻璃、木格栅、金属及空间体验的设计依据。'),
+            slide('materials','空间与材料策略','根据本项目实际选材说明使用位置、性能需求和空间体验，标出尚待确定的部分。'),
             slide('visuals','建筑效果图','最终交付使用与同版模型核对后的AI效果图，不使用D5演示截图。','ai_render'),
-            slide('visuals','重点空间与细节','按项目补充到达、大堂、客房、景观或夜景镜头，并分别核对来源。'),
-            {'layout':'metrics','stage':'metrics','title':'建筑指标与设计依据','assets':[],'table':[['指标','本方案数值','依据'],['建筑面积','待核实','CAD/原生模型统计'],['建筑层数/高度','待核实','平面、立面与剖面'],['图纸比例','待核实','实际纸张与标尺']],'notes':'填真实数值、单位和统计口径；目标面积与实际面积分别陈述。'},
+            slide('visuals','重点空间与细节','选择最能说明设计决策的场景与局部，逐图核对视角、模型版次和来源。'),
+            {'layout':'metrics','stage':'metrics','title':'建筑指标与设计依据','assets':[],'table':[['指标','本方案数值','依据'],['建筑面积','待核实','CAD/原生模型统计'],['建筑层数/高度','待核实','平面、立面与剖面'],['图纸比例','待核实','实际纸张与标尺']],'notes':'填真实数值、单位和统计口径。目标面积与实际面积分别陈述。'},
             slide('conclusion','方案回应与后续完善','回扣任务与概念，列明仍需解决的建筑问题。')]
     return {'schema_version':'archjia-presentation/1','project':'待填写：建筑方案','author':'ArchJIA','audience':'建筑学生、建筑师与方案评审','duration_minutes':12,'language':'zh-CN','theme':'black-gold',
             'delivery_policy':{'schema_version':SCHEMA,'revision':'R01','d5_role':'live-preview-only','final_render_source':'ai-image','required_floors':['F01']},'assets':assets,'slides':slides}

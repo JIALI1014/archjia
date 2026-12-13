@@ -46,7 +46,7 @@ def evidence_from_receipt(source,receipt,version):
   'ok':True,'tests':data['tests'],'failures':0,'errors':0,'skipped':data['skipped'],
   'source_files_changed_during_run':[],'code_source_sha256':data['code_source_sha256'],'receipt_sha256':sha(receipt)},'source_files':members}
 
-def run(output,receipt,source=ROOT,version='0.8.0-preview',reproduce=True):
+def run(output,receipt,source=ROOT,version='0.10.0-preview',reproduce=True):
  source=Path(source).resolve();output=Path(output).absolute()
  if output.exists() or output.resolve().is_relative_to(source) or output==Path(output.anchor):raise ValueError('Choose a NEW delivery directory outside the source')
  evidence=evidence_from_receipt(source,receipt,version)
@@ -83,7 +83,7 @@ def run(output,receipt,source=ROOT,version='0.8.0-preview',reproduce=True):
  return result
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--source',type=Path,default=ROOT);p.add_argument('--version',default='0.8.0-preview');p.add_argument('--no-reproduce',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--regression',type=Path,required=True);p.add_argument('--source',type=Path,default=ROOT);p.add_argument('--version',default='0.10.0-preview');p.add_argument('--no-reproduce',action='store_true');a=p.parse_args()
  return run(a.output,a.regression,a.source,a.version,not a.no_reproduce)
 if __name__=='__main__':
  sys.stdout.reconfigure(encoding='utf-8')

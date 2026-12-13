@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: ArchJIA版本与获取方式
-      placeholder: 例如 0.8.0-preview / 源码或完整配置包
+      placeholder: 例如 0.10.0-preview / 源码或完整配置包
     validations:
       required: true
   - type: textarea

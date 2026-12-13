@@ -1,0 +1,116 @@
+{
+  "schema_version": "archjia-project-brief/1",
+  "project_id": "outpatient",
+  "revision": "R01",
+  "uses": [
+    "医疗",
+    "门诊"
+  ],
+  "stage": "流程推敲",
+  "levels": [
+    {
+      "id": "诊区",
+      "budget_m2": 900,
+      "reserve_m2": 244
+    },
+    {
+      "id": "辅助区",
+      "budget_m2": 525,
+      "reserve_m2": 115
+    }
+  ],
+  "spaces": [
+    {
+      "id": "A",
+      "name": "接待",
+      "level": "诊区",
+      "count": 1,
+      "area_m2": 72
+    },
+    {
+      "id": "B",
+      "name": "候诊",
+      "level": "诊区",
+      "count": 1,
+      "area_m2": 126
+    },
+    {
+      "id": "C",
+      "name": "诊室组",
+      "level": "诊区",
+      "count": 12,
+      "area_m2": 22
+    },
+    {
+      "id": "D",
+      "name": "医护通道",
+      "level": "辅助区",
+      "count": 1,
+      "area_m2": 80
+    },
+    {
+      "id": "E",
+      "name": "库房",
+      "level": "辅助区",
+      "count": 3,
+      "area_m2": 48
+    },
+    {
+      "id": "F",
+      "name": "后勤入口",
+      "level": "辅助区",
+      "count": 1,
+      "area_m2": 32
+    }
+  ],
+  "links": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ],
+    [
+      "D",
+      "F"
+    ]
+  ],
+  "entries": [
+    "A",
+    "F"
+  ],
+  "together": [
+    [
+      "B",
+      "C"
+    ],
+    [
+      "D",
+      "E"
+    ]
+  ],
+  "apart": [
+    [
+      "B",
+      "F"
+    ],
+    [
+      "A",
+      "E"
+    ]
+  ],
+  "targets": [
+    "cad",
+    "revit"
+  ]
+}

@@ -17,5 +17,5 @@
   "name": "archjia",
   "requires_local_executor": true,
   "skills": "./skills/",
-  "version": "0.8.0-preview"
+  "version": "0.10.0-preview"
 }

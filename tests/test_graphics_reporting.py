@@ -9,8 +9,8 @@ class GraphicsJobsTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
         from PIL import Image
         self.asset=self.root/'drawing.png';Image.new('RGB',(1200,800),'white').save(self.asset)
-        self.spec={'schema_version':'archjia-graphics/1','revision':'R02','title':'Hotel scheme','page_size_mm':[420,297],
-          'assets':[{'id':'plan','path':str(self.asset),'kind':'drawing','source':'Actual test fixture, not a hotel design','scale_note':'Diagram only','revision':'R02'}],
+        self.spec={'schema_version':'archjia-graphics/1','revision':'R02','title':'Gallery scheme','page_size_mm':[420,297],
+          'assets':[{'id':'plan','path':str(self.asset),'kind':'drawing','source':'Synthetic test asset','scale_note':'Diagram only','revision':'R02'}],
           'panels':[{'title':'Plan','body':'Dimensions from CAD','asset_id':'plan','nodes':['Site','Massing','Rooms']}]}
         self.file=self.root/'graphics.json';self.save()
     def save(self):self.file.write_text(json.dumps(self.spec),encoding='utf-8')

@@ -1,0 +1,13 @@
+{
+  "host": "SU",
+  "revision": "DEMO",
+  "unit": "m",
+  "measurements": [
+    {
+      "member_id": "C03",
+      "floor": "3F",
+      "dimension": "走道净宽",
+      "value": 3
+    }
+  ]
+}

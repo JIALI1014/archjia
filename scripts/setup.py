@@ -3,7 +3,7 @@ import argparse,hashlib,json,os,secrets,sys,re,shutil,tomllib
 from datetime import datetime,timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-RELEASE_VERSION=json.loads((ROOT/'release-config.json').read_text(encoding='utf-8-sig')).get('version','0.8.0-preview') if (ROOT/'release-config.json').is_file() else '0.8.0-preview'
+RELEASE_VERSION=json.loads((ROOT/'release-config.json').read_text(encoding='utf-8-sig')).get('version','0.10.0-preview') if (ROOT/'release-config.json').is_file() else '0.10.0-preview'
 def save(path,text):
     if path.exists() and path.read_text(encoding='utf-8')==text:return
     if path.exists():

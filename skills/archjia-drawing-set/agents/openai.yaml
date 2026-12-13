@@ -1,0 +1,4 @@
+interface:
+  display_name: "建筑成套制图"
+  short_description: "按项目图幅和比例组织尺寸链、索引、节点、明细表和打印验证"
+  default_prompt: "请用 $archjia-drawing-set 针对当前项目按项目图幅和比例组织尺寸链、索引、节点、明细表和打印验证，先列出依据和待核项。"

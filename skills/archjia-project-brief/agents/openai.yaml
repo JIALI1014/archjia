@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目任务书"
+  short_description: "按本次项目的空间需求、楼层预算与交付目标编制可核对的任务书"
+  default_prompt: "请用 $archjia-project-brief 针对当前项目按本次项目的空间需求、楼层预算与交付目标编制可核对的任务书，先列出依据和待核项。"

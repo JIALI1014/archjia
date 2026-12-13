@@ -1,0 +1,129 @@
+{
+  "schema_version": "archjia-project-brief/1",
+  "project_id": "learning",
+  "revision": "R01",
+  "uses": [
+    "教学",
+    "社区共享"
+  ],
+  "stage": "方案",
+  "levels": [
+    {
+      "id": "A栋-1F",
+      "budget_m2": 1350,
+      "reserve_m2": 340
+    },
+    {
+      "id": "B栋-1F",
+      "budget_m2": 810,
+      "reserve_m2": 194
+    }
+  ],
+  "spaces": [
+    {
+      "id": "A",
+      "name": "门厅",
+      "level": "A栋-1F",
+      "count": 1,
+      "area_m2": 100
+    },
+    {
+      "id": "B",
+      "name": "共享廊",
+      "level": "A栋-1F",
+      "count": 1,
+      "area_m2": 126
+    },
+    {
+      "id": "C",
+      "name": "教学组团",
+      "level": "A栋-1F",
+      "count": 8,
+      "area_m2": 72
+    },
+    {
+      "id": "D",
+      "name": "备课室",
+      "level": "A栋-1F",
+      "count": 2,
+      "area_m2": 64
+    },
+    {
+      "id": "E",
+      "name": "阅览室",
+      "level": "B栋-1F",
+      "count": 1,
+      "area_m2": 310
+    },
+    {
+      "id": "F",
+      "name": "社区门厅",
+      "level": "B栋-1F",
+      "count": 1,
+      "area_m2": 76
+    },
+    {
+      "id": "G",
+      "name": "多功能空间",
+      "level": "B栋-1F",
+      "count": 1,
+      "area_m2": 190
+    }
+  ],
+  "links": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "B",
+      "D"
+    ],
+    [
+      "B",
+      "E"
+    ],
+    [
+      "E",
+      "F"
+    ],
+    [
+      "F",
+      "G"
+    ],
+    [
+      "E",
+      "G"
+    ]
+  ],
+  "entries": [
+    "A",
+    "F"
+  ],
+  "together": [
+    [
+      "B",
+      "C"
+    ],
+    [
+      "E",
+      "F"
+    ]
+  ],
+  "apart": [
+    [
+      "F",
+      "C"
+    ]
+  ],
+  "targets": [
+    "cad",
+    "revit",
+    "rhino",
+    "presentation"
+  ]
+}

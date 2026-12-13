@@ -1,4 +1,4 @@
-# 首次开源发布清单
+# 源码与完整包发布清单
 
 本清单中的方框表示待核验事项，不是已经通过的报告。源码候选、完整配置包和历史证据应分开；不要把维护电脑的整个目录直接上传。
 
@@ -53,7 +53,7 @@
 ## 6. 正式发布
 
 - [ ] 只有来源、隐私和阻塞项解决后再批准公开。
-- [ ] 选择最终标签；当前维护版为0.8.0-preview，不据此自动创建同名远程标签。
+- [ ] 选择最终标签；当前维护版为0.10.0-preview，不据此自动创建同名远程标签。
 - [ ] Release 单独附完整配置包 ZIP、SHA-256、SBOM/组件清单、安装说明、支持矩阵、已知问题及可重现构建记录。
 - [ ] 说明哪些组件、功能或平台未包含/未验证，签名是否真实存在。
 - [ ] 用匿名访问重新下载并核对散列，在干净电脑跑首次配置案例。
@@ -65,4 +65,4 @@
 
 ## Private-review upload preparation — 2026-12-04
 
-The publication copy uses official actions/checkout at commit `d23441a48e516b6c34aea4fa41551a30e30af803`, verified from the upstream v6 ref, with a read-only job token and persist-credentials disabled. It can check out private repositories without embedding a user credential. Remote Actions execution is still pending the actual upload. This change does not approve outstanding source rights or full runtime distribution.
+The publication copy uses official actions/checkout at commit `d23441a48e516b6c34aea4fa41551a30e30af803`, verified from the upstream v6 ref, with a read-only job token and persist-credentials disabled. It can check out private repositories without embedding a user credential. See the repository Actions page for the result of each push. This change does not approve outstanding source rights or full runtime distribution.

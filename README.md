@@ -1,10 +1,35 @@
 # ArchJIA
 
-本地建筑 AI 工作流：把设计要求、图纸、原生三维模型、方案图片和汇报素材组织到同一条有版本与核验记录的流程中。
+**0.10.0-preview · 建筑设计多项目升级版**
 
-**当前为 `0.8.0-preview` 的开源候选资料，尚未完成公开发布审查。** 本目录不是“全部版权已确认”的声明，也不是已经在所有软件、所有电脑上通过验收的发行版。发布前须完成 [开源发布清单](docs/OPEN_SOURCE_RELEASE_CHECKLIST.md)。
+从一份建筑任务书开始，组织 CAD 图纸、三维模型、设计表现和汇报交付。项目可以是新建、改造或混合用途。只需选择当前工作用到的软件。
 
-架构与目录见 [架构说明](docs/ARCHITECTURE.md)，源码运行前提见 [开发范围](docs/SOURCE_DEVELOPMENT.md)。
+[更新记录](CHANGELOG.md) · [多项目指南](docs/project-workflow.md) · [架构说明](docs/ARCHITECTURE.md) · [开发环境](docs/SOURCE_DEVELOPMENT.md) · [问题反馈](SUPPORT.md)
+
+## 先试一个项目
+
+1. 下载并解压[当前源码](https://github.com/JIALI1014/archjia/archive/refs/heads/main.zip)，用浏览器打开本地的 [docs/project-start.html](docs/project-start.html)。直接点击 GitHub 上的 HTML 文件只会显示源码。
+2. 从 [docs/project-examples](docs/project-examples) 导入一份教学 JSON，或按自己的任务书填写。填写、检查和下载都可在浏览器本地完成。
+3. 试着减少某一层的面积预算，或断开某个房间唯一的连接，观察提示。下载修改后的任务书，用不同的项目代号和修订号保存。
+
+已安装 Python 3.13 的用户还可以在仓库根目录运行以下检查，无需启动设计软件。
+
+~~~console
+python -B scripts/delivery_review.py docs/project-examples/learning.json
+python -B scripts/delivery_review.py
+python -B scripts/archjia.py --list-tools
+~~~
+
+## 这次升级了什么
+
+| 设计环节 | 可以检查什么 | 从哪里开始 |
+|---|---|---|
+| 项目启动 | 分区预算、空间数量、入口连通与直连冲突 | [任务书](skills/archjia-project-brief/SKILL.md) · [流线](skills/archjia-program-flow/SKILL.md) |
+| 深化建模 | 可编辑的构件样板、接缝、OBJ 尺度、边界与面方向 | [节点样板](skills/archjia-detail-prototype/SKILL.md) · [网格精查](skills/archjia-mesh-detail/SKILL.md) |
+| 图纸深化 | 多比例图纸索引、文本 DXF 模型空间标注、图层和字高 | [成套制图](skills/archjia-drawing-set/SKILL.md) · [图纸精查](skills/archjia-sheet-detail/SKILL.md) |
+| 版本交付 | 改动影响、跨软件实测尺寸差异、PPTX 核准图片与页码 | [0.9 交付复核](docs/delivery-review.md) |
+
+源码目录共 **41 项技能、172 个工具**。部分功能依赖本机运行时、插件和目标软件。DXF 精查须另备匹配的 Python 与 ezdxf 环境。OBJ 检查不能证明原生 BIM 语义正确。平面、剖面、实测和专业审查仍需分别完成。
 
 ## 可以用来做什么
 
@@ -14,8 +39,6 @@
 - 图片设计画布：从 SU / Rhino 视口截图或导入图片，框选区域并描述修改；由当前 AI 客户端实际可用的图片编辑工具生成结果，回填新图卡，原图保留。确认视觉方向后再单独修改原生模型。
 - 方案汇报：组织场地、概念、CAD 平立剖、三维模型和效果图，生成可编辑 PPTX；另有 Photoshop、Illustrator、InDesign 的图纸表达与出版流程入口。
 - 按需发现：先查询任务相关工具，再读取精确参数，减少一次性加载完整目录的上下文开销。
-
-维护版本的目录记录为 **32 项技能、166 个工具**。数量表示接口和指导目录，不代表166项功能均已在当前软件文档中运行成功。
 
 ## 当前证据与限制
 
@@ -28,29 +51,11 @@
 | D5 | 可将 SU 官方同步插件纳入工作流，模型接收另做核验 | 插件是否安装启用、当前 D5 工程是否实际接收到本次模型；不承诺通用双向同步或完整 D5 API |
 | PPT / Adobe 图纸表达 | 有素材、汇报与原生脚本入口 | 实际阅读器中的版式、原生文档和导出结果；接口存在不等于已在目标软件执行 |
 
-0.8 维护版回归记录为983项、2项跳过、无失败。该记录来自开发环境，**不是本候选仓库在 GitHub Actions 上的运行结果**。独立第二台干净 Windows、正式发行者签名、复杂模型和全部 GUI 操作链仍有待验收。
+本版 Windows 维护环境回归共 1,053 项，通过 1,051 项，因创建符号链接的权限限制跳过 2 项。该记录的范围限于维护环境。其他电脑、宿主软件联动、实际打印与放映均需单独测试。
 
-## 两种获取方式
+## 源码与安装范围
 
-### 源码仓库
-
-源码用于阅读、开发和审查，**不打包本机状态、模型、录屏、商业软件或完整运行时**。本候选也不导入开发机 Git 历史。保留的第三方源码及指导按各自原始许可证处理；最终许可范围要经过来源复核。
-
-可先使用本机 Python 3.13 进行不连接软件的源码检查：
-
-```text
-python -B scripts/check_source_release.py --check-only
-```
-
-它不能代替建模或出图验收。源码快照没有 `runtime/python/python.exe`、Node、所有可选后端和宿主 SDK 时，现有安装入口与完整包构建器不能据此视为可直接运行。目前没有验收完成的“干净机器从源码一键重建全部环境”流程；请按最终依赖清单从官方来源准备匹配运行时和依赖，逐个执行 preflight。不要从开发机复制含有令牌或配对信息的 `state/`。
-
-### Windows 新手小白配置包
-
-通过审查后，可把完整目录、ZIP、SHA-256、组件清单及验收范围单独放在 GitHub Release；实际下载地址应在正式发布时填写。**当前文档不提供虚构的下载地址或已通过审查的声明。**
-
-完整包的操作顺序是：完整解压到固定目录 → 安装自有入口 → 在支持本地工具执行的 AI 客户端配置 MCP → 打开并保存独立测试文档 → 对目标软件做认证握手和文档读取 → 先预览，再按确认修改。
-
-CAD、SketchUp、Rhino、Revit、Blender、D5、WPS、Adobe 软件及其许可证需自行准备。安装配置包不会让缺少授权的软件变得可用。
+本仓库发布源码预览版。源码压缩包不含完整运行时、个人项目、录屏、商业软件、SDK 二进制或登录信息。完整 Windows 包中的双击安装与检查命令需有配套环境才能使用。请按 [开发说明](docs/SOURCE_DEVELOPMENT.md) 准备依赖，使用独立文档副本核对插件与当前文档。第三方组件和完整包的分发范围另行审查。
 
 ## 图片画布的实际顺序
 
@@ -68,10 +73,10 @@ CAD、SketchUp、Rhino、Revit、Blender、D5、WPS、Adobe 软件及其许可�
 - [安全说明](SECURITY.md)：如何避免在公开讨论中泄露令牌和用户文件。
 - [支持与问题诊断](SUPPORT.md)：如何提供软件版本、重现过程和脱敏回执。
 - [版本记录](CHANGELOG.md)：本轮变更与未完成项目。
-- [发布清单](docs/OPEN_SOURCE_RELEASE_CHECKLIST.md)：首次开源前的逐项门禁。
+- [发布清单](docs/OPEN_SOURCE_RELEASE_CHECKLIST.md)：来源、验收与发布范围。
 
 ## 许可、来源与品牌
 
-维护源码已有 Apache-2.0 许可证文本。该许可只能覆盖权利人有权许可的代码；第三方组件、改编技能、SDK、图标、模型和素材各有来源及条款，不能一并改成“全部原创”或以重命名代替授权。候选保留 `LICENSE`、`NOTICE`、`THIRD_PARTY_NOTICES.md` 和适用的逐组件记录，并在发布前复核。
+维护源码已有 Apache-2.0 许可证文本。该许可只能覆盖权利人有权许可的代码；第三方组件、改编技能、SDK、图标、模型和素材各有来源及条款，不能一并改成“全部原创”或以重命名代替授权。仓库保留 `LICENSE`、`NOTICE`、`THIRD_PARTY_NOTICES.md` 和适用的逐组件记录，并在发布前复核。
 
 ArchJIA 的品牌名称不代表对任何第三方软件的所有权或官方背书。建筑方案、AI 图片、数字校验和示例结果不代替正式工程设计、规范审查或结构计算。

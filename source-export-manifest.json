@@ -1,9 +1,8 @@
 {
   "schema_version": "archjia-source-export/1",
-  "version": "0.8.0-preview",
-  "date": "2026-12-04",
-  "scope": "Private GitHub-review preparation; not public release or legal clearance",
-  "publicly_published": false,
+  "version": "0.10.0-preview",
+  "date": "2026-12-13",
+  "scope": "Source snapshot for the ArchJIA public preview. No packaged desktop runtimes, project media or local machine state.",
   "files": [
     {
       "path": ".gitattributes",
@@ -22,13 +21,13 @@
     },
     {
       "path": "00-先看这里.txt",
-      "bytes": 940,
-      "sha256": "4e554f0e7cad8a9f81e5c90d85c1d7bb550d0a25f56729bccc6be1e25d885a54"
+      "bytes": 509,
+      "sha256": "b66aec50c79ab95c4e069437f6e918397d31bfa0aa53d3fab586be468cfee0ea"
     },
     {
       "path": "AGENTS.md",
-      "bytes": 8170,
-      "sha256": "cf88685090e0b3ecd3a7157ed00bf4ce210559c734271199a4b835bbfc781454"
+      "bytes": 9194,
+      "sha256": "ec86ed0917221af565884903e7ca828b587c773827fbb3346f40d921c1e39728"
     },
     {
       "path": "ArchJIA.AutoConfigure.ps1",
@@ -47,13 +46,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 1658,
-      "sha256": "42ff775cf88b4449c01de70fafe08090ddd31fe44f58af04289492de13d75dc9"
+      "bytes": 2559,
+      "sha256": "6907d051b633e8fd4dc4dc7b4397bd439db7e15061cb122d6da831d71b7e6339"
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 429,
-      "sha256": "b68675d03131b0b18b02dd5bb7550aaf8b7fcffa436282ff45d496d18c2468f8"
+      "bytes": 1448,
+      "sha256": "0725a1d59a1acc6a20a2fc1c171bff64e1446459de1e662976deb8f5a7e81774"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -69,6 +68,11 @@
       "path": "DEPENDENCY_INVENTORY.json",
       "bytes": 36539,
       "sha256": "7e29dd87c08a2f95e163c2f17bc5d736d503783fa1ca4843103b322737d7bd82"
+    },
+    {
+      "path": "Delivery Review ArchJIA.cmd",
+      "bytes": 340,
+      "sha256": "9126e26649dcca82fc6e26427bcae686b9e5197cb6eb427267c03e720d3af5f1"
     },
     {
       "path": "Disable ArchJIA.cmd",
@@ -117,8 +121,8 @@
     },
     {
       "path": "PUBLICATION_REVIEW.json",
-      "bytes": 820,
-      "sha256": "fbe6e38c9301e7890896d3afd526f55e561807e274ea27605d0d3b5cb3acdec0"
+      "bytes": 1059,
+      "sha256": "281450188268ea18868bad0356aa90da58eee3fbca3de39b4347f644decc0c52"
     },
     {
       "path": "Presentation ArchJIA.cmd",
@@ -127,8 +131,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6989,
-      "sha256": "9e86dfea68657530e4079f976475fab4667bb5d9f24979808d62c7050fc1c1a4"
+      "bytes": 7436,
+      "sha256": "f231f00b41984cb59c1fbdada0bc3e6813e1f0068875a250e7c1d2a192eabd03"
     },
     {
       "path": "Recipient Check ArchJIA.cmd",
@@ -152,18 +156,18 @@
     },
     {
       "path": "SECURITY.md",
-      "bytes": 2162,
-      "sha256": "33c0b7423b6fdf73ee766e0e30072627a1b97b68f4fadbfe0d68f0e443e0064e"
+      "bytes": 1999,
+      "sha256": "45841c7920679f74e79994c9f604e3c0581226f2067d68fad95a333bc3c7c552"
     },
     {
       "path": "SOURCE_ORIGINS.csv",
-      "bytes": 84857,
-      "sha256": "aa6dac3607ef1fe8a16c4b6e7e40eff8606becc73d025cd8588498bc300de6de"
+      "bytes": 94008,
+      "sha256": "2d90582651a5d67d7268c1831cc77d0ee2344b88bdf0b6627281eb809faffdb0"
     },
     {
       "path": "SUPPORT.md",
-      "bytes": 2545,
-      "sha256": "3f5c0a7995e69c9f21900815f4b8ecd1ea59a4414558c7bd63a25d3f03237daa"
+      "bytes": 2608,
+      "sha256": "273eaa8a673b4dd6cd7208186a8f93d5812b328600d9d36f86e815f699d4b6da"
     },
     {
       "path": "Snapshot ArchJIA.cmd",
@@ -197,13 +201,13 @@
     },
     {
       "path": "release-config.json",
-      "bytes": 676,
-      "sha256": "5a61e8e32b1d70fc52696ade7a5321c7711c9ae162a665e6bf4fe3c24c93e5ee"
+      "bytes": 677,
+      "sha256": "9573089d0055c43c36b18a6b96940a5a4b9bb870921ce84f3186eb7f25979349"
     },
     {
       "path": "release-contract.json",
-      "bytes": 5644,
-      "sha256": "c83689fbc0f6a5c93134ac9fa757f96433846c6344a073578981f72354052e9f"
+      "bytes": 7438,
+      "sha256": "f66a9a3a8ba78e1ba34c3f8d85c1a737041b563e8ecf3aeb4e00a842c04441d1"
     },
     {
       "path": "release-contract.schema.json",
@@ -227,13 +231,13 @@
     },
     {
       "path": "新手小白配置教程.html",
-      "bytes": 947,
-      "sha256": "f5f1ef48f2245e4e507c15d943eb1d029007f0f70fe03d6da35b5912bd16ffeb"
+      "bytes": 1235,
+      "sha256": "360adcb2f54df03c2d89556eff2f79bf0670ca353c21ea20f139491348eb9f43"
     },
     {
       "path": ".codex-plugin/plugin.json",
-      "bytes": 647,
-      "sha256": "e5d2aaab07062dab2c9bb60dfe8fa07f7c79c01d5066885cba0780e086af37a3"
+      "bytes": 648,
+      "sha256": "524efb2782e51ef7802a965699a62c843a09f6af45d8718f30c19ff8d629c9bc"
     },
     {
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
@@ -242,8 +246,8 @@
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
-      "bytes": 1723,
-      "sha256": "0c6e150400819397c8d374f5bbcffddfffe99d78f5e065a2367c88bc866d58e0"
+      "bytes": 1724,
+      "sha256": "76caab4aaf40e53b53ccc0a0ea8adb2f107895d7c1de605ebdf3c71406a058e2"
     },
     {
       "path": ".github/ISSUE_TEMPLATE/config.yml",
@@ -272,13 +276,13 @@
     },
     {
       "path": "assets/distribution/AGENTS.md",
-      "bytes": 8199,
-      "sha256": "ce0c75e0167da6ccb646dc37a55439e6396a4173122af55d865de78ca92f03e8"
+      "bytes": 9227,
+      "sha256": "c8bcfaec82fb86af5d071a135727ec16e1b467997e8b93700eb866d60dd6202a"
     },
     {
       "path": "assets/distribution/CLAUDE.md",
-      "bytes": 276,
-      "sha256": "35dd6778ea8eeef92c2319a96622b74ee48e6fe87f9fa09f1003c2f3e50eb4d2"
+      "bytes": 1300,
+      "sha256": "59ee692535e9c184cbb1a4e6563486757479f0fada2f113ca3887942c44e7545"
     },
     {
       "path": "assets/distribution/PREVIEW_NOTICE.txt",
@@ -297,13 +301,13 @@
     },
     {
       "path": "assets/distribution/release-config.json",
-      "bytes": 676,
-      "sha256": "5a61e8e32b1d70fc52696ade7a5321c7711c9ae162a665e6bf4fe3c24c93e5ee"
+      "bytes": 677,
+      "sha256": "9573089d0055c43c36b18a6b96940a5a4b9bb870921ce84f3186eb7f25979349"
     },
     {
       "path": "assets/distribution/release-contract.json",
-      "bytes": 5644,
-      "sha256": "c83689fbc0f6a5c93134ac9fa757f96433846c6344a073578981f72354052e9f"
+      "bytes": 7438,
+      "sha256": "f66a9a3a8ba78e1ba34c3f8d85c1a737041b563e8ecf3aeb4e00a842c04441d1"
     },
     {
       "path": "assets/distribution/release-contract.schema.json",
@@ -542,8 +546,8 @@
     },
     {
       "path": "config/archjia.example.json",
-      "bytes": 183,
-      "sha256": "4c5515fdd510b16f6962a98c99f319e71ba7525c267c4b8b8da23c52d00289c0"
+      "bytes": 184,
+      "sha256": "1ea17bf2c9a4ea65a677083c2b54a54cff9f10e089d5183599c0bada49bcc97e"
     },
     {
       "path": "config/backends.example.json",
@@ -576,6 +580,11 @@
       "sha256": "341d3348ac51f7c341ab11d41d36dba0b33d959196f12541b580f1528fb9498d"
     },
     {
+      "path": "core/deck_review.py",
+      "bytes": 17978,
+      "sha256": "b27ed9af1f2182463802434cd10d981442a0223ad6c5d6e505fceb8c19f19497"
+    },
+    {
       "path": "core/design_canvas.py",
       "bytes": 25245,
       "sha256": "7d4419ec722faf2101bc21ce58bf39f00c77a5719b65deea11b81e36a3cf9f90"
@@ -591,9 +600,14 @@
       "sha256": "f27e47681b31868e79b6586c121d0f7257a64935284911a4fa4f0fa9d5789315"
     },
     {
+      "path": "core/dimension_review.py",
+      "bytes": 11020,
+      "sha256": "37272ebabaf79f0a138aa64659708b4ba8bdc3e40822a22a7d5f56cb8006f57c"
+    },
+    {
       "path": "core/discovery.py",
-      "bytes": 23599,
-      "sha256": "6d6cbe5915c4517201d4fa91bbacaafea29e4f88bb41adf0e6e0e20c55804b59"
+      "bytes": 26172,
+      "sha256": "57ee642135efeec1224d635ba1842b52d060cedc9781da70433210ad291c64d0"
     },
     {
       "path": "core/drawing_layout.py",
@@ -631,6 +645,11 @@
       "sha256": "bc327d06973367270eae3aac14e4e382e05ca78d0a4532637e897d4df5784af3"
     },
     {
+      "path": "core/mesh_detail.py",
+      "bytes": 14764,
+      "sha256": "68da2f4f80018f738ee286e74c5e3578edb910a79cc01fab907fab82f113e7f8"
+    },
+    {
       "path": "core/native.py",
       "bytes": 9762,
       "sha256": "ca4ef58a1efa64992cd6738a2ddf5aa9382f698cafb9b57e98be294c0e215c92"
@@ -646,6 +665,11 @@
       "sha256": "cc725f6c3503b6dfa85eba04fcdf1263be334d19ef858e688bd8204c25465a9a"
     },
     {
+      "path": "core/project_brief.py",
+      "bytes": 7442,
+      "sha256": "a909e01629899d2f954f1add427c1b4f08113524dac997032718d8b07868b262"
+    },
+    {
       "path": "core/relocation.py",
       "bytes": 19063,
       "sha256": "daddc825784b495982a341cf74e9edd1335c1b1d64da5f35ef8902220b4c394f"
@@ -656,14 +680,24 @@
       "sha256": "4a0900a2e53d072fe5f3005c5c3e90cd0b79b7d888bca63846519212a2050194"
     },
     {
+      "path": "core/revision_review.py",
+      "bytes": 10429,
+      "sha256": "31984fd99daa7653e44e62045844bff932c59e2744a0bee8af312b5eeda81404"
+    },
+    {
       "path": "core/schema.py",
       "bytes": 4175,
       "sha256": "0300a40a38f314caa4013d14047819ab8dd0da9b22268fe8e28cee405fe57703"
     },
     {
       "path": "core/scheme_delivery.py",
-      "bytes": 8739,
-      "sha256": "3819cff25ca62c1fd32f9f387bee6f3bbeadad5361259463efe2b16ac5f17d76"
+      "bytes": 8869,
+      "sha256": "d73afc855b0d44a0f639e8ed09a41708cd49c3e0dc3aa58e7337697a75fb0050"
+    },
+    {
+      "path": "core/sheet_detail.py",
+      "bytes": 12941,
+      "sha256": "7bcefb095a43160f69cd3a0b26e45e0c7b34d7998fac2fa5e5d76b0b26fb711b"
     },
     {
       "path": "core/spatial_exchange.py",
@@ -677,18 +711,18 @@
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "bytes": 2877,
-      "sha256": "e733d0a484d1e97c63e4f694e1a8850c78fd20bb8c5cb83bcd4374a1489cb2af"
+      "bytes": 3336,
+      "sha256": "3370ae622125d4d778472efb3151ec372a7662f4909bb463c87dfe35bd90dd9e"
     },
     {
       "path": "docs/OPEN_SOURCE_RELEASE_CHECKLIST.md",
-      "bytes": 5766,
-      "sha256": "721666f1f5f7787b8bb8b64c691122037c6b35f8701238376dbdbd634ae4e538"
+      "bytes": 5773,
+      "sha256": "658bd3aa724bf019742a3bdc8fff2a7109c7d462801c1969e42be8720b2a6287"
     },
     {
       "path": "docs/SOURCE_DEVELOPMENT.md",
-      "bytes": 2076,
-      "sha256": "51857a0b072412a7348c9cc805042040ea9de93bdcfaa5ccd2f04498c6d5e9c6"
+      "bytes": 3009,
+      "sha256": "fcfd9bc9743c5b05908296a0cacac4f4e9517161b451b3e8709c15d1036c796b"
     },
     {
       "path": "docs/acceptance-baseline.md",
@@ -751,19 +785,29 @@
       "sha256": "e8f2b13ba7d65c75a0b762dd244f0ff49fb21a39f09af39b08f3c0f04b9ba5f6"
     },
     {
+      "path": "docs/delivery-review.md",
+      "bytes": 5392,
+      "sha256": "6dba6ac38aba312ac7a67084d8a62be451b11e35d9329d3ca8b1304f048a447d"
+    },
+    {
       "path": "docs/deployment-acceptance.md",
       "bytes": 4644,
       "sha256": "5e1a55ef5db0c526cd67bb8a9c289ec3cc9777079720f685c51ef27fec88a8db"
     },
     {
       "path": "docs/design-canvas.md",
-      "bytes": 8703,
-      "sha256": "76628419ac380d27f9bd856dbb88126aec341f900241addf6731ac796680b3f6"
+      "bytes": 8662,
+      "sha256": "faa6280e37d4bb3ec2d37f458716c8c40b69486a168e7c3e1b57208993865bda"
     },
     {
       "path": "docs/directory-relocation.md",
       "bytes": 6464,
       "sha256": "fa7619049f0c8abc4af151b9be57cfa67ffbf80791123a341548f7e7d98c3a27"
+    },
+    {
+      "path": "docs/github-0.10.0.md",
+      "bytes": 6962,
+      "sha256": "9a4934e3da5a78feeb86bd9160db721bda82217097d359e67705de4505f42ae6"
     },
     {
       "path": "docs/github-skill-selection-20261130.md",
@@ -817,8 +861,8 @@
     },
     {
       "path": "docs/live-workflow.md",
-      "bytes": 10104,
-      "sha256": "68c0ea1c71beebd6cb601de98ca80f2dc3055b3006c5a1e3f933afa3b0562846"
+      "bytes": 10275,
+      "sha256": "c97a278db5734a4b79ad37c5bc17e145c2df611967d88a986b37b7735f9ad158"
     },
     {
       "path": "docs/local-workbench.md",
@@ -871,6 +915,16 @@
       "sha256": "b5c0b5f168011707640c61e85fd364dd1f38a6d2a99c3365243b37de5afca2e2"
     },
     {
+      "path": "docs/project-start.html",
+      "bytes": 22445,
+      "sha256": "9f5c80508c29d50390e8f772a4cdf21f2efdcd507a2c6d840f5a7e50c9d995c0"
+    },
+    {
+      "path": "docs/project-workflow.md",
+      "bytes": 5121,
+      "sha256": "da2a4c9a70fec89750417df9e673e7b8efb6c297b1af33db71540863a284eaf2"
+    },
+    {
       "path": "docs/quality-workflow.md",
       "bytes": 3806,
       "sha256": "6c9d12e2908280a99a6fc7a7cb27e656e098d90a925ee37c918ca29920e241ab"
@@ -879,6 +933,11 @@
       "path": "docs/recipient-windows-acceptance.md",
       "bytes": 3586,
       "sha256": "fb8e7a9d7891359927ed3aaf5501494f7605f3d39acff2a0e9e22ae7bb5c931c"
+    },
+    {
+      "path": "docs/release-0.10.0.md",
+      "bytes": 2069,
+      "sha256": "fd69c8ad9f7a00edc0b5b6d007aff1f08a5df58ee7341aa983bf48a90f0dfc6d"
     },
     {
       "path": "docs/release-0.4.5.md",
@@ -893,7 +952,7 @@
     {
       "path": "docs/release-0.4.7.md",
       "bytes": 3583,
-      "sha256": "01a44e627e021a697d47ad5827c9e39232012e9b920ead7c31709df8fe4afc0e"
+      "sha256": "f7f0be7ab92c8ec4655104dd16be1bd63f2a6e810744003c29404118f21b8412"
     },
     {
       "path": "docs/release-0.4.8.md",
@@ -924,6 +983,11 @@
       "path": "docs/release-0.8.0.md",
       "bytes": 3351,
       "sha256": "0155285704e4c4af992d76f94348d91944e53bf4154328873e8ddd1c24dc8aec"
+    },
+    {
+      "path": "docs/release-0.9.0.md",
+      "bytes": 3930,
+      "sha256": "de14c08043bb8c4d94cda0d2dfa86650f5d3892715f97234c1cfb98a6bd10ed2"
     },
     {
       "path": "docs/release-contract-signing.md",
@@ -966,6 +1030,81 @@
       "sha256": "3b86a17e5da4c2a217e2e04f21eae922cd8fb0e9bd087151223aa2d028ccfa02"
     },
     {
+      "path": "docs/project-examples/courtyard.json",
+      "bytes": 1604,
+      "sha256": "795b71e5fbdcc1b0da4475b980722924cca97b84ddee65fd85d082b0fa7b3705"
+    },
+    {
+      "path": "docs/project-examples/custom.json",
+      "bytes": 1153,
+      "sha256": "acb306ff0e36aef76ff17a94e794da4ff2d38ad10ed6d1fd663bda9fbd5e28a8"
+    },
+    {
+      "path": "docs/project-examples/fabrication.json",
+      "bytes": 1477,
+      "sha256": "e46a8bbf9b23877b6e9e043a5005b37c4da9ce11488076f865a07cf6a57d86fb"
+    },
+    {
+      "path": "docs/project-examples/gallery.json",
+      "bytes": 1503,
+      "sha256": "ac065a9e5ddf080845644150b83169115236905e2d10c81894c9ee367b5c0d0b"
+    },
+    {
+      "path": "docs/project-examples/learning.json",
+      "bytes": 1742,
+      "sha256": "5f16e7e17f232006a398456959896b1e11cbac641e507515b07ae3d9096fac6a"
+    },
+    {
+      "path": "docs/project-examples/market.json",
+      "bytes": 1599,
+      "sha256": "35e422e0d3da9a0a3f501b3320ed3fc7a35d5e514b5f5e7d1684286c98238edb"
+    },
+    {
+      "path": "docs/project-examples/outpatient.json",
+      "bytes": 1545,
+      "sha256": "7e5ca6d54fb5a724bf87f7470a502e11429b5edd5fbd257aaba2e3c0819883eb"
+    },
+    {
+      "path": "docs/project-examples/workplace.json",
+      "bytes": 1462,
+      "sha256": "76cd435ff8dfde8b6ce579723170a48c1a39b04e6d9df5b1e8fdd5fa2b36ba3c"
+    },
+    {
+      "path": "docs/review-example/cad.json",
+      "bytes": 197,
+      "sha256": "6157f266bed4ddc9491ce5f66ebd10a6fa28273254a00fd68bb0a47706329a02"
+    },
+    {
+      "path": "docs/review-example/deck.json",
+      "bytes": 60,
+      "sha256": "d37987dd2e662b49227cd1a1c63a5ddec0c1ed182b01029bb796beedb29d2610"
+    },
+    {
+      "path": "docs/review-example/dimensions.json",
+      "bytes": 880,
+      "sha256": "c1953e70f3a9b3be7bc7737c915e8ac88f0b7f2fb9da9e9df7012cee3f264903"
+    },
+    {
+      "path": "docs/review-example/pdf.json",
+      "bytes": 51,
+      "sha256": "6739a86ba777b4f0207dfcd4d625063d967dae3c349e9bd4d8bf9a44889b3aa5"
+    },
+    {
+      "path": "docs/review-example/revision.json",
+      "bytes": 1206,
+      "sha256": "d522cadd2bb10da0221c87a052faf649052f0d3509161822b3fa26181fd546bb"
+    },
+    {
+      "path": "docs/review-example/rhino.json",
+      "bytes": 199,
+      "sha256": "9325abf9ca2c4d100c0e88a8cd1892b9f1d0cf20db58cec22e6cc5af1aa7d62e"
+    },
+    {
+      "path": "docs/review-example/su.json",
+      "bytes": 192,
+      "sha256": "91bd9c166bc8210d379a25bcc694de8c5c23cd719b82ba9117fcd12a0f53ee7c"
+    },
+    {
       "path": "examples/layout-request.json",
       "bytes": 909,
       "sha256": "eec83753c7d9d4c327f1391b75f0db04a8f2aa25e582753f0db5523cc4604588"
@@ -999,6 +1138,11 @@
       "path": "extensions/capture.py",
       "bytes": 21057,
       "sha256": "d44acc62933a4e3a13b5eb1cb10dff0f68718c4d9397c0d6eef928421a7f6d28"
+    },
+    {
+      "path": "extensions/delivery_review.py",
+      "bytes": 3726,
+      "sha256": "e236503e51821e84bfa09ee836d77f0a5eab051587505793bac2b24d08c18fee"
     },
     {
       "path": "extensions/design_canvas.py",
@@ -1107,8 +1251,8 @@
     },
     {
       "path": "mcp/archjia_server.py",
-      "bytes": 9452,
-      "sha256": "9466994580c69e94fd759fb58953d0e778f7e8ccaea0b869f67b1e61c9cf7158"
+      "bytes": 9484,
+      "sha256": "d9385b4467a551b9923f653e4484454c725d5742f39895b14e46bdeee7c76736"
     },
     {
       "path": "providers/presentation/LICENSE-PptxGenJS.txt",
@@ -1187,8 +1331,8 @@
     },
     {
       "path": "scripts/build_distribution.py",
-      "bytes": 45557,
-      "sha256": "39cd1eeb183c2907ecb8cd6e54120c47f39822ca943932e0bcbd41c803a89880"
+      "bytes": 45561,
+      "sha256": "6c55d900bcd5c4e7faac931e38022d0d3bf55f4803ed0f9853cb132a9ac3512a"
     },
     {
       "path": "scripts/build_sketchup_rbz.py",
@@ -1249,6 +1393,11 @@
       "path": "scripts/coordination_workflow.py",
       "bytes": 1381,
       "sha256": "1917b4b2d7e22a23100c1243040218021912bc48eda069955b7a1a7cecbcf7c2"
+    },
+    {
+      "path": "scripts/delivery_review.py",
+      "bytes": 7487,
+      "sha256": "0e92714b9d01af83778a1fdcf65707456c719c069f0af1be11c71b3f67059e1b"
     },
     {
       "path": "scripts/discover.py",
@@ -1342,8 +1491,8 @@
     },
     {
       "path": "scripts/release.py",
-      "bytes": 6712,
-      "sha256": "6330177ca827d6089ae0a0e62a674a6e0f3a9a7208aae7e3ebc4921e5870fc50"
+      "bytes": 6714,
+      "sha256": "3e284900975ac30df62339ca4c4d5204cfbb571f4e7c9570fa5ac9c7bf503cdc"
     },
     {
       "path": "scripts/release_contract.py",
@@ -1352,8 +1501,8 @@
     },
     {
       "path": "scripts/release_documents.py",
-      "bytes": 36358,
-      "sha256": "c2157a7a5e20e1fa20051a48f1a4d394272181e18ebda7454133c32420c9d732"
+      "bytes": 39699,
+      "sha256": "203c06c26992506acccecd1d6b4c33d2da6b14a7cc448382be7c6e27cd20fe74"
     },
     {
       "path": "scripts/release_signing.py",
@@ -1397,8 +1546,8 @@
     },
     {
       "path": "scripts/setup.py",
-      "bytes": 13104,
-      "sha256": "72e982bb613b35f7c513484fa83988caf75a443a046df7693ea0d8ce2901443c"
+      "bytes": 13106,
+      "sha256": "c9ec111c13bfde1e4d1b29abec3d1ba2fcdaa6c7b93b581d1d46155039c6ce08"
     },
     {
       "path": "scripts/setup_macos.py",
@@ -1427,8 +1576,8 @@
     },
     {
       "path": "skills/archjia/SKILL.md",
-      "bytes": 8751,
-      "sha256": "9f3a66fcb32cf5770cc0c4e84114aef3295c6ab88b5d56338b829581e747e66d"
+      "bytes": 9779,
+      "sha256": "89345d83d3bf6333c347e4a9e971cf0639c699bbbff93ada7db49e6db79845d4"
     },
     {
       "path": "skills/archjia/agents/openai.yaml",
@@ -1552,8 +1701,8 @@
     },
     {
       "path": "skills/archjia-circulation-diagrams/SKILL.md",
-      "bytes": 1626,
-      "sha256": "f6525ee93b2b8fff2cf2c40c291cdd44ab22590336e1a462e5fefa641529fe92"
+      "bytes": 1656,
+      "sha256": "e50ce5611668152bf458416e2067f558810e8fbfec048ac1975b5b26446f944e"
     },
     {
       "path": "skills/archjia-circulation-diagrams/UPSTREAM.json",
@@ -1568,7 +1717,7 @@
     {
       "path": "skills/archjia-circulation-diagrams/example.json",
       "bytes": 610,
-      "sha256": "5a2b4b6048cee1cb5eaf21936f1013a621316fd200f30b714fb4627025ab3947"
+      "sha256": "f417387341760805b21c36572ca16f2c6c38c57b2d4c441caab519632e02e8ab"
     },
     {
       "path": "skills/archjia-circulation-diagrams/agents/openai.yaml",
@@ -1589,6 +1738,16 @@
       "path": "skills/archjia-d5-handoff/references/handoff.md",
       "bytes": 4919,
       "sha256": "6992661656bd8bedb5699f2b128ec2076a8df3d488e63db9308a42c7ee3ffff4"
+    },
+    {
+      "path": "skills/archjia-deck-review/SKILL.md",
+      "bytes": 2669,
+      "sha256": "d495aa6b0fc937aa9d7610ac2be99616600875df343e3de42172247ba7b9cf0e"
+    },
+    {
+      "path": "skills/archjia-deck-review/agents/openai.yaml",
+      "bytes": 340,
+      "sha256": "c127a14511bae4d32594a4c15fdd85a528fcb714c1a3d339c0e6c5e92b40ed7a"
     },
     {
       "path": "skills/archjia-design-canvas/SKILL.md",
@@ -1619,6 +1778,36 @@
       "path": "skills/archjia-design-reporting/references/scheme-narrative.md",
       "bytes": 4563,
       "sha256": "3901a0b872815f9ea3de0fdc47c09d7bc1d76c2301c402ad7c3873f59be709af"
+    },
+    {
+      "path": "skills/archjia-detail-prototype/SKILL.md",
+      "bytes": 3824,
+      "sha256": "2939296bbda63c37b53c1941442a3aa452b3981eb43dc8c0125228b687b048d7"
+    },
+    {
+      "path": "skills/archjia-detail-prototype/agents/openai.yaml",
+      "bytes": 345,
+      "sha256": "b54466cb17394327b69730faddc1c57c61e97d4e15c1ea7cb3efc4b675b07313"
+    },
+    {
+      "path": "skills/archjia-dimension-review/SKILL.md",
+      "bytes": 3302,
+      "sha256": "986850abcc758965865fe48c7dc937a4b92b97463b094c0f8552e0c0b5d56d10"
+    },
+    {
+      "path": "skills/archjia-dimension-review/agents/openai.yaml",
+      "bytes": 354,
+      "sha256": "b01ff2c7402db2b4b24ac0c65ee9a16b9e0ca3018e6a13a62a28d383b50ebcc4"
+    },
+    {
+      "path": "skills/archjia-drawing-set/SKILL.md",
+      "bytes": 3775,
+      "sha256": "73271369ab9749ca1cb9c206e763f814206316438b7e669884b0aa6aa3251252"
+    },
+    {
+      "path": "skills/archjia-drawing-set/agents/openai.yaml",
+      "bytes": 340,
+      "sha256": "9781b02d824d5918e59c4f48d3c2ceffb9f7c3b68676b06e6e11abde90940a0c"
     },
     {
       "path": "skills/archjia-efficient-workflow/SKILL.md",
@@ -1674,6 +1863,16 @@
       "path": "skills/archjia-local-workbench/agents/openai.yaml",
       "bytes": 289,
       "sha256": "afd38af49d412b3b72788f23da8f54b7fe6daa65c80fbcfdce31fe63c1bc4709"
+    },
+    {
+      "path": "skills/archjia-mesh-detail/SKILL.md",
+      "bytes": 3086,
+      "sha256": "8cf4e6b61de0a5e2f5f5124debce2d7c83f507174cd33f5daf47e28b462bddb2"
+    },
+    {
+      "path": "skills/archjia-mesh-detail/agents/openai.yaml",
+      "bytes": 344,
+      "sha256": "da9f208f533c53dd8579158fbfd566fbefbfbba51dbc56fa7cce91c130fc9faa"
     },
     {
       "path": "skills/archjia-model-versioning/SKILL.md",
@@ -1797,8 +1996,8 @@
     },
     {
       "path": "skills/archjia-ppt-delivery/references/presentation-review.md",
-      "bytes": 1217,
-      "sha256": "71e3fa56d5e28855cbea0c1aeaa6fae3a9835da014240e82b196c15559dea129"
+      "bytes": 1223,
+      "sha256": "cf22f2e3d97adcb13dc7899a779b7ab8a8410c14eac7ebb842c52dfd9ca71499"
     },
     {
       "path": "skills/archjia-ppt-delivery/scripts/figure_check.py",
@@ -1831,6 +2030,26 @@
       "sha256": "0fafc5e6314891560c9e28fade6a5df8a3d005087db9c22d7fb5df27556cab25"
     },
     {
+      "path": "skills/archjia-program-flow/SKILL.md",
+      "bytes": 1908,
+      "sha256": "795d3a5c7eb2258669c579b1d1e80ca399f67463b1bd580dd799be5767a114a2"
+    },
+    {
+      "path": "skills/archjia-program-flow/agents/openai.yaml",
+      "bytes": 332,
+      "sha256": "03eb1450eb6e36293bdcc247a1e82ab2979038d23726cec37f54ba5f5bb06b3c"
+    },
+    {
+      "path": "skills/archjia-project-brief/SKILL.md",
+      "bytes": 1997,
+      "sha256": "7269186984dce6a7bbc00c2780ffd69664583178c882fa16bea02878e731e2cb"
+    },
+    {
+      "path": "skills/archjia-project-brief/agents/openai.yaml",
+      "bytes": 345,
+      "sha256": "483c8d8ed2cc1dd3f1673e29b24858a794a1cab43d90ac08b8d098d1f5444b84"
+    },
+    {
       "path": "skills/archjia-render/SKILL.md",
       "bytes": 2969,
       "sha256": "d378f027488b0724489dafe1286e7e2b011fbe30a60036213f6a524835bd47f0"
@@ -1844,6 +2063,16 @@
       "path": "skills/archjia-render/references/render-contracts.md",
       "bytes": 1324,
       "sha256": "d1f50a8965c36e6eed8a07f1c933317d085cd3e7138970225be58f34d9ca03a4"
+    },
+    {
+      "path": "skills/archjia-revision-review/SKILL.md",
+      "bytes": 2972,
+      "sha256": "e17e52e0e2d1d094023ef5bd2c3dde39b4f136dbbbafd7df479dc6cba42ff646"
+    },
+    {
+      "path": "skills/archjia-revision-review/agents/openai.yaml",
+      "bytes": 353,
+      "sha256": "fe295ae90eac00625277c33f0dc4222dd9f8eb36b48b058bb7c45663fb51f8a1"
     },
     {
       "path": "skills/archjia-revit-level-review/LICENSE",
@@ -1899,6 +2128,16 @@
       "path": "skills/archjia-rhino-solid-review/scripts/solid_review.py",
       "bytes": 3237,
       "sha256": "0e667ecc8ca92485dd551c5bd4e35f099a63f8c105deda5580a6294f4569d5e0"
+    },
+    {
+      "path": "skills/archjia-sheet-detail/SKILL.md",
+      "bytes": 2926,
+      "sha256": "39fa0b03c04563f63dfcc70cdcc2d3614b8fdf745917db914b671f40f0eed7b4"
+    },
+    {
+      "path": "skills/archjia-sheet-detail/agents/openai.yaml",
+      "bytes": 337,
+      "sha256": "5296b2c5ca250a2e72c798bb491d61766a9de8e893893dfa348117780ec08008"
     },
     {
       "path": "skills/archjia-sketchup-component-qa/LICENSE",
@@ -2092,8 +2331,8 @@
     },
     {
       "path": "tests/phase3_fixtures.py",
-      "bytes": 7841,
-      "sha256": "44664bd4598ac4c5fe0b50cc19ea34556980f5c5ee3bb213fd6c477940934158"
+      "bytes": 9857,
+      "sha256": "3f0f17bc59b2dba175dd01321099c2a3820c4329969315c8326e5bae608a7dbb"
     },
     {
       "path": "tests/test_acceptance_ab_matrix.py",
@@ -2201,6 +2440,16 @@
       "sha256": "50ef69eefaaa609aa9f27c161b11e0c96ee4def915dadfdd5307f44a2b490a04"
     },
     {
+      "path": "tests/test_deck_review.py",
+      "bytes": 9148,
+      "sha256": "08011bf1aa96e8b8f88f44446db3cdd1bf270222cc6d0cdbbc244c2e24b58aba"
+    },
+    {
+      "path": "tests/test_delivery_review.py",
+      "bytes": 2309,
+      "sha256": "9047c27105f552b680d0eeb65f0a4ddaa41da6f5d548e5dece3197bf55ba0c8a"
+    },
+    {
       "path": "tests/test_deployment_acceptance.py",
       "bytes": 22735,
       "sha256": "3727c747baeff37013ea7bf6fc6eecdcfc09037b6c4709ec97743f35c64f6df0"
@@ -2221,6 +2470,11 @@
       "sha256": "c3897c617e11c87f95d1fba2739a8e099c4f96b44f44290733bbaf48d55cf768"
     },
     {
+      "path": "tests/test_dimension_review.py",
+      "bytes": 8568,
+      "sha256": "a606a6910897fbe017f0473ee7c841d64ac18ae64fb3e2d16df317ac4a04f4d8"
+    },
+    {
       "path": "tests/test_discovery.py",
       "bytes": 13780,
       "sha256": "d73f042cded41f68e651e11a23f3df37e2e8af6ddad8ded4bd3fa9acb9f9d317"
@@ -2237,8 +2491,8 @@
     },
     {
       "path": "tests/test_graphics_reporting.py",
-      "bytes": 6706,
-      "sha256": "1f313d613f934480b0e22f71d6b2b94fa665eb688445078e0719713be42daa9a"
+      "bytes": 6689,
+      "sha256": "12b2edc21a4af23bc68e014ca450560d680a796f96a64fd5191856c07f6e294b"
     },
     {
       "path": "tests/test_independent_orthographic.py",
@@ -2284,6 +2538,11 @@
       "path": "tests/test_managed_install.py",
       "bytes": 16420,
       "sha256": "165023bd79b0d5c7c4ed570c3461413e91a5ce6276b68fdc2b4acb5f1cbe6a90"
+    },
+    {
+      "path": "tests/test_mesh_detail.py",
+      "bytes": 8441,
+      "sha256": "4b46bbad03dfe370e3a80426d17531c32966f19bbc1f54fb1e354394466d7cda"
     },
     {
       "path": "tests/test_model_sync.py",
@@ -2351,6 +2610,11 @@
       "sha256": "42ab3cd3faa25e01bb0f2f025744dddf2c41da02c6bf7f40a9a9359ca952a9a7"
     },
     {
+      "path": "tests/test_project_brief.py",
+      "bytes": 3517,
+      "sha256": "68e765521a21aea9c70cf6899cf0feb71ffcf54207b25a23bc2d6d4f02c3ba19"
+    },
+    {
       "path": "tests/test_providers.py",
       "bytes": 16830,
       "sha256": "6b7b5084d81ea4d2c26b8ed890c84fe4031e2d5ac4e9ee4c6b29e388e0c26c7a"
@@ -2411,6 +2675,11 @@
       "sha256": "fcbe850b50fcc8431d62c18bc9c8d4876f8e0de0cb50b3fed016908d1a2f893b"
     },
     {
+      "path": "tests/test_revision_review.py",
+      "bytes": 7082,
+      "sha256": "a761c7fce26a71d166ed554d0ef1ec2a94b95a4b99902ccc77059a31cc823565"
+    },
+    {
       "path": "tests/test_revit_release.py",
       "bytes": 8894,
       "sha256": "86a6113540d0fb15bbe4edf15620793701b00decdf0fd099a81582186bcac8f6"
@@ -2426,14 +2695,19 @@
       "sha256": "7d457ff54252102f937e4b4ec784c86762195d0621381028f3f1fa1297c0fd89"
     },
     {
+      "path": "tests/test_sheet_detail.py",
+      "bytes": 5350,
+      "sha256": "8b4190ce1afee752ae156232dfeace80672f08b60fef0452668e5d830f0de3f2"
+    },
+    {
       "path": "tests/test_sketchup_default_startup.py",
       "bytes": 3078,
       "sha256": "c749171135c4d4d492c7d424e1c81da755ed24b4901a2c3a925da46564b3e42d"
     },
     {
       "path": "tests/test_sketchup_document_identity.py",
-      "bytes": 6461,
-      "sha256": "3ce8362b2bd60e8c4c62d67566878ec14df3903b254b20e053cdeec388f6b4e7"
+      "bytes": 6483,
+      "sha256": "372b57b1b51650e3f86a8441085515995f839d1b632bb990702aba9be1dc59e5"
     },
     {
       "path": "tests/test_sketchup_session_bootstrap.py",

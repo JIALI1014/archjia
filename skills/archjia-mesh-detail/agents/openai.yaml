@@ -1,0 +1,4 @@
+interface:
+  display_name: "OBJ 模型复核"
+  short_description: "检查实体或开放曲面导出的网格、边界、重复面、方向和三向尺寸"
+  default_prompt: "请用 $archjia-mesh-detail 针对当前项目检查实体或开放曲面导出的网格、边界、重复面、方向和三向尺寸，先列出依据和待核项。"

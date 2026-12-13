@@ -30,3 +30,7 @@ The image-design path is intentionally separate: native screenshot/import → lo
 D5 reception depends on the real supported sync/import path and the current project; it is not a general public bidirectional API. WPS/Adobe interfaces and exported artifacts also require independent native/reader checks. Timeout after a native write is an uncertain outcome: inspect receipts and the current document before recovery, and never replay blindly.
 
 Do not commit machine state, projects, recordings, host installers, SDK binaries or provider credentials. The initial source export has no imported Git history. Future releases must correspond to an audited source tag, dependency pins and a separately verified artifact manifest.
+
+## 0.10 · Project and delivery checks
+
+The offline project form writes a versioned JSON brief. Both the CLI and the MCP server dispatch manifests to extensions/delivery_review.py. Six read-only checks cover the brief, model-space DXF, OBJ, revisions, measured dimensions and presentation evidence. Project rules travel with the selected input. A passing review does not grant write access to an application. [Workflow and examples](project-workflow.md)

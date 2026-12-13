@@ -1,0 +1,4 @@
+interface:
+  display_name: "汇报图片复核"
+  short_description: "逐页核对汇报中的效果图来源、空间覆盖、重复引用和转码记录"
+  default_prompt: "请用 $archjia-deck-review 针对当前项目逐页核对汇报中的效果图来源、空间覆盖、重复引用和转码记录，先列出依据和待核项。"

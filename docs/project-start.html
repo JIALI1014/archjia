@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>项目任务书 · ArchJIA</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#192e35;background:#f2f4f2;--line:#dce3df;--green:#006b57;--red:#a33a2c}
+body,h1,h2,h3,p{margin:0}
+header,main,footer{width:min(1430px,95%);margin:auto}
+header,.row,.actions,.brand,.section-title,.totals div{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid #cfd7d3;flex-wrap:wrap}
+.brand{font-size:22px;letter-spacing:-1px;font-weight:650}
+.brand i{width:26px;height:26px;background:linear-gradient(135deg,#00725e,#092e35);clip-path:polygon(0 100%,100% 0,100% 100%,78% 100%,78% 44%,49% 65%,49% 100%)}
+.brand small{font:11px monospace;letter-spacing:2px;color:#486058}
+.actions{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,24%);gap:24px;padding:28px 0}
+article{min-width:0}
+h1{font-size:clamp(27px,3vw,38px);font-weight:630;letter-spacing:.015em}
+.intro{margin:3px 0 24px}
+p,.hint,small{color:#536963;font-size:14px}
+section,aside{background:white;border:1px solid var(--line);border-radius:13px;padding:22px}
+section+section{margin-top:16px}
+h2{font-size:19px;display:flex;align-items:center;gap:12px;font-weight:620}
+h2 span{font:600 13px monospace;letter-spacing:1px;color:var(--green)}
+section>p,.form-grid,.checks,.scroll{margin-top:13px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;white-space:nowrap;min-height:39px;border-radius:7px;padding:8px 14px;font-size:14px;font-weight:570;border:1px solid #b9ccc6;background:white;color:var(--green)}
+button:hover{background:#e8f6f1}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover{background:#045544}
+button.remove{border:0;color:#8c4435;padding:6px 9px;font-size:13px}
+button.remove:hover{background:#ffede6}
+input:not([type=checkbox]),textarea,select{border-radius:6px;border:1px solid #bfcfc9;background:#fcfdfc;width:100%;min-width:0;padding:9px 10px;font-size:14px;line-height:1.4}
+input:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #40a58e70;outline-offset:1px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);vertical-align:middle;cursor:pointer}
+input::placeholder,textarea::placeholder{color:#788881}
+.form-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}
+.form-grid label{font-size:14px;font-weight:550}
+.form-grid input,.form-grid textarea{display:block;font-weight:400;margin-top:5px}
+.form-grid label:last-child{grid-column:1/-1}
+textarea{resize:vertical}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 4px;border-bottom:1px solid #ecf0ee}
+th{color:#4f655f;font-weight:550;background:#f5f8f6;white-space:nowrap}
+th:first-child{padding-left:8px}
+td:last-child{width:1%}
+td input:not([type=checkbox]){min-width:92px}
+td input[data-key=name]{min-width:110px}
+td input[data-key=count]{min-width:64px}
+td output{display:block;min-width:68px;font-weight:600;text-align:right}
+.num{text-align:right}
+.bad,.bad output{color:var(--red)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.checks label{cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 7px;background:#f4f7f5;border-radius:7px;font-size:14px}
+.checks label:has(:checked){background:#dff2e8;color:#035848}
+aside{align-self:start;position:sticky;top:16px;padding:0;overflow:hidden}
+.summary{background:#143939;color:white;padding:24px}
+.summary p{color:#d6e2db;font-size:13px}
+.summary strong{font-size:32px;font-weight:530;word-break:break-all;display:block;margin:5px 0 12px;font-variant-numeric:tabular-nums}
+.totals div{color:#cadaD6;font-size:14px;margin-top:8px}
+.totals output{color:white;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.track{height:6px;background:#41605d;display:flex;border-radius:3px;overflow:hidden;margin-bottom:18px}
+#usedBar{background:#76dcc0}#reservedBar{background:#e7c682}
+.review{padding:18px}
+.review h3{font-size:17px;margin-bottom:12px}
+.review p{margin:10px 0}
+#issues{max-height:29vh;overflow:auto;overflow-wrap:anywhere}
+#issues div{padding:7px 10px;background:#f4f7f5;border-radius:5px;color:#53665c;font-size:13px;margin:5px 0}
+#issues .err{color:#903927;background:#fff1ed}
+#issues .warn{color:#7a5718;background:#fff6e3}
+#issues .ok{background:#e6f7ee;color:#006247}
+#download{width:100%;margin-top:15px}
+#notice{color:#93412d;overflow-wrap:anywhere}
+.hint{border-top:1px solid var(--line);padding-top:15px;overflow-wrap:anywhere}
+footer{padding:0 0 30px;font-size:13px;color:#637571}
+@media(max-width:950px){main{grid-template-columns:1fr}aside{position:static}#issues{max-height:unset}}
+@media(max-width:600px){main{padding-top:15px}header{padding:14px 0}section{padding:14px}.form-grid{grid-template-columns:1fr 1fr}.form-grid label:first-child{grid-column:1/-1}.section-title{flex-wrap:wrap}h2{font-size:17px}.brand small{font-size:10px}}
+td select[data-key="type"]{min-width:118px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i aria-hidden="true"></i>ArchJIA <small>PROJECT BRIEF</small></div>
+  <div class="actions"><small>仅在本页处理 · 不上传 · 不自动保存</small>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button id="open">导入 JSON</button><button id="jump">查看复核结果 ↓</button>
+  </div>
+</header>
+<main>
+<article>
+  <h1>项目任务书</h1>
+  <p class="intro">先分配各层面积，再核对入口与空间之间的连接。所有面积均以平方米计。</p>
+  <section>
+    <h2><span>01</span> 项目信息</h2>
+    <div class="form-grid">
+      <label>项目编号<input id="project_id" autocomplete="off" placeholder="自定义项目编号"></label>
+      <label>版次<input id="revision" autocomplete="off" placeholder="填写当前版次"></label>
+      <label>设计阶段<input id="stage" autocomplete="off" placeholder="填写当前阶段"></label>
+      <label>功能类型 <small>每行一项</small><textarea id="uses" rows="2" placeholder="可填写多种用途" autocomplete="off"></textarea></label>
+    </div>
+  </section>
+  <section>
+    <div class="section-title"><h2><span>02</span> 楼层与分区</h2><button id="addLevel">＋ 添加楼层</button></div>
+    <p>可用楼层或独立分区作为统计单位。预留面积单独扣除，避免在空间组中重复计算。</p>
+    <div class="scroll"><table>
+      <thead><tr><th>楼层编号</th><th>面积预算 ㎡</th><th>预留 ㎡</th><th class="num">已分配 ㎡</th><th class="num">剩余 ㎡</th><th aria-label="操作"></th></tr></thead>
+      <tbody id="levels"></tbody>
+    </table></div>
+  </section>
+  <section>
+    <div class="section-title"><h2><span>03</span> 空间组</h2><button id="addSpace">＋ 添加空间</button></div>
+    <p>同层同类空间可合为一组。小计为数量乘单间平均面积。请勾选至少一个入口作为通行起点。</p>
+    <div class="scroll"><table>
+      <thead><tr><th>空间编号</th><th>名称</th><th>所属楼层</th><th>数量</th><th>单间 ㎡</th><th class="num">小计 ㎡</th><th>入口</th><th aria-label="操作"></th></tr></thead>
+      <tbody id="spaces"></tbody>
+    </table></div>
+  </section>
+  <section>
+    <div class="section-title"><h2><span>04</span> 空间连接</h2><button id="addPair">＋ 添加关系</button></div>
+    <p>两端填写空间编号。每条连接双向有效，同类关系只填一次。实际直连用于检查可达性，必须直连和禁止直连用于核对设计要求。</p>
+    <div class="scroll"><table>
+      <thead><tr><th>关系类型</th><th>空间 A</th><th>空间 B</th><th aria-label="操作"></th></tr></thead>
+      <tbody id="pairs"></tbody>
+    </table></div>
+  </section>
+  <section><h2><span>05</span> 目标软件与成果</h2><p>只选本次需要的工作环节，至少一项。</p><div class="checks" id="targets"></div></section>
+  <datalist id="levelList"></datalist><datalist id="spaceList"></datalist>
+</article>
+<aside id="review">
+  <div class="summary">
+    <p>总剩余面积 · ㎡</p><strong id="remaining">—</strong>
+    <div class="track" aria-hidden="true"><div id="usedBar"></div><div id="reservedBar"></div></div>
+    <div class="totals">
+      <div>总预算<output id="budget">—</output></div>
+      <div>空间分配<output id="allocated">—</output></div>
+      <div>预留面积<output id="reserved">—</output></div>
+    </div>
+  </div>
+  <div class="review">
+    <h3 id="status">填写检查</h3>
+    <div id="issues"></div>
+    <button class="primary" id="download">下载任务书 JSON</button>
+    <p role="status" id="notice"></p>
+    <p class="hint">下载后，把 JSON 拖到包根目录的 <b>Delivery Review ArchJIA.cmd</b> 复核。可通过“导入 JSON”打开 <b>docs/project-examples/</b> 中的示例。</p>
+  </div>
+</aside>
+</main>
+<footer>ArchJIA · 仅按所填面积与空间组关系复核。实际几何、组内各间可达性、无障碍及消防疏散须结合图纸另验。关闭前请下载保留。</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const schema='archjia-project-brief/1';
+const hosts={cad:'CAD',sketchup:'SketchUp',rhino:'Rhino',revit:'Revit',blender:'Blender',d5:'D5',presentation:'WPS / PPT',adobe:'Adobe'};
+const types={links:'实际直连',together:'必须直连',apart:'禁止直连'};
+const levelFields=['id','budget_m2','reserve_m2'], spaceFields=['id','name','level','count','area_m2'];
+const node=(tag,txt='')=>{const n=document.createElement(tag);n.textContent=txt;return n};
+const rows=id=>Array.from($(id).rows);
+const field=(row,key)=>row.querySelector('[data-key="'+key+'"]');
+const get=(row,key)=>field(row,key).value;
+const ids=id=>rows(id).map(r=>get(r,'id'));
+const fmt=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:6});
+let dirty=false;
+let originalOrder={entries:[],targets:[]};
+function ordered(list,key){
+  const rank=new Map(originalOrder[key].map((v,i)=>[v,i]));
+  return list.sort((a,b)=>(rank.get(a)??rank.size)-(rank.get(b)??rank.size));
+}
+for(const [key,title] of Object.entries(hosts)){
+  const label=node('label'),input=node('input');input.type='checkbox';input.value=key;
+  label.append(input,title);$('targets').append(label);
+}
+function add(kind,values={},focus=false){
+  const row=$(kind).insertRow();
+  const keys=kind==='levels'?levelFields:kind==='spaces'?[...spaceFields,'total','entry']:['type','a','b'];
+  const columns=kind==='levels'?[...keys,'net','free']:keys;
+  columns.forEach((key,index)=>{
+    const cell=row.insertCell();
+    const out=['net','free','total'].includes(key);
+    const input=node(out?'output':key==='type'?'select':'input');
+    input.dataset.key=key;
+    input.setAttribute('aria-label',$(kind).parentNode.tHead.rows[0].cells[index].textContent);
+    if(key==='type')for(const [k,v] of Object.entries(types))input.add(new Option(v,k));
+    if(key==='entry'){input.type='checkbox';input.checked=!!values.entry}
+    else if(!out){
+      if(['budget_m2','reserve_m2','count','area_m2'].includes(key)){
+        input.type='number';input.min=key==='reserve_m2'?'0':key==='count'?'1':'0.000001';input.step=key==='count'?'1':'any';
+      }
+      if(key==='level')input.setAttribute('list','levelList');
+      if(key==='a'||key==='b')input.setAttribute('list','spaceList');
+      input.value=values[key]??({count:1,reserve_m2:0,type:'links'}[key]??'');
+      if(key==='id')input.dataset.previous=input.value;
+    }
+    cell.append(input);
+  });
+  const remove=node('button','移除');remove.className='remove';
+  remove.onclick=()=>{row.remove();change()};row.insertCell().append(remove);
+  if(focus){change();row.querySelector('input,select').focus()}
+}
+function data(){
+  const pairs={links:[],together:[],apart:[]};
+  for(const row of rows('pairs'))pairs[get(row,'type')].push([get(row,'a'),get(row,'b')]);
+  const read=(r,keys)=>Object.fromEntries(keys.map(k=>[k,field(r,k).type==='number'?field(r,k).valueAsNumber:get(r,k)]));
+  return {schema_version:schema,project_id:$('project_id').value,revision:$('revision').value,
+    uses:$('uses').value.split(/\r?\n/).filter(s=>s!==''),stage:$('stage').value,
+    levels:rows('levels').map(r=>read(r,levelFields)),spaces:rows('spaces').map(r=>read(r,spaceFields)),
+    entries:ordered(rows('spaces').filter(r=>field(r,'entry').checked).map(r=>get(r,'id')),'entries'),
+    ...pairs,targets:ordered(Array.from($('targets').querySelectorAll(':checked'),n=>n.value),'targets')};
+}
+const unique=a=>new Set(a).size===a.length;
+const text=s=>typeof s==='string'&&s.length>0&&s.trim()===s&&Array.from(s).length<=160&&!/[\p{C}\p{Zl}\p{Zp}]|[^\S \t]/u.test(s);
+const area=(n,zero=false)=>Number.isFinite(n)&&n<=1e9&&(zero?n>=0:n>0)&&Number(n.toFixed(6))===n;
+const amount=n=>BigInt(Math.round(n*1e6));
+const show=n=>fmt.format(Number(n)/1e6);
+const pairKey=(a,b)=>JSON.stringify([a,b].sort());
+function check(d,paint=false){
+  const errors=[],blocks=[],warnings=[];
+  const err=s=>errors.push(s);
+  if(![d.project_id,d.stage,d.revision].every(text))err('请填写项目编号、版次和阶段。文本限 160 字，首尾不留空格。');
+  if(!d.uses.length||d.uses.length>64||!d.uses.every(text)||!unique(d.uses))err('请填写 1 至 64 项不重复的功能类型。');
+  if(!d.targets.length||!unique(d.targets)||!d.targets.every(k=>Object.hasOwn(hosts,k)))err('请选择有效且不重复的目标软件。');
+  if(!d.levels.length||d.levels.length>500)err('请登记 1 至 500 个楼层或分区。');
+  if(!d.spaces.length||d.spaces.length>2000)err('请登记 1 至 2000 个空间组。');
+  const levels=new Map(),groups=new Map(),graph=new Map(),lrows=rows('levels'),srows=rows('spaces');
+  let budget=0n,reserved=0n,net=0n;
+  d.levels.forEach((r,i)=>{
+    if(!text(r.id)||levels.has(r.id))err('楼层第 '+(i+1)+' 行须填写唯一编号。');
+    if(!area(r.budget_m2)||!area(r.reserve_m2,true))err('楼层第 '+(i+1)+' 行预算须为正数，预留不得为负。');
+    levels.set(r.id,0n);
+  });
+  d.spaces.forEach((r,i)=>{
+    const label='空间第 '+(i+1)+' 行';
+    if(!text(r.id)||groups.has(r.id)||!text(r.name))err(label+'请填写唯一编号及名称。');
+    if(!levels.has(r.level)||!text(r.level))err(label+'请核对楼层编号。');
+    const valid=Number.isInteger(r.count)&&r.count>=1&&r.count<=100000&&area(r.area_m2);
+    if(!valid)err(label+'数量须为 1 至 100000 的整数，单间面积须为正数。');
+    const total=valid?BigInt(r.count)*amount(r.area_m2):0n;
+    if(paint)field(srows[i],'total').value=valid?show(total):'—';
+    if(levels.has(r.level)&&r.level)levels.set(r.level,levels.get(r.level)+total);
+    groups.set(r.id,r);graph.set(r.id,new Set());
+  });
+  d.levels.forEach((r,i)=>{
+    const valid=area(r.budget_m2)&&area(r.reserve_m2,true);
+    const b=valid?amount(r.budget_m2):0n,v=valid?amount(r.reserve_m2):0n,n=levels.get(r.id),free=b-v-n;
+    budget+=b;reserved+=v;net+=n;
+    if(valid&&r.id&&free<0n)blocks.push(r.id+' 超出预算 '+show(-free)+' ㎡，请调整数量、面积或预算。');
+    if(valid&&r.id&&!n)warnings.push(r.id+' 尚未分配空间。');
+    if(paint){
+      field(lrows[i],'net').value=show(n);
+      field(lrows[i],'free').value=valid?show(free):'—';
+      field(lrows[i],'free').classList.toggle('bad',valid&&free<0n);
+    }
+  });
+  if(!d.entries.length||!unique(d.entries)||!d.entries.every(k=>groups.has(k)))err('请选择至少一个已登记空间作为入口。');
+  const sets={};let cross=false;
+  for(const kind of Object.keys(types)){
+    const seen=sets[kind]=new Set();
+    if(d[kind].length>5000)err(types[kind]+'最多 5000 项。');
+    for(const [a,b] of d[kind]){
+      const key=pairKey(a,b);
+      if(!groups.has(a)||!groups.has(b)||a===b||seen.has(key)){err(types[kind]+'「'+a+' / '+b+'」须为已登记的两个不同空间，同类关系不能重复。');continue}
+      seen.add(key);
+      if(kind==='links'){graph.get(a).add(b);graph.get(b).add(a);if(groups.get(a).level!==groups.get(b).level)cross=true}
+    }
+  }
+  if(!errors.length){
+    for(const [a,b] of d.together){
+      if(sets.apart.has(pairKey(a,b)))blocks.push(a+' / '+b+' 的直连要求互相冲突。');
+      if(!sets.links.has(pairKey(a,b)))blocks.push(a+' / '+b+' 缺少要求的直连。');
+    }
+    for(const [a,b] of d.apart)if(sets.links.has(pairKey(a,b)))blocks.push(a+' / '+b+' 存在禁止的直连。');
+    const found=new Set(d.entries);
+    for(const a of found)for(const b of graph.get(a))found.add(b);
+    const missing=[...groups.keys()].filter(k=>!found.has(k));
+    if(missing.length)blocks.push('从入口无法到达 '+missing.join('、'));
+    if(cross)warnings.push('存在跨层或跨区连接，请核对高差与交通方式。');
+    if(d.targets.includes('d5')&&!d.targets.some(k=>['sketchup','rhino','revit','blender'].includes(k)))warnings.push('请确认 D5 的模型来源与同步方式。');
+  }
+  if(paint){
+    const free=budget-reserved-net;
+    for(const [id,n] of Object.entries({budget,reserved,allocated:net}))$(id).value=budget?show(n):'—';
+    $('remaining').textContent=budget?show(free):'—';
+    $('remaining').style.color=free<0n?'#ffb298':'white';
+    const max=Number(budget>reserved+net?budget:reserved+net)||1;
+    $('usedBar').style.width=100*Number(net)/max+'%';$('reservedBar').style.width=100*Number(reserved)/max+'%';
+    $('status').textContent=errors.length?'待填写或修正 · '+errors.length:blocks.length?'方案待复核 · '+blocks.length:'填写检查通过';
+    $('issues').replaceChildren();
+    for(const [group,cls] of [[errors,'err'],[blocks,'err'],[warnings,'warn']]){
+      for(const msg of group.slice(0,15)){const line=node('div',msg);line.className=cls;$('issues').append(line)}
+      if(group.length>15)$('issues').append(node('div','另有 '+(group.length-15)+' 项，请分批处理。'));
+    }
+    if(!errors.length&&!blocks.length){const ok=node('div','所填面积与连接关系符合已登记要求。');ok.className='ok';$('issues').prepend(ok)}
+    $('download').textContent=!errors.length&&blocks.length?'下载待复核 JSON':'下载任务书 JSON';
+  }
+  return errors;
+}
+function refresh(){
+  const d=data();
+  $('levelList').replaceChildren(...d.levels.filter(r=>r.id).map(r=>new Option(r.id,r.id)));
+  $('spaceList').replaceChildren(...d.spaces.filter(r=>r.id).map(r=>new Option(r.name,r.id)));
+  check(d,true);
+}
+function change(){dirty=true;$('notice').textContent='';refresh()}
+document.querySelector('article').addEventListener('input',event=>{
+  const input=event.target;
+  if(input.dataset.key==='id'){
+    const kind=input.closest('tbody').id,old=input.dataset.previous,next=input.value;
+    if(old&&next&&!ids(kind).includes(old)&&ids(kind).filter(id=>id===next).length===1){
+      const selector=kind==='levels'?'#spaces [data-key=level]':'#pairs [data-key=a], #pairs [data-key=b]';
+      for(const el of document.querySelectorAll(selector))if(el.value===old)el.value=next;
+    }
+    if(next)input.dataset.previous=next;
+  }
+  change();
+});
+$('addLevel').onclick=()=>add('levels',{},true);
+$('addSpace').onclick=()=>add('spaces',{level:ids('levels').length===1?ids('levels')[0]:''},true);
+$('addPair').onclick=()=>add('pairs',{},true);
+$('jump').onclick=()=>$('review').scrollIntoView({block:'start'});
+$('open').onclick=()=>$('file').click();
+const exact=(o,fields)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===fields.length&&fields.every(k=>Object.hasOwn(o,k));
+function imported(d){
+  if(!exact(d,Object.keys(data()))||d.schema_version!==schema||
+    !['levels','spaces','targets','uses','entries',...Object.keys(types)].every(k=>Array.isArray(d[k]))||
+    !d.levels.every(r=>exact(r,levelFields))||!d.spaces.every(r=>exact(r,spaceFields))||
+    !Object.keys(types).every(k=>d[k].every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(text)))||
+    !d.targets.every(text))throw Error('请导入字段完整的 archjia-project-brief/1 任务书。');
+  const errors=check(d);
+  if(errors.length)throw Error(errors[0]);
+  if(dirty&&!confirm('导入会替换当前未下载的内容。继续导入？'))return;
+  originalOrder={entries:d.entries,targets:d.targets};
+  for(const key of ['project_id','stage','revision'])$(key).value=d[key];
+  $('uses').value=d.uses.join('\n');
+  for(const key of ['levels','spaces','pairs'])$(key).replaceChildren();
+  d.levels.forEach(r=>add('levels',r));
+  d.spaces.forEach(r=>add('spaces',{...r,entry:d.entries.includes(r.id)}));
+  for(const type of Object.keys(types))for(const [a,b] of d[type])add('pairs',{type,a,b});
+  for(const input of $('targets').querySelectorAll('input'))input.checked=d.targets.includes(input.value);
+  dirty=false;refresh();$('notice').textContent='已导入 '+d.project_id+' · '+d.revision;
+}
+$('file').onchange=async event=>{
+  const file=event.target.files[0];event.target.value='';if(!file)return;
+  try{
+    if(file.size>2097152)throw Error('文件超过 2 MiB，请按项目拆分。');
+    imported(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())));
+  }catch(e){$('notice').textContent='导入失败。'+e.message;$('jump').click()}
+};
+$('download').onclick=()=>{
+  const d=data();
+  if(check(d,true).length){$('notice').textContent='请先修正填写问题。面积最多六位小数，上限为 10 亿平方米。';return}
+  const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json;charset=utf-8'});
+  if(blob.size>2097152){$('notice').textContent='清单超过 2 MiB，请拆分。';return}
+  const a=node('a');a.href=URL.createObjectURL(blob);
+  a.download='brief-'+(d.project_id+'-'+d.revision).replace(/[\\/:*?"<>|]/g,'_').slice(0,100)+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  dirty=false;$('notice').textContent='已请求下载，请检查下载目录。';
+};
+add('levels');add('spaces');refresh();
+</script>
+</body>
+</html>

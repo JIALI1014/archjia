@@ -1,0 +1,4 @@
+interface:
+  display_name: "精细建模样板"
+  short_description: "先建立可编辑的代表性节点，检查构造接口和重复实例后再扩展"
+  default_prompt: "请用 $archjia-detail-prototype 针对当前项目先建立可编辑的代表性节点，检查构造接口和重复实例后再扩展，先列出依据和待核项。"

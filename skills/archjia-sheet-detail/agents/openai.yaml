@@ -1,0 +1,4 @@
+interface:
+  display_name: "DXF 图纸复核"
+  short_description: "核对当前版本 DXF 的尺寸实体、图层、标注内容和估算纸面字高"
+  default_prompt: "请用 $archjia-sheet-detail 针对当前项目核对当前版本 DXF 的尺寸实体、图层、标注内容和估算纸面字高，先列出依据和待核项。"

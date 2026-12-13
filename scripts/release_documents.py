@@ -3,7 +3,7 @@ import copy,html,json
 
 def generate(version,flavor,inventory,evidence,previous=None):
  esc=html.escape;tests=(evidence or {}).get('code_tests',{});count=tests.get('tests');skipped=tests.get('skipped')
- data=copy.deepcopy(previous or {});data.update(schema_version='archjia-public-release-review/2',product='ArchJIA',release_name='ArchJIA 新手小白配置包',version=version,date='2026-12-03',flavor=flavor,current_tools=inventory['tool_count'],skill_count=inventory['skill_count'],automated_tests={**tests,'status':'随构建验证源码冻结；最终归档另有字节验收'},all_behaviors_accepted=False,current_live_connections_certified=False)
+ data=copy.deepcopy(previous or {});data.update(schema_version='archjia-public-release-review/2',product='ArchJIA',release_name='ArchJIA 新手小白配置包',version=version,date='2026-12-13',flavor=flavor,current_tools=inventory['tool_count'],skill_count=inventory['skill_count'],automated_tests={**tests,'status':'随构建验证源码冻结；最终归档另有字节验收'},all_behaviors_accepted=False,current_live_connections_certified=False)
  stage3=[
   ('C25','可选托管安装','完整版本槽、稳定配置/任务/凭据；项目登记和用户配置导出独立选择。未设置NTFS只读ACL，未声称AI客户端已加载。'),
   ('C27','代码与运行时联合回退','同一槽选择代码、Python、Node及本地库；健康失败回退旧槽。每次切换宿主写入重新待验，文件切换不恢复模型或宿主内存。'),
@@ -115,4 +115,18 @@ Windows x64 · {version} · {flavor}
   readme+='\n截图设计画布：从 SU / Rhino 视口截图或导入图片，在独立画布选择卡片、框选局部并输入要求。由当前支持图片编辑的 AI 会话读取任务，真实结果作为新卡片回到画布；原图保留。先确认效果图，再另行修改三维模型。见 [设计画布](docs/design-canvas.md)。面板不会自动向聊天发送消息或借用客户端登录凭据。\n'
   first+='截图、图片选择与局部改图：docs/design-canvas.md；在当前聊天说“打开SU设计画布”，之后说“读取画布待处理任务”。有真实图片编辑能力才执行生成，无能力不能假称完成。效果图确认后另改原生模型。\n'
   tutorial=tutorial.replace('</html>','<h2>截图与图片设计画布</h2><ol><li>打开所需 SU / Rhino 文档，让当前会话检查连接并打开设计画布。</li><li>截取原生视口，或导入、拖入、粘贴PNG/JPEG。选择图片或框选局部区域，输入想改成什么。</li><li>提交到本地任务后，在当前聊天说“读取画布待处理任务”。当前客户端使用实际可用的图片编辑能力生成结果，再登记回画布。</li><li>原图与结果各自保留。局部结果合成时保留框选外像素；先确认效果，再单独授权模型修改。</li></ol><p>画布本身不调用模型API、不复制客户端登录凭据、不自动修改原生几何。无真实结果时任务保持等待。<a href="docs/design-canvas.md">详细说明</a></p></html>')
+ if 'archjia_deck_review' in inventory.get('tool_names',[]):
+  data['delivery_review']={'guide':'docs/delivery-review.md','tools':['archjia_revision_review','archjia_dimension_review','archjia_deck_review'],'local_only':True,'native_geometry_verified':False,'playback_verified':False}
+  readme+='\n## 交付复核\n\n双击 Delivery Review ArchJIA.cmd 运行教学样例。把 PPTX 拖上去可清点图片。变更影响、跨软件尺寸、效果图验收的实操见[交付复核指南](docs/delivery-review.md)。检查在本地完成，当前 AI 客户端决定模型和图片能力。\n'
+  first='交付复核入门   双击 Delivery Review ArchJIA.cmd，看到教学示例中 20 mm 偏差被发现即运行正常。可拖入 PPTX 清点图片，正式核对见 docs/delivery-review.md。\n'+first
+  tutorial=tutorial.replace('</html>','<h2>交付前的三个问题</h2><ol><li>哪个版本可以发？核对工作件和交付件，按依赖列出复查范围。</li><li>模型和图纸尺寸一致吗？以 CAD 为基准，按楼层与构件核对实测记录。</li><li>效果图在哪几页？拖入 PPTX 清点图片，再用核准原图和目标清单复核。</li></ol><p><a href="docs/delivery-review.md">看清单示例</a> · <a href="docs/release-0.9.0.md">查看本次升级</a></p></html>')
+  summary=summary.replace('</html>','<h2>交付复核</h2><p>支持文件摘要、依赖、尺寸与汇报图片核对。原生文档操作、图纸质量和实际播放分别验收。<a href="../docs/delivery-review.md">详细范围</a></p></html>')
+ if 'archjia_project_brief' in inventory.get('tool_names',[]):
+  data['project_workflow']={'guide':'docs/project-workflow.md','editor':'docs/project-start.html','tools':['archjia_project_brief','archjia_mesh_detail','archjia_sheet_detail'],'native_writes':False,'code_compliance_verified':False}
+  readme+='\n## 开始自己的项目\n\n打开[离线项目表](docs/project-start.html)，输入项目的用途、分区、预算、空间与连接关系，选择所需输出。下载清单后拖到 Delivery Review ArchJIA.cmd。详见[项目指南](docs/project-workflow.md)。\n'
+  first='新项目   打开 docs/project-start.html，自行填表或载入 docs/project-examples 内的教学 JSON。下载后拖到 Delivery Review ArchJIA.cmd 即可检查。图纸和模型精查详见 docs/project-workflow.md。\n'+first
+  tutorial=tutorial.replace('<body>','<body><h2>从自己的项目开始</h2><p><a href="docs/project-start.html">填写项目任务书</a> · <a href="docs/project-workflow.md">空间、制图与模型检查</a></p><p>导入 docs/project-examples 里的任意示例或新建空表。下载项目清单后，将它拖到 Delivery Review ArchJIA.cmd 查看面积与流线。样例值只用于教学。局部工作可直接描述修改目标。</p>')
+  if 'docs/project-start.html' not in tutorial:
+   tutorial=tutorial.replace('</html>','<h2>多类型设计</h2><p><a href="docs/project-start.html">填写项目任务书</a> · <a href="docs/project-workflow.md">图模深化</a></p></html>')
+  summary=summary.replace('</html>','<h2>项目策划、制图与建模</h2><p>本机离线检查面积、连通性、DXF 直接标注和 OBJ 网格。原生模型及合规性需另验。<a href="../docs/release-0.10.0.md">本版说明</a></p></html>')
  return {'README.md':readme,'00-先看这里.txt':first,'PREVIEW_NOTICE.txt':f'ArchJIA {version} / {flavor} — 开发者预览\n部署不等于工作文档已连接。正式签名、自有HTTPS运营及独立第二机未认证。\n','新手小白配置教程.html':tutorial,'reports/ArchJIA-发布审查摘要.html':summary,'reports/ArchJIA-发布审查摘要.json':data}

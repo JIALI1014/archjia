@@ -1,0 +1,122 @@
+{
+  "schema_version": "archjia-project-brief/1",
+  "project_id": "courtyard",
+  "revision": "R01",
+  "uses": [
+    "住宅"
+  ],
+  "stage": "概念",
+  "levels": [
+    {
+      "id": "L1",
+      "budget_m2": 168,
+      "reserve_m2": 30
+    },
+    {
+      "id": "L2",
+      "budget_m2": 125,
+      "reserve_m2": 24
+    }
+  ],
+  "spaces": [
+    {
+      "id": "A",
+      "name": "玄关",
+      "level": "L1",
+      "count": 1,
+      "area_m2": 9
+    },
+    {
+      "id": "B",
+      "name": "起居餐厅",
+      "level": "L1",
+      "count": 1,
+      "area_m2": 52
+    },
+    {
+      "id": "C",
+      "name": "厨房",
+      "level": "L1",
+      "count": 1,
+      "area_m2": 18
+    },
+    {
+      "id": "D",
+      "name": "楼梯下厅",
+      "level": "L1",
+      "count": 1,
+      "area_m2": 12
+    },
+    {
+      "id": "E",
+      "name": "楼梯上厅",
+      "level": "L2",
+      "count": 1,
+      "area_m2": 9
+    },
+    {
+      "id": "F",
+      "name": "卧室",
+      "level": "L2",
+      "count": 3,
+      "area_m2": 19
+    },
+    {
+      "id": "G",
+      "name": "书房",
+      "level": "L2",
+      "count": 1,
+      "area_m2": 17
+    }
+  ],
+  "links": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "B",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ],
+    [
+      "E",
+      "F"
+    ],
+    [
+      "E",
+      "G"
+    ]
+  ],
+  "entries": [
+    "A"
+  ],
+  "together": [
+    [
+      "B",
+      "C"
+    ],
+    [
+      "D",
+      "E"
+    ]
+  ],
+  "apart": [
+    [
+      "A",
+      "F"
+    ]
+  ],
+  "targets": [
+    "cad",
+    "sketchup",
+    "presentation"
+  ]
+}

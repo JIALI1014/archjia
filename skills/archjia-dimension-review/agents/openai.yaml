@@ -1,0 +1,4 @@
+interface:
+  display_name: "跨软件尺寸复核"
+  short_description: "将同版构件按楼层和测量项对齐，核对实际读数、设计目标与偏差"
+  default_prompt: "请用 $archjia-dimension-review 针对当前项目将同版构件按楼层和测量项对齐，核对实际读数、设计目标与偏差，先列出依据和待核项。"

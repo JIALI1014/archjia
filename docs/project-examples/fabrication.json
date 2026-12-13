@@ -1,0 +1,113 @@
+{
+  "schema_version": "archjia-project-brief/1",
+  "project_id": "fabrication",
+  "revision": "R01",
+  "uses": [
+    "生产",
+    "仓储"
+  ],
+  "stage": "工艺布局",
+  "levels": [
+    {
+      "id": "厂房",
+      "budget_m2": 4080,
+      "reserve_m2": 600
+    }
+  ],
+  "spaces": [
+    {
+      "id": "A",
+      "name": "卸货",
+      "level": "厂房",
+      "count": 1,
+      "area_m2": 230
+    },
+    {
+      "id": "B",
+      "name": "原料库",
+      "level": "厂房",
+      "count": 1,
+      "area_m2": 720
+    },
+    {
+      "id": "C",
+      "name": "装配",
+      "level": "厂房",
+      "count": 2,
+      "area_m2": 765
+    },
+    {
+      "id": "D",
+      "name": "成品库",
+      "level": "厂房",
+      "count": 1,
+      "area_m2": 540
+    },
+    {
+      "id": "E",
+      "name": "装车",
+      "level": "厂房",
+      "count": 1,
+      "area_m2": 200
+    },
+    {
+      "id": "F",
+      "name": "人员入口",
+      "level": "厂房",
+      "count": 1,
+      "area_m2": 110
+    }
+  ],
+  "links": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ],
+    [
+      "C",
+      "F"
+    ]
+  ],
+  "entries": [
+    "A",
+    "F",
+    "E"
+  ],
+  "together": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "C",
+      "D"
+    ]
+  ],
+  "apart": [
+    [
+      "A",
+      "F"
+    ],
+    [
+      "E",
+      "F"
+    ]
+  ],
+  "targets": [
+    "cad",
+    "revit",
+    "blender"
+  ]
+}

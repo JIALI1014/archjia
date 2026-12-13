@@ -1,0 +1,4 @@
+interface:
+  display_name: "版本与变更影响"
+  short_description: "核对工作件与外发件的文件指纹，区分计划修改及需要复查的依赖"
+  default_prompt: "请用 $archjia-revision-review 针对当前项目核对工作件与外发件的文件指纹，区分计划修改及需要复查的依赖，先列出依据和待核项。"

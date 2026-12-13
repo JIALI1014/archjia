@@ -2,7 +2,7 @@
   "schema_version": "archjia-release/1",
   "product": "ArchJIA",
   "name": "ArchJIA 新手小白配置包",
-  "version": "0.8.0-preview",
+  "version": "0.10.0-preview",
   "platform": "windows-x64",
   "channel": "developer-preview",
   "portable_initialization": true,

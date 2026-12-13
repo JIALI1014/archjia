@@ -90,7 +90,7 @@ def _python_info(root):
  if info['version']!=sys.version.split()[0] or info['zlib']!=zlib.ZLIB_RUNTIME_VERSION or info['abi']!='cpython-313':raise ValueError('Build with this source bundle Python/zlib toolchain for reproducible archives')
  return info
 
-def select_files(root=ROOT,overlay=None,version='0.8.0-preview',include_runtime=True,flavor='full',release_evidence=None):
+def select_files(root=ROOT,overlay=None,version='0.10.0-preview',include_runtime=True,flavor='full',release_evidence=None):
  if flavor not in package_layout.FLAVORS:raise ValueError('Unknown release flavor')
  root=Path(root).resolve();selected={}
  if overlay is None and (root/'assets/distribution').is_dir():overlay=root/'assets/distribution'
@@ -421,7 +421,7 @@ def _sbom(selected,version):
  # Stable document ID/date makes repeated builds of frozen source reproducible.
  return {'spdxVersion':'SPDX-2.3','dataLicense':'CC0-1.0','SPDXID':'SPDXRef-DOCUMENT','name':'ArchJIA '+version+' Windows recipient bundle','documentNamespace':'https://archjia.local/spdx/'+version+'/'+digest(encoded(sorted(selected)))[:24],'creationInfo':{'created':'2026-11-23T00:00:00Z','creators':['Tool: ArchJIA build_distribution.py']},'packages':sorted(packages,key=lambda row:row['SPDXID']),'comment':'Aggregate inventory, not a claim of exclusive ownership, host license entitlement or every optional engine being installed.'}
 
-def plan(root=ROOT,overlay=None,version='0.8.0-preview',include_runtime=True,flavor='full',release_evidence=None):
+def plan(root=ROOT,overlay=None,version='0.10.0-preview',include_runtime=True,flavor='full',release_evidence=None):
  files=select_files(root,overlay,version,include_runtime,flavor,release_evidence)
  if include_runtime:
   from scripts.release_contract import validate_selection
@@ -469,7 +469,7 @@ def extract_verified(archive,destination):
    with target.open('xb') as stream:stream.write(z.read(member))
  return verify(destination)
 
-def build(output_dir,archive,root=ROOT,overlay=None,version='0.8.0-preview',include_runtime=True,flavor='full',release_evidence=None):
+def build(output_dir,archive,root=ROOT,overlay=None,version='0.10.0-preview',include_runtime=True,flavor='full',release_evidence=None):
  destination=Path(output_dir).absolute();archive=Path(archive).absolute();source=Path(root).resolve()
  if destination.exists() or archive.exists():raise ValueError('Choose NEW output directory and ZIP; existing releases are preserved')
  if not destination.is_absolute() or destination.resolve().is_relative_to(source) or archive.resolve().is_relative_to(destination.resolve()):raise ValueError('Release must be outside source and ZIP outside release directory')
@@ -512,7 +512,7 @@ def build(output_dir,archive,root=ROOT,overlay=None,version='0.8.0-preview',incl
  return result
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['plan','build','verify','extract']);p.add_argument('--output-dir',type=Path);p.add_argument('--zip',type=Path);p.add_argument('--source',type=Path,default=ROOT);p.add_argument('--overlay',type=Path);p.add_argument('--version',default='0.8.0-preview');p.add_argument('--manifest-sha256');p.add_argument('--flavor',choices=package_layout.FLAVORS,default='full');p.add_argument('--evidence',type=Path);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['plan','build','verify','extract']);p.add_argument('--output-dir',type=Path);p.add_argument('--zip',type=Path);p.add_argument('--source',type=Path,default=ROOT);p.add_argument('--overlay',type=Path);p.add_argument('--version',default='0.10.0-preview');p.add_argument('--manifest-sha256');p.add_argument('--flavor',choices=package_layout.FLAVORS,default='full');p.add_argument('--evidence',type=Path);a=p.parse_args()
  evidence=read_json(a.evidence) if a.evidence else None
  if a.action=='plan':r=plan(a.source,a.overlay,a.version,flavor=a.flavor,release_evidence=evidence);r.pop('paths',None);return r
  if a.action=='build':return build(a.output_dir,a.zip,a.source,a.overlay,a.version,flavor=a.flavor,release_evidence=evidence)

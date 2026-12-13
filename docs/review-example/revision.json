@@ -1,0 +1,52 @@
+{
+  "schema_version": "archjia-revision-review/1",
+  "revision": "DEMO",
+  "change": "presentation-only",
+  "artifacts": [
+    {
+      "id": "cad",
+      "role": "cad",
+      "path": "cad.json",
+      "sha256": "6157f266bed4ddc9491ce5f66ebd10a6fa28273254a00fd68bb0a47706329a02",
+      "depends_on": []
+    },
+    {
+      "id": "sketchup",
+      "role": "sketchup",
+      "path": "su.json",
+      "sha256": "91bd9c166bc8210d379a25bcc694de8c5c23cd719b82ba9117fcd12a0f53ee7c",
+      "depends_on": [
+        "cad"
+      ]
+    },
+    {
+      "id": "rhino",
+      "role": "rhino",
+      "path": "rhino.json",
+      "sha256": "9325abf9ca2c4d100c0e88a8cd1892b9f1d0cf20db58cec22e6cc5af1aa7d62e",
+      "depends_on": [
+        "cad"
+      ]
+    },
+    {
+      "id": "deck",
+      "role": "presentation",
+      "depends_on": [
+        "cad",
+        "sketchup",
+        "rhino"
+      ],
+      "path": "deck.json",
+      "sha256": "d37987dd2e662b49227cd1a1c63a5ddec0c1ed182b01029bb796beedb29d2610"
+    },
+    {
+      "id": "pdf",
+      "role": "pdf",
+      "depends_on": [
+        "deck"
+      ],
+      "path": "pdf.json",
+      "sha256": "6739a86ba777b4f0207dfcd4d625063d967dae3c349e9bd4d8bf9a44889b3aa5"
+    }
+  ]
+}

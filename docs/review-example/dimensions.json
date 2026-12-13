@@ -1,0 +1,41 @@
+{
+  "schema_version": "archjia-dimension-review/1",
+  "revision": "DEMO",
+  "required_hosts": [
+    "CAD",
+    "SU",
+    "Rhino"
+  ],
+  "tolerance_mm": 1,
+  "checks": [
+    {
+      "member_id": "C03",
+      "floor": "3F",
+      "dimension": "走道净宽",
+      "target_mm": 3000
+    }
+  ],
+  "sources": [
+    {
+      "host": "CAD",
+      "revision": "DEMO",
+      "unit": "mm",
+      "path": "cad.json",
+      "sha256": "6157f266bed4ddc9491ce5f66ebd10a6fa28273254a00fd68bb0a47706329a02"
+    },
+    {
+      "host": "SU",
+      "revision": "DEMO",
+      "unit": "m",
+      "path": "su.json",
+      "sha256": "91bd9c166bc8210d379a25bcc694de8c5c23cd719b82ba9117fcd12a0f53ee7c"
+    },
+    {
+      "host": "Rhino",
+      "revision": "DEMO",
+      "unit": "mm",
+      "path": "rhino.json",
+      "sha256": "9325abf9ca2c4d100c0e88a8cd1892b9f1d0cf20db58cec22e6cc5af1aa7d62e"
+    }
+  ]
+}

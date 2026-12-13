@@ -20,6 +20,15 @@ _CATALOG_CACHE = {}
 _REFERENCE_CACHE = {}
 _SECRETS = frozenset(("token", "access_token", "refresh_token", "bridge_token", "authorization", "api_key", "password", "secret"))
 _WORDS = {
+    "brief": ("brief","项目启动","建筑任务书","功能策划","项目策划","空间需求","新建项目","面积核对","面积分配","房间邻接","流线可达","自定义项目"),
+    "sheetdetail": ("图纸精查","制图精度","标注复核","标注精查","字高复核","dxf检查","DXF质检"),
+    "meshdetail": ("模型精查","模型精度","网格质检","网格检查","拓扑复核","网格拓扑","OBJ检查","obj复核"),
+    "prototype": ("prototype","精细建模","节点样板","节点建模","构造深化","构件样板"),
+    "drawset": ("图纸深化","成套制图","多比例","详图索引","精细制图","成套出图"),
+    "programflow": ("功能流线","流线分析","房间邻接","功能分区","人流物流","流线可达"),
+    "revision": ("revision", "变更影响", "版本核对", "仅改汇报", "只改汇报", "只改ppt", "只改PPT", "工作版", "同名不同版", "交付版本"),
+    "deck": ("deck", "图片页码", "效果图计数", "效果图数量", "效果图验收", "汇报验收", "图片清点", "转码复核"),
+    "dimension": ("dimension", "尺寸对账", "尺寸对比", "尺寸核对", "跨软件尺寸", "净宽复核", "尺寸复核"),
     "canvas": ("canvas", "设计画布", "图片画布", "截图改图", "图片编辑", "区域改图", "无限画布"),
     "workbench": ("workbench", "局部编辑", "局部修改", "三维工作台", "冻结选区", "选区预览"),
     "photoshop": ("photoshop", "ps", "分层后期", "效果图后期"),
@@ -62,6 +71,13 @@ _WORDS = {
 }
 _STOP = frozenset(("archjia", "the", "my", "please", "help", "tool", "tools", "a", "an", "to", "in", "for", "with"))
 _ROUTES = (
+    (("programflow",), ("skills/archjia-program-flow/SKILL.md",)),
+    (("brief","programflow"), ("skills/archjia-project-brief/SKILL.md","docs/project-workflow.md")),
+    (("prototype","meshdetail"), ("skills/archjia-detail-prototype/SKILL.md","skills/archjia-mesh-detail/SKILL.md")),
+    (("drawset","sheetdetail"), ("skills/archjia-drawing-set/SKILL.md","skills/archjia-sheet-detail/SKILL.md")),
+    (("revision",), ("skills/archjia-revision-review/SKILL.md", "docs/delivery-review.md")),
+    (("deck",), ("skills/archjia-deck-review/SKILL.md", "docs/delivery-review.md")),
+    (("dimension",), ("skills/archjia-dimension-review/SKILL.md", "docs/delivery-review.md")),
     (("canvas",), ("skills/archjia-design-canvas/SKILL.md", "docs/design-canvas.md")),
     (("workbench",), ("skills/archjia-local-workbench/SKILL.md", "docs/local-workbench.md")),
     (("graphics",), ("docs/graphics-reporting-workflow.md",)),
@@ -185,11 +201,20 @@ def discover(catalog, query="", host=None, limit=6, offset=0, context_budget_cha
     task_terms = terms - set(HOSTS)
     for entry in entries:
         if host and entry["hosts"] and host not in entry["hosts"]:continue
-        if task_terms and not any(term in entry["search_text"] for term in task_terms):continue
+        routed = (entry["name"] == "archjia_project_brief" and terms.intersection(("brief","programflow"))
+                  or entry["name"] == "archjia_sheet_detail" and terms.intersection(("sheetdetail","drawset"))
+                  or entry["name"] == "archjia_mesh_detail" and terms.intersection(("meshdetail","prototype")))
+        if not routed and task_terms and not any(term in entry["search_text"] for term in task_terms):continue
         score = sum(12 if term in entry["name_text"].split() else 4 if term in entry["search_text"] else 0 for term in terms)
-        if terms and score == 0:continue
+        if terms and score == 0 and not routed:continue
         # Match task words before a host-only match when queries mix both.
         score += sum(20 for term in task_terms if term in entry["name_text"].split())
+        # Prefer an explicit delivery intent over generic host, deck or drawing words.
+        if any(entry["name"] == "archjia_" + kind + "_review"
+               for kind in terms.intersection(("revision", "deck", "dimension"))):
+            score += 80
+        if routed:
+            score += 90
         scored.append((score, entry))
     scored.sort(key=lambda pair: (-pair[0], pair[1]["name"]))
     rows = [{"name": entry["name"], "description": entry["description"]} for _, entry in scored[offset:offset+limit]]

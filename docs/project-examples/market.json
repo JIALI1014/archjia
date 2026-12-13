@@ -1,0 +1,116 @@
+{
+  "schema_version": "archjia-project-brief/1",
+  "project_id": "market",
+  "revision": "R01",
+  "uses": [
+    "商业",
+    "社区服务"
+  ],
+  "stage": "方案",
+  "levels": [
+    {
+      "id": "下沉层",
+      "budget_m2": 1450,
+      "reserve_m2": 305
+    },
+    {
+      "id": "街面层",
+      "budget_m2": 958,
+      "reserve_m2": 200
+    }
+  ],
+  "spaces": [
+    {
+      "id": "A",
+      "name": "街角门厅",
+      "level": "街面层",
+      "count": 1,
+      "area_m2": 108
+    },
+    {
+      "id": "B",
+      "name": "临街店铺",
+      "level": "街面层",
+      "count": 6,
+      "area_m2": 65
+    },
+    {
+      "id": "C",
+      "name": "下沉庭院",
+      "level": "下沉层",
+      "count": 1,
+      "area_m2": 220
+    },
+    {
+      "id": "D",
+      "name": "市集摊区",
+      "level": "下沉层",
+      "count": 32,
+      "area_m2": 18
+    },
+    {
+      "id": "E",
+      "name": "卸货间",
+      "level": "下沉层",
+      "count": 1,
+      "area_m2": 96
+    },
+    {
+      "id": "F",
+      "name": "社区客厅",
+      "level": "街面层",
+      "count": 1,
+      "area_m2": 154
+    }
+  ],
+  "links": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "A",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ],
+    [
+      "A",
+      "F"
+    ],
+    [
+      "F",
+      "C"
+    ]
+  ],
+  "entries": [
+    "A",
+    "E"
+  ],
+  "together": [
+    [
+      "C",
+      "D"
+    ]
+  ],
+  "apart": [
+    [
+      "B",
+      "E"
+    ]
+  ],
+  "targets": [
+    "cad",
+    "sketchup",
+    "rhino",
+    "d5",
+    "adobe",
+    "presentation"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "archjia-publication-review/1",
-  "version": "0.8.0-preview",
-  "status": "LOCAL_REVIEW_CANDIDATE_NOT_PUBLIC",
+  "version": "0.10.0-preview",
+  "status": "PUBLIC_SOURCE_PREVIEW",
   "gates": {
     "source_rights": {
       "status": "pending",
@@ -16,8 +16,11 @@
       "evidence": []
     },
     "repository_target": {
-      "status": "pending",
-      "evidence": []
+      "status": "approved",
+      "evidence": [
+        "https://github.com/JIALI1014/archjia",
+        "Existing public project, main branch, owner-authorized source upgrade."
+      ]
     },
     "security_channel": {
       "status": "pending",
@@ -31,5 +34,6 @@
     "public CI actual run",
     "optional provider copyleft/source obligations"
   ],
-  "not_a_legal_certificate": true
+  "not_a_legal_certificate": true,
+  "scope": "Source preview only. Full Windows redistribution and production readiness require separate review."
 }

@@ -13,13 +13,13 @@ sys.path.insert(0,str(ROOT))
 from core.native import NativeClient, NativeError
 from core.schema import validate_arguments
 from core import plans,discovery,architecture
-from extensions import capture,providers,native_edit,model_sync,layout,layout_shell,pascal,backends,interop,cad_file,task_layout,local_render,task_furniture,task_information,task_preflight,presentation,adobe,workbench,design_canvas
+from extensions import capture,providers,native_edit,model_sync,layout,layout_shell,pascal,backends,interop,cad_file,task_layout,local_render,task_furniture,task_information,task_preflight,presentation,adobe,workbench,design_canvas,delivery_review
 
 _release_file=ROOT/'release-config.json'
 VERSION=json.loads(_release_file.read_text(encoding='utf-8-sig')).get('version','0.4.0') if _release_file.is_file() else '0.4.0'
 if not isinstance(VERSION,str) or not VERSION or len(VERSION)>100:raise RuntimeError('Invalid ArchJIA release version')
 PERSISTENT_SESSION=False
-EXTENSIONS=(capture,providers,native_edit,model_sync,layout,layout_shell,pascal,backends,interop,architecture,cad_file,task_layout,local_render,task_furniture,task_information,task_preflight,presentation,adobe,workbench,design_canvas)
+EXTENSIONS=(capture,providers,native_edit,model_sync,layout,layout_shell,pascal,backends,interop,architecture,cad_file,task_layout,local_render,task_furniture,task_information,task_preflight,presentation,adobe,workbench,design_canvas,delivery_review)
 CATALOG=json.loads((ROOT/'core/catalog.json').read_text(encoding='utf-8'))['tools']
 CATALOG.extend(plans.tools())
 EXTMAP={}

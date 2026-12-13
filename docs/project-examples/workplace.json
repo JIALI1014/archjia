@@ -1,0 +1,109 @@
+{
+  "schema_version": "archjia-project-brief/1",
+  "project_id": "workplace",
+  "revision": "R01",
+  "uses": [
+    "办公",
+    "研发"
+  ],
+  "stage": "扩初",
+  "levels": [
+    {
+      "id": "L1",
+      "budget_m2": 780,
+      "reserve_m2": 190
+    },
+    {
+      "id": "L2",
+      "budget_m2": 780,
+      "reserve_m2": 160
+    }
+  ],
+  "spaces": [
+    {
+      "id": "A",
+      "name": "入口展厅",
+      "level": "L1",
+      "count": 1,
+      "area_m2": 228
+    },
+    {
+      "id": "B",
+      "name": "会议区",
+      "level": "L1",
+      "count": 3,
+      "area_m2": 56
+    },
+    {
+      "id": "C",
+      "name": "交通厅",
+      "level": "L1",
+      "count": 1,
+      "area_m2": 80
+    },
+    {
+      "id": "D",
+      "name": "交通厅",
+      "level": "L2",
+      "count": 1,
+      "area_m2": 74
+    },
+    {
+      "id": "E",
+      "name": "开放工位区",
+      "level": "L2",
+      "count": 1,
+      "area_m2": 310
+    },
+    {
+      "id": "F",
+      "name": "实验室",
+      "level": "L2",
+      "count": 2,
+      "area_m2": 95
+    }
+  ],
+  "links": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "A",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ],
+    [
+      "D",
+      "F"
+    ]
+  ],
+  "entries": [
+    "A"
+  ],
+  "together": [
+    [
+      "C",
+      "D"
+    ]
+  ],
+  "apart": [
+    [
+      "A",
+      "F"
+    ]
+  ],
+  "targets": [
+    "cad",
+    "sketchup",
+    "d5",
+    "presentation"
+  ]
+}

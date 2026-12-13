@@ -1,0 +1,85 @@
+{
+  "schema_version": "archjia-project-brief/1",
+  "project_id": "custom",
+  "revision": "R01",
+  "uses": [
+    "复合用途",
+    "生态观测"
+  ],
+  "stage": "概念",
+  "levels": [
+    {
+      "id": "谷地",
+      "budget_m2": 420,
+      "reserve_m2": 88
+    },
+    {
+      "id": "栈桥",
+      "budget_m2": 285,
+      "reserve_m2": 48
+    }
+  ],
+  "spaces": [
+    {
+      "id": "A",
+      "name": "入口平台",
+      "level": "谷地",
+      "count": 1,
+      "area_m2": 96
+    },
+    {
+      "id": "B",
+      "name": "观测站",
+      "level": "谷地",
+      "count": 2,
+      "area_m2": 70
+    },
+    {
+      "id": "C",
+      "name": "连桥",
+      "level": "栈桥",
+      "count": 1,
+      "area_m2": 91
+    },
+    {
+      "id": "D",
+      "name": "观测舱",
+      "level": "栈桥",
+      "count": 3,
+      "area_m2": 36
+    }
+  ],
+  "links": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "A",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ]
+  ],
+  "entries": [
+    "A"
+  ],
+  "together": [
+    [
+      "C",
+      "D"
+    ]
+  ],
+  "apart": [
+    [
+      "B",
+      "D"
+    ]
+  ],
+  "targets": [
+    "rhino",
+    "blender"
+  ]
+}
