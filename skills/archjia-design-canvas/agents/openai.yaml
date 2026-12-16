@@ -1,4 +1,4 @@
 interface:
-  display_name: "ArchJIA 建筑截图设计画布"
-  short_description: "Edit viewport images before changing native building models."
-  default_prompt: "Use $archjia-design-canvas to read my selected image task, create a visual alternative and return it to the canvas without changing the native model."
+  display_name: "ArchJIA 三维无限画布"
+  short_description: "圈选 SU 或 Rhino 建筑截图局部，保留原图，比较修改方案后再决定是否改模型"
+  default_prompt: "用 $archjia-design-canvas 处理我在画布中选定的局部修改任务，按原视角生成效果图并回填，与原图比较，先不改三维模型。"

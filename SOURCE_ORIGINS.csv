@@ -148,7 +148,7 @@ docs/comfy-runtime.md,1a47129875d1706a7c8063255ce81720c7c812a377a4320ddae5ebee41
 docs/coordination-workflow.md,e8f2b13ba7d65c75a0b762dd244f0ff49fb21a39f09af39b08f3c0f04b9ba5f6,maintained-source-needs-origin-review,,file-origin-review-required
 docs/delivery-review.md,6dba6ac38aba312ac7a67084d8a62be451b11e35d9329d3ca8b1304f048a447d,maintained-source-needs-origin-review,,file-origin-review-required
 docs/deployment-acceptance.md,5e1a55ef5db0c526cd67bb8a9c289ec3cc9777079720f685c51ef27fec88a8db,maintained-source-needs-origin-review,,file-origin-review-required
-docs/design-canvas.md,faa6280e37d4bb3ec2d37f458716c8c40b69486a168e7c3e1b57208993865bda,maintained-source-needs-origin-review,,file-origin-review-required
+docs/design-canvas.md,6a3930fe21951a41aa49a676b7dee850f80d9f72a9767bcd1ef11f50386568da,maintained-source-needs-origin-review,,file-origin-review-required
 docs/directory-relocation.md,fa7619049f0c8abc4af151b9be57cfa67ffbf80791123a341548f7e7d98c3a27,maintained-source-needs-origin-review,,file-origin-review-required
 docs/github-0.10.0.md,9a4934e3da5a78feeb86bd9160db721bda82217097d359e67705de4505f42ae6,maintained-source-needs-origin-review,,file-origin-review-required
 docs/github-skill-selection-20261130.md,4e97e69009e77a7f5525f91a6c0f6d6c098ac7b209b5e0f923f2d54ebfb34545,maintained-source-needs-origin-review,,file-origin-review-required
@@ -336,8 +336,9 @@ skills/archjia-d5-handoff/agents/openai.yaml,851716324782e9ce673289e9eec18477055
 skills/archjia-d5-handoff/references/handoff.md,6992661656bd8bedb5699f2b128ec2076a8df3d488e63db9308a42c7ee3ffff4,maintained-source-needs-origin-review,,file-origin-review-required
 skills/archjia-deck-review/SKILL.md,d495aa6b0fc937aa9d7610ac2be99616600875df343e3de42172247ba7b9cf0e,maintained-source-needs-origin-review,,file-origin-review-required
 skills/archjia-deck-review/agents/openai.yaml,c127a14511bae4d32594a4c15fdd85a528fcb714c1a3d339c0e6c5e92b40ed7a,maintained-source-needs-origin-review,,file-origin-review-required
-skills/archjia-design-canvas/SKILL.md,b01b0e88cde168dfba7d0d95f56a720f35bb9929508f39c41ba864b8f5b53c1f,maintained-source-needs-origin-review,,file-origin-review-required
-skills/archjia-design-canvas/agents/openai.yaml,587a83e38fd8589cff9598a2855b3e54af74876e60b786accc4a2c309cc3aca2,maintained-source-needs-origin-review,,file-origin-review-required
+skills/archjia-design-canvas/SKILL.md,829b15fd1a5ccadd89b019b10261240257379b95620539ab37de959d6c1a385a,maintained-source-needs-origin-review,,file-origin-review-required
+skills/archjia-design-canvas/agents/openai.yaml,d70dab5da0c69fc31cf959d0a21ba7ea29fcd6b49d083c6d7e9b7181be6afbb5,maintained-source-needs-origin-review,,file-origin-review-required
+skills/archjia-design-canvas/references/local-revision.md,899f952da679124e9df30b5ea766e9397da215deec0dbf7b1b6bd581b283678c,maintained-source-needs-origin-review,,file-origin-review-required
 skills/archjia-design-reporting/SKILL.md,ede090bafbdd06a5954d5aa3b4d5331c000be3551da73bcb0b0c981dcf273e92,maintained-source-needs-origin-review,,file-origin-review-required
 skills/archjia-design-reporting/agents/openai.yaml,0693bce9634c9a6cc5cb995352127de4fc15124d5b67417e0039ecb71f98c52f,maintained-source-needs-origin-review,,file-origin-review-required
 skills/archjia-design-reporting/references/drawing-evidence.md,1aa587410e039b11bf7494f3b05b3bfc7dad55a920bc7d67f1bf1144ace03f75,maintained-source-needs-origin-review,,file-origin-review-required

@@ -1,7 +1,7 @@
 {
   "schema_version": "archjia-source-export/1",
   "version": "0.10.0-preview",
-  "date": "2026-12-13",
+  "date": "2026-12-16",
   "scope": "Source snapshot for the ArchJIA public preview. No packaged desktop runtimes, project media or local machine state.",
   "files": [
     {
@@ -161,8 +161,8 @@
     },
     {
       "path": "SOURCE_ORIGINS.csv",
-      "bytes": 94008,
-      "sha256": "2d90582651a5d67d7268c1831cc77d0ee2344b88bdf0b6627281eb809faffdb0"
+      "bytes": 94199,
+      "sha256": "0c6d2557ed9a1e98e078f662ce68eda460f5749adf9d435399f6637a025340d8"
     },
     {
       "path": "SUPPORT.md",
@@ -796,8 +796,8 @@
     },
     {
       "path": "docs/design-canvas.md",
-      "bytes": 8662,
-      "sha256": "faa6280e37d4bb3ec2d37f458716c8c40b69486a168e7c3e1b57208993865bda"
+      "bytes": 9852,
+      "sha256": "6a3930fe21951a41aa49a676b7dee850f80d9f72a9767bcd1ef11f50386568da"
     },
     {
       "path": "docs/directory-relocation.md",
@@ -1751,13 +1751,18 @@
     },
     {
       "path": "skills/archjia-design-canvas/SKILL.md",
-      "bytes": 3866,
-      "sha256": "b01b0e88cde168dfba7d0d95f56a720f35bb9929508f39c41ba864b8f5b53c1f"
+      "bytes": 4542,
+      "sha256": "829b15fd1a5ccadd89b019b10261240257379b95620539ab37de959d6c1a385a"
     },
     {
       "path": "skills/archjia-design-canvas/agents/openai.yaml",
-      "bytes": 316,
-      "sha256": "587a83e38fd8589cff9598a2855b3e54af74876e60b786accc4a2c309cc3aca2"
+      "bytes": 361,
+      "sha256": "d70dab5da0c69fc31cf959d0a21ba7ea29fcd6b49d083c6d7e9b7181be6afbb5"
+    },
+    {
+      "path": "skills/archjia-design-canvas/references/local-revision.md",
+      "bytes": 6955,
+      "sha256": "899f952da679124e9df30b5ea766e9397da215deec0dbf7b1b6bd581b283678c"
     },
     {
       "path": "skills/archjia-design-reporting/SKILL.md",
